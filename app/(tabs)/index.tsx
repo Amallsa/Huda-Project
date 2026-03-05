@@ -32,7 +32,6 @@ export default function HomeScreen() {
     fetchLocations();
   }, []);
 
-  // دالة فتح الخريطة (وضعتها لكِ فوق الـ return مباشرة)
   const openMap = (lat: number, lng: number, label: string) => {
     const scheme = Platform.OS === "ios" ? "maps:0,0?q=" : "geo:0,0?q=";
     const latLng = `${lat},${lng}`;
