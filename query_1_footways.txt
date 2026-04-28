@@ -1,0 +1,7 @@
+[out:json][timeout:60];
+(
+  way["highway"="footway"](21.420,39.823,21.427,39.829);
+);
+out body geom;
+>;
+out skel qt;

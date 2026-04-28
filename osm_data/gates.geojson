@@ -1,0 +1,2940 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-04-23T23:08:25Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1199442714",
+        "door": "hinged",
+        "entrance": "yes",
+        "name": "باب قريش 28",
+        "name:ar": "باب قريش 28",
+        "name:en": "Quraish Gate",
+        "ref": "28"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8269231,
+          21.4254428
+        ]
+      },
+      "id": "node/1199442714"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3210609688",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "90",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8252202,
+          21.4209022
+        ]
+      },
+      "id": "node/3210609688"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3210609691",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "93",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8253842,
+          21.4210042
+        ]
+      },
+      "id": "node/3210609691"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3210609708",
+        "bicycle": "no",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "68",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.824176,
+          21.4223466
+        ]
+      },
+      "id": "node/3210609708"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3210622327",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "entrance": "main",
+        "foot": "yes",
+        "name": "باب الملك فھد - 79",
+        "name:ar": "باب الملك فھد - 79",
+        "name:en": "King Fahd Gate - 79",
+        "opening_hours": "24/7",
+        "ref": "79",
+        "short_name:ar": "باب الملك فھد",
+        "tourism": "attraction",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8240461,
+          21.421232
+        ]
+      },
+      "id": "node/3210622327"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4318154227",
+        "bicycle": "no",
+        "entrance": "main",
+        "foot": "yes",
+        "motor_vehicle": "no",
+        "name": "باب الفتح",
+        "name:ar": "باب الفتح",
+        "name:en": "Fateh Gate",
+        "name:ml": "ബാബ് അൽ ഫത്തേഹ്",
+        "name:tr": "Fetih Kapısı",
+        "ref": "30",
+        "short_name:ar": "باب الفتح",
+        "tourism": "attraction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8265147,
+          21.4240151
+        ]
+      },
+      "id": "node/4318154227"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4318154228",
+        "bicycle": "no",
+        "entrance": "main",
+        "foot": "yes",
+        "name": "باب العمرة - 40",
+        "name:ar": "باب العمرة - 40",
+        "name:en": "Umra Gate 40",
+        "name:tk": "Umra Gapysy",
+        "name:tr": "Ümre Kapısı",
+        "ref": "40",
+        "short_name:ar": "باب العمرة",
+        "tourism": "attraction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245696,
+          21.4228378
+        ]
+      },
+      "id": "node/4318154228"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4538684098",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "26",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8271687,
+          21.4254685
+        ]
+      },
+      "id": "node/4538684098"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4562384977",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "inscription": "Bab Al Salam",
+        "level": "-1",
+        "name": "باب السلام",
+        "name:ar": "باب السلام",
+        "name:en": "Bab Al Salam",
+        "name:ml": "ബാബ് അൽ സലാം",
+        "name:tk": "Salam Gapysy",
+        "name:tr": "Selam Kapısı",
+        "short_name:ar": "باب السلام"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8275662,
+          21.4230322
+        ]
+      },
+      "id": "node/4562384977"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4562391840",
+        "entrance": "main",
+        "level": "0",
+        "name": "باب المروة - 25",
+        "name:ar": "باب المروة - 25",
+        "name:en": "Bab Al Marwah 25",
+        "ref": "25",
+        "short_name:ar": "باب المروة"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8273872,
+          21.4253183
+        ]
+      },
+      "id": "node/4562391840"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4755914231",
+        "entrance": "main",
+        "image": "File:King_Abdul_Aziz_Gate_-_panoramio.jpg",
+        "inscription": "1",
+        "level": "0",
+        "name": "باب الملك عبد العزیز (1)",
+        "name:ar": "باب الملك عبد العزیز (1)",
+        "name:en": "King Abdul Aziz Gate 1",
+        "opening_hours": "24/7",
+        "ref": "1",
+        "tourism": "attraction",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8258406,
+          21.4210447
+        ]
+      },
+      "id": "node/4755914231"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4900636561",
+        "access": "no",
+        "automatic_door": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "height": "5.4",
+        "min_height": "2.22",
+        "name": "باب الكعبة",
+        "name:en": "Bab al Kaaba",
+        "name:ml": "ബാബ് അൽ കഅബ",
+        "width": "1.9",
+        "wikidata": "Q16122214",
+        "wikipedia": "ar:باب الكعبة"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8262411,
+          21.4225173
+        ]
+      },
+      "id": "node/4900636561"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5295574673",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "65"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243138,
+          21.4225544
+        ]
+      },
+      "id": "node/5295574673"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5295574674",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "64"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245256,
+          21.4225597
+        ]
+      },
+      "id": "node/5295574674"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5349266134",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "67"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243476,
+          21.4224512
+        ]
+      },
+      "id": "node/5349266134"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5349266135",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "66"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8241224,
+          21.4224354
+        ]
+      },
+      "id": "node/5349266135"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5349266137",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "69"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8240354,
+          21.4222608
+        ]
+      },
+      "id": "node/5349266137"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5783364206",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0",
+        "ref": "91"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8252628,
+          21.4208086
+        ]
+      },
+      "id": "node/5783364206"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5783364207",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0",
+        "ref": "92"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8254624,
+          21.4209277
+        ]
+      },
+      "id": "node/5783364207"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5783364208",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "94",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8255488,
+          21.4210994
+        ]
+      },
+      "id": "node/5783364208"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5858896077",
+        "door": "hinged",
+        "entrance": "yes",
+        "inscription": "باب علي Bab Ali - 17",
+        "level": "-1",
+        "name": "باب علي",
+        "name:ar": "باب علي",
+        "name:ml": "ബാബ് അലി",
+        "ref": "17"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8275792,
+          21.4229524
+        ]
+      },
+      "id": "node/5858896077"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5858896695",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0.5",
+        "ref": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8276612,
+          21.4223494
+        ]
+      },
+      "id": "node/5858896695"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5858929758",
+        "entrance": "yes",
+        "name": "باب الحديبية",
+        "name:ar": "باب الحديبية",
+        "name:en": "Bab al-Hudaybiyah",
+        "name:ml": "ബാബ് അൽ ഹുദൈബിയ",
+        "ref": "39"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.824743,
+          21.4233538
+        ]
+      },
+      "id": "node/5858929758"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5858933516",
+        "door": "hinged",
+        "entrance": "yes",
+        "layer": "1",
+        "level": "1",
+        "name": "باب 3 أجياد",
+        "name:ar": "باب 3 أجياد",
+        "name:en": "Bab Ajyad - Gate 3",
+        "ref": "3",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264059,
+          21.4210652
+        ]
+      },
+      "id": "node/5858933516"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868264686",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "141"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.825277,
+          21.4241024
+        ]
+      },
+      "id": "node/5868264686"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868264695",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "137"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8248492,
+          21.4238083
+        ]
+      },
+      "id": "node/5868264695"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868454887",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "143"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8253797,
+          21.4241467
+        ]
+      },
+      "id": "node/5868454887"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868612740",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "149"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8258979,
+          21.4242912
+        ]
+      },
+      "id": "node/5868612740"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868612741",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "139"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8249317,
+          21.4238785
+        ]
+      },
+      "id": "node/5868612741"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868612742",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "132"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245488,
+          21.4234545
+        ]
+      },
+      "id": "node/5868612742"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5868926115",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "31"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8259286,
+          21.4240786
+        ]
+      },
+      "id": "node/5868926115"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5869403636",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "88"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8248784,
+          21.420775
+        ]
+      },
+      "id": "node/5869403636"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5869403642",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "71"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.823929,
+          21.4220685
+        ]
+      },
+      "id": "node/5869403642"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5869413798",
+        "door": "hinged",
+        "entrance": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8269623,
+          21.4244162
+        ]
+      },
+      "id": "node/5869413798"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5871248351",
+        "direction": "backward",
+        "information": "guidepost",
+        "level": "-1",
+        "name": "إلى باب العمرة",
+        "name:ar": "إلى باب العمرة",
+        "name:en": "To Umra Gate",
+        "name:ml": "ഉംറ കവാടത്തിലേക്ക്",
+        "name:tk": "Umra Gapysyna gider",
+        "name:tr": "Umre Kapısına Gidiş",
+        "name:ur": "العمرہ گیٹ کی طرف",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8254572,
+          21.4226591
+        ]
+      },
+      "id": "node/5871248351"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5873570238",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "127"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.824229,
+          21.4230626
+        ]
+      },
+      "id": "node/5873570238"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5873570239",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "154"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264074,
+          21.4244369
+        ]
+      },
+      "id": "node/5873570239"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874013038",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "33"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8256464,
+          21.4240235
+        ]
+      },
+      "id": "node/5874013038"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874013040",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "145"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8255874,
+          21.4241869
+        ]
+      },
+      "id": "node/5874013040"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874013041",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "37"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8249119,
+          21.4235726
+        ]
+      },
+      "id": "node/5874013041"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874013043",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "136"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8247715,
+          21.423685
+        ]
+      },
+      "id": "node/5874013043"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874013045",
+        "door": "hinged",
+        "entrance": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8262311,
+          21.4240857
+        ]
+      },
+      "id": "node/5874013045"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874013046",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "153"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8262355,
+          21.4242698
+        ]
+      },
+      "id": "node/5874013046"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5874024003",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "128"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8244426,
+          21.4231623
+        ]
+      },
+      "id": "node/5874024003"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5875587679",
+        "entrance": "main",
+        "inscription": "King Abdullah Gate",
+        "name": "باب الملك عبد الله",
+        "name:ar": "باب الملك عبد الله",
+        "name:en": "King Abdullah Gate -100",
+        "tourism": "attraction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.824132,
+          21.4253914
+        ]
+      },
+      "id": "node/5875587679"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5875608247",
+        "entrance": "main",
+        "level": "0",
+        "name": "باب أجياد 5",
+        "name:ar": "باب أجياد 5",
+        "name:en": "Ajyad Gate 5",
+        "name:tk": "Äjýad Gapysy 5",
+        "name:tr": "Ecyad Kapısı 5",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8268532,
+          21.4213059
+        ]
+      },
+      "id": "node/5875608247"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5875608248",
+        "direction": "forward",
+        "information": "guidepost",
+        "level": "-1",
+        "name": "باب الصفا",
+        "name:ar": "باب الصفا",
+        "name:de": "Tor As-Safa",
+        "name:en": "As-Safa Gate",
+        "name:es": "Puerta de Asafa",
+        "name:ml": "ബാബ് അൽ സഫ",
+        "name:tk": "Sapa Gapysy",
+        "name:tr": "Safa Kapısı",
+        "name:ur": "باب الصفا",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264354,
+          21.4219419
+        ]
+      },
+      "id": "node/5875608248"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5959825472",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "2",
+        "ref": "24"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8274041,
+          21.4251852
+        ]
+      },
+      "id": "node/5959825472"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6274498128",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "166"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8265113,
+          21.4257566
+        ]
+      },
+      "id": "node/6274498128"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6274506396",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "170"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8260695,
+          21.4258671
+        ]
+      },
+      "id": "node/6274506396"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6274507981",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "172"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8254521,
+          21.4257905
+        ]
+      },
+      "id": "node/6274507981"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6274534101",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "119"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8233973,
+          21.4233679
+        ]
+      },
+      "id": "node/6274534101"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6284017920",
+        "door": "hinged",
+        "entrance": "yes",
+        "name": "Bani Shaibah Bridge Gate - 21",
+        "ref": "21"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.827387,
+          21.4244632
+        ]
+      },
+      "id": "node/6284017920"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6284838118",
+        "door": "hinged",
+        "entrance": "yes",
+        "name": "باب بني شيبة 22",
+        "name:ar": "باب بني شيبة 22",
+        "name:en": "22 Bani Shaibah Gate",
+        "ref": "22"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8273569,
+          21.4246888
+        ]
+      },
+      "id": "node/6284838118"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6285102963",
+        "direction": "backward",
+        "information": "guidepost",
+        "name": "إلى باب الملك عبد العزيز",
+        "name:ar": "إلى باب الملك عبد العزيز",
+        "name:en": "To King Abdul Aziz Gate",
+        "name:tk": "Melik Abdulaziz Gapysyna Gider",
+        "name:tr": "Kral Abdülaziz Kapısı",
+        "name:ur": "ملک عبد العزیز گیٹ کی طرف",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8260296,
+          21.4218558
+        ]
+      },
+      "id": "node/6285102963"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6285102964",
+        "direction": "backward",
+        "information": "guidepost",
+        "level": "-1",
+        "name": "إلى باب الملك فهد",
+        "name:ar": "إلى باب الملك فهد",
+        "name:en": "To King Fahd Gate",
+        "name:ml": "കിംഗ് ഫഹദ് കവാടത്തിലേക്ക്",
+        "name:tk": "Melik Fähd Gapysyna gider",
+        "name:tr": "Melik Fehd Kapısına Gidiş",
+        "name:ur": "ملک فہد گیٹ کی طرف",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8256169,
+          21.4221802
+        ]
+      },
+      "id": "node/6285102964"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6285102967",
+        "direction": "backward",
+        "information": "guidepost",
+        "level": "-1",
+        "name": "إلى باب الفتح",
+        "name:ar": "إلى باب الفتح",
+        "name:en": "To Fateh Gate",
+        "name:ml": "ഫത്തേഹ് കവാടത്തിലേക്ക്",
+        "name:tk": "Petih Gapysyna gider",
+        "name:tr": "Fetih Kapısına Gidiş",
+        "tourism": "information"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8263278,
+          21.4231996
+        ]
+      },
+      "id": "node/6285102967"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6286957777",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "ref": "81"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243683,
+          21.4210223
+        ]
+      },
+      "id": "node/6286957777"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6286957780",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "ref": "75"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239482,
+          21.421628
+        ]
+      },
+      "id": "node/6286957780"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6286957781",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0.5",
+        "ref": "80"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243,
+          21.4210652
+        ]
+      },
+      "id": "node/6286957781"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6286957782",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "84",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8244405,
+          21.4209167
+        ]
+      },
+      "id": "node/6286957782"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6297046470",
+        "bicycle": "no",
+        "entrance": "main",
+        "foot": "yes",
+        "motor_vehicle": "no",
+        "name": "باب القدس 35",
+        "name:ar": "باب القدس 35",
+        "name:en": "Al Quds Gate 35",
+        "ref": "35",
+        "short_name:ar": "باب 35",
+        "tourism": "attraction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8252692,
+          21.4238175
+        ]
+      },
+      "id": "node/6297046470"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6347924198",
+        "entrance": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8234368,
+          21.4201593
+        ]
+      },
+      "id": "node/6347924198"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6939548311",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "110"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8230331,
+          21.424106
+        ]
+      },
+      "id": "node/6939548311"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6939548312",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "108"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8232249,
+          21.4244004
+        ]
+      },
+      "id": "node/6939548312"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6939875313",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "171"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8256473,
+          21.4258286
+        ]
+      },
+      "id": "node/6939875313"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952678065",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "126"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.824128,
+          21.4230997
+        ]
+      },
+      "id": "node/6952678065"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952678066",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "125"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8240511,
+          21.4232073
+        ]
+      },
+      "id": "node/6952678066"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952678068",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "121"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8236056,
+          21.4232915
+        ]
+      },
+      "id": "node/6952678068"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952730361",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "109"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8231187,
+          21.4242646
+        ]
+      },
+      "id": "node/6952730361"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952780533",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "102"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8237933,
+          21.4250248
+        ]
+      },
+      "id": "node/6952780533"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952780534",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "177"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8247215,
+          21.4256044
+        ]
+      },
+      "id": "node/6952780534"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952781263",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "89",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8250574,
+          21.4208019
+        ]
+      },
+      "id": "node/6952781263"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952792222",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "70"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239401,
+          21.4221171
+        ]
+      },
+      "id": "node/6952792222"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952792223",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "73"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8238782,
+          21.421845
+        ]
+      },
+      "id": "node/6952792223"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952796607",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "23"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8274063,
+          21.4248184
+        ]
+      },
+      "id": "node/6952796607"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952796608",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "41"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8268586,
+          21.4247579
+        ]
+      },
+      "id": "node/6952796608"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952815064",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "116"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8230643,
+          21.4234909
+        ]
+      },
+      "id": "node/6952815064"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952821421",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "147"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8257612,
+          21.4242718
+        ]
+      },
+      "id": "node/6952821421"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952823256",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "152"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8260892,
+          21.4243127
+        ]
+      },
+      "id": "node/6952823256"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952825911",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "131"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245016,
+          21.423388
+        ]
+      },
+      "id": "node/6952825911"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952825986",
+        "description": "دخول ذوي الاحتياجات الخاصة",
+        "description:en": "Accessible entrance",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0",
+        "ref": "74",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239039,
+          21.421688
+        ]
+      },
+      "id": "node/6952825986"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6952830685",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "134"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8246182,
+          21.4235608
+        ]
+      },
+      "id": "node/6952830685"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6955924610",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0",
+        "ref": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8262726,
+          21.4210413
+        ]
+      },
+      "id": "node/6955924610"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6955924615",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0",
+        "ref": "4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8266054,
+          21.4211869
+        ]
+      },
+      "id": "node/6955924615"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6955934980",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8276581,
+          21.4219351
+        ]
+      },
+      "id": "node/6955934980"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7087051618",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "ref": "82"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243794,
+          21.4210054
+        ]
+      },
+      "id": "node/7087051618"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7087051619",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "ref": "83"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243931,
+          21.4209865
+        ]
+      },
+      "id": "node/7087051619"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7728594724",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0",
+        "name": "باب سلم الأرقم الكهربائي",
+        "name:ar": "باب سلم الأرقم الكهربائي",
+        "ref": "16",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8277405,
+          21.4224983
+        ]
+      },
+      "id": "node/7728594724"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8419284372",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "1",
+        "ref": "167"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8262801,
+          21.4260586
+        ]
+      },
+      "id": "node/8419284372"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8430227444",
+        "entrance": "yes",
+        "level": "1",
+        "ref": "167"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8263161,
+          21.4260579
+        ]
+      },
+      "id": "node/8430227444"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8455552511",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "1",
+        "ref": "105"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8233401,
+          21.4248566
+        ]
+      },
+      "id": "node/8455552511"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8455577720",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "1",
+        "ref": "175"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8249786,
+          21.4258731
+        ]
+      },
+      "id": "node/8455577720"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8715775972",
+        "entrance": "main",
+        "level": "1",
+        "name": "باب المروة - 25",
+        "name:ar": "باب المروة - 25",
+        "name:en": "Bab Al Marwah 25",
+        "name:tk": "Merwe Gapysy - 25",
+        "name:tr": "Merve Kapısı - 25",
+        "ref": "25",
+        "short_name:ar": "باب المروة",
+        "short_name:tk": "Merwe Gapysy",
+        "short_name:tr": "Merve Kapısı",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8273881,
+          21.4253089
+        ]
+      },
+      "id": "node/8715775972"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8747505998",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8274905,
+          21.4240699
+        ]
+      },
+      "id": "node/8747505998"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8756153753",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "name": "باب النبي",
+        "name:ar": "باب النبي",
+        "name:en": "Al Nabi Gate 14",
+        "ref": "14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8276781,
+          21.4222008
+        ]
+      },
+      "id": "node/8756153753"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8756604114",
+        "entrance": "yes",
+        "level": "0.5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8272306,
+          21.4222985
+        ]
+      },
+      "id": "node/8756604114"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559543",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "104"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8236159,
+          21.4249135
+        ]
+      },
+      "id": "node/8783559543"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559544",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "103"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8236984,
+          21.4249683
+        ]
+      },
+      "id": "node/8783559544"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559545",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "101"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8238786,
+          21.4250759
+        ]
+      },
+      "id": "node/8783559545"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559546",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "179"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245471,
+          21.4254926
+        ]
+      },
+      "id": "node/8783559546"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559547",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "178"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8246296,
+          21.4255473
+        ]
+      },
+      "id": "node/8783559547"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559548",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "176"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8248174,
+          21.4256577
+        ]
+      },
+      "id": "node/8783559548"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559593",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "ref": "77"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239744,
+          21.4215934
+        ]
+      },
+      "id": "node/8783559593"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783559594",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "-1",
+        "ref": "76"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239611,
+          21.4216101
+        ]
+      },
+      "id": "node/8783559594"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651499",
+        "door": "hinged",
+        "entrance": "yes",
+        "female": "yes",
+        "indoor": "door"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8241489,
+          21.4212315
+        ]
+      },
+      "id": "node/8783651499"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651500",
+        "door": "hinged",
+        "entrance": "yes",
+        "indoor": "door"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8241205,
+          21.421272
+        ]
+      },
+      "id": "node/8783651500"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651501",
+        "door": "hinged",
+        "entrance": "yes",
+        "indoor": "door"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8240921,
+          21.4213125
+        ]
+      },
+      "id": "node/8783651501"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651608",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "36"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8267429,
+          21.4251877
+        ]
+      },
+      "id": "node/8783651608"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651609",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "35"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8267317,
+          21.4252777
+        ]
+      },
+      "id": "node/8783651609"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651613",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "129"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8244521,
+          21.4233003
+        ]
+      },
+      "id": "node/8783651613"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651614",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "130"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8244745,
+          21.4233412
+        ]
+      },
+      "id": "node/8783651614"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651615",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "133"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245865,
+          21.4235238
+        ]
+      },
+      "id": "node/8783651615"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651616",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "135"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8246489,
+          21.4236006
+        ]
+      },
+      "id": "node/8783651616"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651619",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "138"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8248831,
+          21.4238427
+        ]
+      },
+      "id": "node/8783651619"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651620",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "140"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8249715,
+          21.4239124
+        ]
+      },
+      "id": "node/8783651620"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651622",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "142"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8253281,
+          21.4241268
+        ]
+      },
+      "id": "node/8783651622"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651623",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "144"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8254334,
+          21.4241705
+        ]
+      },
+      "id": "node/8783651623"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651626",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "146"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8257091,
+          21.4242621
+        ]
+      },
+      "id": "node/8783651626"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651627",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "151"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8260395,
+          21.4243081
+        ]
+      },
+      "id": "node/8783651627"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651628",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "150"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8259857,
+          21.4243031
+        ]
+      },
+      "id": "node/8783651628"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651629",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "148"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8258135,
+          21.4242793
+        ]
+      },
+      "id": "node/8783651629"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651630",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "155"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264091,
+          21.4245269
+        ]
+      },
+      "id": "node/8783651630"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651631",
+        "entrance": "main"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264404,
+          21.4246937
+        ]
+      },
+      "id": "node/8783651631"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651636",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "165"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264392,
+          21.4255618
+        ]
+      },
+      "id": "node/8783651636"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651637",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "164"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264365,
+          21.4254599
+        ]
+      },
+      "id": "node/8783651637"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651638",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "161"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264289,
+          21.42517
+        ]
+      },
+      "id": "node/8783651638"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651639",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "162"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264315,
+          21.4252683
+        ]
+      },
+      "id": "node/8783651639"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651640",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "163"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264339,
+          21.425361
+        ]
+      },
+      "id": "node/8783651640"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651641",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "159"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264237,
+          21.4249716
+        ]
+      },
+      "id": "node/8783651641"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651642",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "158"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264211,
+          21.4248736
+        ]
+      },
+      "id": "node/8783651642"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651644",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "160"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8264261,
+          21.4250628
+        ]
+      },
+      "id": "node/8783651644"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651648",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "169"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8259605,
+          21.4258574
+        ]
+      },
+      "id": "node/8783651648"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651649",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "170"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8258431,
+          21.4258456
+        ]
+      },
+      "id": "node/8783651649"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651654",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "174"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8252366,
+          21.4257583
+        ]
+      },
+      "id": "node/8783651654"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651655",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "173"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8253432,
+          21.4257733
+        ]
+      },
+      "id": "node/8783651655"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651661",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "106"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8233597,
+          21.4246037
+        ]
+      },
+      "id": "node/8783651661"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651662",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "107"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8232927,
+          21.4245001
+        ]
+      },
+      "id": "node/8783651662"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651677",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "123",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.823794,
+          21.4232223
+        ]
+      },
+      "id": "node/8783651677"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651678",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "122"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.823695,
+          21.4232587
+        ]
+      },
+      "id": "node/8783651678"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651679",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "120"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8235106,
+          21.4233264
+        ]
+      },
+      "id": "node/8783651679"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651750",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8270416,
+          21.4254558
+        ]
+      },
+      "id": "node/8783651750"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651752",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "38"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8267519,
+          21.4251155
+        ]
+      },
+      "id": "node/8783651752"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651772",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "36"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8250287,
+          21.4236708
+        ]
+      },
+      "id": "node/8783651772"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651773",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "66"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8241269,
+          21.422429
+        ]
+      },
+      "id": "node/8783651773"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651774",
+        "bicycle": "no",
+        "door": "hinged",
+        "entrance": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "motor_vehicle": "no",
+        "ref": "65"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8243216,
+          21.4225452
+        ]
+      },
+      "id": "node/8783651774"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651775",
+        "door": "no",
+        "entrance": "yes",
+        "level": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8253101,
+          21.4209576
+        ]
+      },
+      "id": "node/8783651775"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651801",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "72"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8238909,
+          21.421901
+        ]
+      },
+      "id": "node/8783651801"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651802",
+        "door": "hinged",
+        "entrance": "yes",
+        "level": "0.5",
+        "ref": "78"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239877,
+          21.4215062
+        ]
+      },
+      "id": "node/8783651802"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651840",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "85"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8245926,
+          21.4208312
+        ]
+      },
+      "id": "node/8783651840"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651841",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "86"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8246388,
+          21.4208221
+        ]
+      },
+      "id": "node/8783651841"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8783651842",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "87"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8248296,
+          21.4207846
+        ]
+      },
+      "id": "node/8783651842"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532075",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "156"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.826334,
+          21.4246346
+        ]
+      },
+      "id": "node/8785532075"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532078",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "157"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8263306,
+          21.4247557
+        ]
+      },
+      "id": "node/8785532078"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532080",
+        "entrance": "main"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8232186,
+          21.4234074
+        ]
+      },
+      "id": "node/8785532080"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532081",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "117"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8231904,
+          21.4235173
+        ]
+      },
+      "id": "node/8785532081"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532084",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "118"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8233252,
+          21.4234692
+        ]
+      },
+      "id": "node/8785532084"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532085",
+        "door": "hinged",
+        "entrance": "yes",
+        "ref": "124"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239086,
+          21.4232601
+        ]
+      },
+      "id": "node/8785532085"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8785532088",
+        "entrance": "main"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8239383,
+          21.4231418
+        ]
+      },
+      "id": "node/8785532088"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8796052404",
+        "door": "no",
+        "entrance": "yes",
+        "level": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8253077,
+          21.4209562
+        ]
+      },
+      "id": "node/8796052404"
+    }
+  ]
+}

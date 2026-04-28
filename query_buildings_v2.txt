@@ -1,0 +1,8 @@
+[out:json][timeout:60];
+(
+  way["amenity"="place_of_worship"](21.420,39.823,21.427,39.829);
+  relation["amenity"="place_of_worship"](21.420,39.823,21.427,39.829);
+);
+out body geom;
+>;
+out skel qt;

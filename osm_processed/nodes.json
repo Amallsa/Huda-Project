@@ -1,0 +1,7374 @@
+{
+  "nodes": [
+    {
+      "id": "way/584203412_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4249429,
+      "lng": 39.8272653,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250361,
+      "lng": 39.8272555,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4251372,
+      "lng": 39.8272464,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4251928,
+      "lng": 39.8272431,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252691,
+      "lng": 39.8272249,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252834,
+      "lng": 39.8271994,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252985,
+      "lng": 39.8271724,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.425298,
+      "lng": 39.8270944,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt8",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252695,
+      "lng": 39.8270433,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt9",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252185,
+      "lng": 39.8270082,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt10",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4251376,
+      "lng": 39.8270084,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt11",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.424922,
+      "lng": 39.8270377,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt12",
+      "name_ar": "المسعى بين الصفا والمروة",
+      "name_en": "Sa'i / Al Masa'a Safa - Marwa",
+      "lat": 21.4225821,
+      "lng": 39.8272828,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt13",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222033,
+      "lng": 39.8273211,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt14",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219368,
+      "lng": 39.827348,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt15",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218556,
+      "lng": 39.8273562,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt16",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218014,
+      "lng": 39.8273713,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt17",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217563,
+      "lng": 39.8274082,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt18",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217456,
+      "lng": 39.8274484,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt19",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217519,
+      "lng": 39.8274845,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt20",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421771,
+      "lng": 39.8275276,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt21",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218172,
+      "lng": 39.827568,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt22",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218692,
+      "lng": 39.8275824,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt23",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246824,
+      "lng": 39.8272934,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584203412_pt24",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4249429,
+      "lng": 39.8272653,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222751,
+      "lng": 39.8269308,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231427,
+      "lng": 39.8268041,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234022,
+      "lng": 39.8266126,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234887,
+      "lng": 39.8261593,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234569,
+      "lng": 39.8259829,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230782,
+      "lng": 39.8253304,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229326,
+      "lng": 39.8252337,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225132,
+      "lng": 39.8251417,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt8",
+      "name_ar": "طواف الدور الأول",
+      "name_en": "1st floor Tawaf",
+      "lat": 21.4223508,
+      "lng": 39.8251768,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt9",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4220631,
+      "lng": 39.8253796,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt10",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217576,
+      "lng": 39.825595,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt11",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216631,
+      "lng": 39.8257477,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt12",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215695,
+      "lng": 39.8262038,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt13",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215872,
+      "lng": 39.8262861,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt14",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216066,
+      "lng": 39.8263764,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt15",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218476,
+      "lng": 39.8267842,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830340_pt16",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222751,
+      "lng": 39.8269308,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224083,
+      "lng": 39.8265193,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225158,
+      "lng": 39.8265372,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4226232,
+      "lng": 39.8265195,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227208,
+      "lng": 39.826468,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227993,
+      "lng": 39.8263873,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228274,
+      "lng": 39.8263416,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228491,
+      "lng": 39.8262921,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228641,
+      "lng": 39.8262398,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt8",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228732,
+      "lng": 39.8261554,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt9",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228648,
+      "lng": 39.8260709,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt10",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228393,
+      "lng": 39.8259905,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt11",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227963,
+      "lng": 39.8259158,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt12",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227387,
+      "lng": 39.8258536,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt13",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4226693,
+      "lng": 39.8258071,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt14",
+      "name_ar": "طواف",
+      "name_en": "Tawaf",
+      "lat": 21.422592,
+      "lng": 39.8257788,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt15",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.422516,
+      "lng": 39.8257701,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt16",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224401,
+      "lng": 39.8257789,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt17",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223676,
+      "lng": 39.8258048,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt18",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223019,
+      "lng": 39.8258468,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt19",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222402,
+      "lng": 39.8259102,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt20",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221943,
+      "lng": 39.8259876,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt21",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221668,
+      "lng": 39.8260745,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt22",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221591,
+      "lng": 39.8261586,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt23",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221688,
+      "lng": 39.8262425,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt24",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221953,
+      "lng": 39.826322,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt25",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222487,
+      "lng": 39.8264078,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt26",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223215,
+      "lng": 39.8264752,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/584197021_pt27",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224083,
+      "lng": 39.8265193,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621306053_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4268142,
+      "lng": 39.8234093,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621306053_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4290345,
+      "lng": 39.8218507,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621306053_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4301285,
+      "lng": 39.8211367,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621306053_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4338834,
+      "lng": 39.8187345,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621307363_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4338883,
+      "lng": 39.8183106,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621307363_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4336506,
+      "lng": 39.8184636,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621307363_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4299725,
+      "lng": 39.820875,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621307363_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4288783,
+      "lng": 39.8215931,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621307363_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.426635,
+      "lng": 39.8231058,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621315108_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224354,
+      "lng": 39.8241224,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621315108_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224252,
+      "lng": 39.8241082,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621315108_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42249,
+      "lng": 39.8240589,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508716_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223596,
+      "lng": 39.8228926,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508716_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223375,
+      "lng": 39.8230784,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508716_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223385,
+      "lng": 39.8233558,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508718_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223385,
+      "lng": 39.8233558,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508718_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223512,
+      "lng": 39.8236232,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508718_pt2",
+      "name_ar": "جسر الشبيكة",
+      "name_en": "Al-Shabaika Bridge",
+      "lat": 21.4227431,
+      "lng": 39.8242692,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621508718_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225128,
+      "lng": 39.8244473,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244369,
+      "lng": 39.8264074,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42438,
+      "lng": 39.8262968,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243851,
+      "lng": 39.8261707,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243656,
+      "lng": 39.8258811,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242826,
+      "lng": 39.8255493,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240759,
+      "lng": 39.8250854,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237477,
+      "lng": 39.8246949,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234884,
+      "lng": 39.8244811,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt8",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233797,
+      "lng": 39.8244201,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt9",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232515,
+      "lng": 39.8243492,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621757507_pt10",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230626,
+      "lng": 39.824229,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798780_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241869,
+      "lng": 39.8255874,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798780_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240235,
+      "lng": 39.8256464,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798782_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423685,
+      "lng": 39.8247715,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798782_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236374,
+      "lng": 39.8248318,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798782_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235726,
+      "lng": 39.8249119,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798783_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257501,
+      "lng": 39.8261802,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798783_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4255794,
+      "lng": 39.8261762,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798783_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4253482,
+      "lng": 39.826175,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798783_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4247926,
+      "lng": 39.8261631,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798783_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246362,
+      "lng": 39.8261704,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798783_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243851,
+      "lng": 39.8261707,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798785_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242698,
+      "lng": 39.8262355,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621798785_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240857,
+      "lng": 39.8262311,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621800183_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231623,
+      "lng": 39.8244426,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621800183_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230976,
+      "lng": 39.8246059,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974252_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210447,
+      "lng": 39.8258406,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974252_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214012,
+      "lng": 39.8259237,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974252_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216808,
+      "lng": 39.8259861,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974253_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218069,
+      "lng": 39.8260161,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974253_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218558,
+      "lng": 39.8260296,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974253_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221668,
+      "lng": 39.8260745,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974254_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421232,
+      "lng": 39.8240461,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974254_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219372,
+      "lng": 39.8252043,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974254_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42208,
+      "lng": 39.8254521,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974255_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221483,
+      "lng": 39.8255635,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974255_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221802,
+      "lng": 39.8256169,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974255_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223019,
+      "lng": 39.8258468,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974256_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228378,
+      "lng": 39.8245696,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974256_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227602,
+      "lng": 39.8249716,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974256_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227017,
+      "lng": 39.8252668,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974257_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4226736,
+      "lng": 39.8253989,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974257_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4226591,
+      "lng": 39.8254572,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974257_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.422592,
+      "lng": 39.8257788,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974258_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4238175,
+      "lng": 39.8252692,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974258_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237419,
+      "lng": 39.8253225,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974258_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235876,
+      "lng": 39.8254313,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974258_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234327,
+      "lng": 39.8255363,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974258_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232085,
+      "lng": 39.8256986,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974259_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231053,
+      "lng": 39.8257734,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974259_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230578,
+      "lng": 39.8258054,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974259_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228393,
+      "lng": 39.8259905,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974260_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240151,
+      "lng": 39.8265147,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974260_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236549,
+      "lng": 39.8264226,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974260_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233784,
+      "lng": 39.8263648,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974261_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232492,
+      "lng": 39.8263371,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974261_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231996,
+      "lng": 39.8263278,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621974261_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228641,
+      "lng": 39.8262398,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621975052_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221953,
+      "lng": 39.826322,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621975052_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219419,
+      "lng": 39.8264354,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621975053_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219419,
+      "lng": 39.8264354,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621975053_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217134,
+      "lng": 39.8265826,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/621975053_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216978,
+      "lng": 39.8266348,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/669989168_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257566,
+      "lng": 39.8265113,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/669989168_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257501,
+      "lng": 39.8261802,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4253089,
+      "lng": 39.8273881,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4253286,
+      "lng": 39.8272592,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42535,
+      "lng": 39.827085,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42528,
+      "lng": 39.82692,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246146,
+      "lng": 39.8269844,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233262,
+      "lng": 39.8271668,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233,
+      "lng": 39.827089,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234093,
+      "lng": 39.8268648,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670399016_pt8",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234022,
+      "lng": 39.8266126,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670448571_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229524,
+      "lng": 39.8275792,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/670448571_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228816,
+      "lng": 39.8272419,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671037787_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236016,
+      "lng": 39.827576,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671037787_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423164,
+      "lng": 39.8276312,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671037789_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230322,
+      "lng": 39.8275662,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671037789_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423164,
+      "lng": 39.8276312,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671037789_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231655,
+      "lng": 39.8276529,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671049607_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230322,
+      "lng": 39.8275662,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671049607_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.422994,
+      "lng": 39.8272231,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671124131_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229888,
+      "lng": 39.8271744,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671124131_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229803,
+      "lng": 39.8270921,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671124131_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231986,
+      "lng": 39.8270751,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671124131_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423215,
+      "lng": 39.827074,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671124131_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232934,
+      "lng": 39.8269706,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671124131_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232621,
+      "lng": 39.82687,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671132674_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232621,
+      "lng": 39.82687,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671132674_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232137,
+      "lng": 39.8269065,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671132674_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231366,
+      "lng": 39.8269361,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671132674_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223162,
+      "lng": 39.8270354,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671135325_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229528,
+      "lng": 39.8276098,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671135325_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229524,
+      "lng": 39.8275792,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671136408_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246888,
+      "lng": 39.8273569,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671136408_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246824,
+      "lng": 39.8272934,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671147142_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224985,
+      "lng": 39.8262546,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671147142_pt1",
+      "name_ar": "خط بداية ونهاية الطواف المحاذي للحجر الأسود",
+      "name_en": "mark for Start/End of Tawaf",
+      "lat": 21.4224083,
+      "lng": 39.8265193,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671147142_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222904,
+      "lng": 39.8268401,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671342220_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210652,
+      "lng": 39.8243,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671342220_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210307,
+      "lng": 39.8243277,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671342220_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210019,
+      "lng": 39.824282,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671502756_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237841,
+      "lng": 39.8229705,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/671502756_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232515,
+      "lng": 39.8243492,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/672389917_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223162,
+      "lng": 39.8270354,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/672389917_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4220441,
+      "lng": 39.8269758,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/672389917_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219299,
+      "lng": 39.8272897,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/672389917_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219368,
+      "lng": 39.827348,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742712718_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242646,
+      "lng": 39.8231187,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742712718_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241956,
+      "lng": 39.8232349,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742712718_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234884,
+      "lng": 39.8244811,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742712720_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258286,
+      "lng": 39.8256473,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742712720_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.425702,
+      "lng": 39.8256679,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742712720_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243656,
+      "lng": 39.8258811,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742713806_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235697,
+      "lng": 39.8228559,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742713806_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237174,
+      "lng": 39.822935,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742713806_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237841,
+      "lng": 39.8229705,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742713806_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241956,
+      "lng": 39.8232349,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742713806_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246714,
+      "lng": 39.8235767,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714421_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246714,
+      "lng": 39.8235767,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714421_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250639,
+      "lng": 39.8240499,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714421_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252173,
+      "lng": 39.8242787,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714421_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4256075,
+      "lng": 39.8250723,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714548_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4256075,
+      "lng": 39.8250723,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714548_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.425702,
+      "lng": 39.8256679,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742714548_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257501,
+      "lng": 39.8261802,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742715416_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234884,
+      "lng": 39.8244811,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742715416_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234545,
+      "lng": 39.8245488,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742715417_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243656,
+      "lng": 39.8258811,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742715417_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242912,
+      "lng": 39.8258979,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742719347_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244632,
+      "lng": 39.827387,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/742719347_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244162,
+      "lng": 39.8269623,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743304369_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4238479,
+      "lng": 39.8255902,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743304369_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4238955,
+      "lng": 39.8255494,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743304369_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237419,
+      "lng": 39.8253225,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743304369_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236025,
+      "lng": 39.8250737,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743304369_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235543,
+      "lng": 39.8251108,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222049,
+      "lng": 39.8250523,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221923,
+      "lng": 39.8250254,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221585,
+      "lng": 39.8250485,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221343,
+      "lng": 39.8250664,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219372,
+      "lng": 39.8252043,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217296,
+      "lng": 39.8253455,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216986,
+      "lng": 39.8253637,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743651510_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216743,
+      "lng": 39.825385,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743653813_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214746,
+      "lng": 39.8257694,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743653813_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214348,
+      "lng": 39.8257613,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743653813_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214012,
+      "lng": 39.8259237,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743653813_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421374,
+      "lng": 39.8260711,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743653813_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214124,
+      "lng": 39.8260798,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743654764_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215713,
+      "lng": 39.8266801,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743654764_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215454,
+      "lng": 39.8267012,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743654764_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4213059,
+      "lng": 39.8268532,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743654971_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210413,
+      "lng": 39.8262726,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/743654971_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211268,
+      "lng": 39.8262547,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757590343_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4198883,
+      "lng": 39.8279425,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757590343_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4201993,
+      "lng": 39.8279304,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757923334_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229803,
+      "lng": 39.8270921,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757923334_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228648,
+      "lng": 39.8271094,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757923334_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223561,
+      "lng": 39.8271648,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757923334_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221961,
+      "lng": 39.8271862,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757923335_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221961,
+      "lng": 39.8271862,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/757923335_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222033,
+      "lng": 39.8273211,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/758811204_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228763,
+      "lng": 39.8271934,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/758811204_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228735,
+      "lng": 39.8271813,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/758811204_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228648,
+      "lng": 39.8271094,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/900920423_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231546,
+      "lng": 39.8267017,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/900920423_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227993,
+      "lng": 39.8263873,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/910620817_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258286,
+      "lng": 39.8256473,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/910620817_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4260967,
+      "lng": 39.8256259,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869657_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4247001,
+      "lng": 39.8274702,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869657_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244761,
+      "lng": 39.8274982,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869657_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244027,
+      "lng": 39.8275098,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869657_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243972,
+      "lng": 39.8274691,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869657_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241495,
+      "lng": 39.8275076,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869659_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240517,
+      "lng": 39.8275214,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869659_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240718,
+      "lng": 39.8275186,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869659_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240912,
+      "lng": 39.8275159,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869661_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240718,
+      "lng": 39.8275186,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/944869661_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240699,
+      "lng": 39.8274905,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/945834388_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222033,
+      "lng": 39.8276967,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/945834388_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222008,
+      "lng": 39.8276781,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/945834389_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223553,
+      "lng": 39.827684,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/945834389_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223494,
+      "lng": 39.8276612,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/945888679_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223494,
+      "lng": 39.8276612,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/945888679_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222985,
+      "lng": 39.8272306,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830309_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209952,
+      "lng": 39.8243672,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830309_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210054,
+      "lng": 39.8243794,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830310_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210223,
+      "lng": 39.8243683,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830310_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210146,
+      "lng": 39.8243555,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830310_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209952,
+      "lng": 39.8243672,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830310_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209771,
+      "lng": 39.82438,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830310_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209865,
+      "lng": 39.8243931,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830314_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216009,
+      "lng": 39.8239471,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830314_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216101,
+      "lng": 39.8239611,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830315_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421628,
+      "lng": 39.8239482,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830315_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216202,
+      "lng": 39.8239354,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830315_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216009,
+      "lng": 39.8239471,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830315_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215828,
+      "lng": 39.8239599,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830315_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215934,
+      "lng": 39.8239744,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830317_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4212056,
+      "lng": 39.824284,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830317_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4212301,
+      "lng": 39.8243186,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830319_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210946,
+      "lng": 39.8242939,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830319_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211169,
+      "lng": 39.8243464,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830321_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209631,
+      "lng": 39.8245111,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830321_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209492,
+      "lng": 39.8244899,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830321_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209167,
+      "lng": 39.8244405,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830324_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421068,
+      "lng": 39.8244049,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830324_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210457,
+      "lng": 39.8243711,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830325_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210683,
+      "lng": 39.8244047,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830325_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210456,
+      "lng": 39.8243711,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830328_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209258,
+      "lng": 39.8244543,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830328_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209631,
+      "lng": 39.8245111,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830329_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209256,
+      "lng": 39.824454,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830329_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209494,
+      "lng": 39.8244902,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830329_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209631,
+      "lng": 39.8245111,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830330_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421688,
+      "lng": 39.8239039,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830330_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217169,
+      "lng": 39.8239562,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830330_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217262,
+      "lng": 39.8239729,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830331_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216959,
+      "lng": 39.8239188,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830331_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217262,
+      "lng": 39.8239731,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830333_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215984,
+      "lng": 39.82404,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830333_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215784,
+      "lng": 39.8240045,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830336_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216955,
+      "lng": 39.8239187,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830336_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217164,
+      "lng": 39.8239565,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830336_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217256,
+      "lng": 39.8239724,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830341_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217296,
+      "lng": 39.8253455,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830341_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217457,
+      "lng": 39.8253729,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830342_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216986,
+      "lng": 39.8253637,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830342_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217181,
+      "lng": 39.8253943,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830343_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216743,
+      "lng": 39.825385,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830343_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216909,
+      "lng": 39.8254144,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830348_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221343,
+      "lng": 39.8250664,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830348_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221501,
+      "lng": 39.8250938,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830349_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221585,
+      "lng": 39.8250485,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830349_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221773,
+      "lng": 39.8250738,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830360_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214521,
+      "lng": 39.8241142,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830360_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214682,
+      "lng": 39.8241517,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830362_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215016,
+      "lng": 39.8240114,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830362_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215272,
+      "lng": 39.8240578,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830364_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4212276,
+      "lng": 39.8243203,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830364_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4212024,
+      "lng": 39.82428,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830364_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211776,
+      "lng": 39.8242371,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830365_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214682,
+      "lng": 39.8241519,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830365_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214447,
+      "lng": 39.824114,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830365_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214189,
+      "lng": 39.8240684,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830367_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214998,
+      "lng": 39.8240125,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830367_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215254,
+      "lng": 39.8240548,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830369_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214024,
+      "lng": 39.8241158,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830369_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214255,
+      "lng": 39.8240977,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830369_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214099,
+      "lng": 39.8240715,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830371_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211945,
+      "lng": 39.8242586,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830371_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211814,
+      "lng": 39.8242365,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830372_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210652,
+      "lng": 39.8243,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830372_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210928,
+      "lng": 39.8242975,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830372_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211179,
+      "lng": 39.8243413,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830399_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208993,
+      "lng": 39.8253471,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830399_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209576,
+      "lng": 39.8253101,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830406_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225544,
+      "lng": 39.8243138,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830406_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225602,
+      "lng": 39.8243274,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830406_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4226333,
+      "lng": 39.8242761,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830407_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215042,
+      "lng": 39.823926,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830407_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215319,
+      "lng": 39.8239684,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/948830407_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215062,
+      "lng": 39.8239877,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057261_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228972,
+      "lng": 39.8250022,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057261_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4229299,
+      "lng": 39.8250093,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057261_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.422922,
+      "lng": 39.825051,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057262_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225994,
+      "lng": 39.8249841,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057262_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4226079,
+      "lng": 39.8249416,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057262_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4227602,
+      "lng": 39.8249716,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057262_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228972,
+      "lng": 39.8250022,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057262_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4228898,
+      "lng": 39.8250435,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057267_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233038,
+      "lng": 39.8253201,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057267_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232783,
+      "lng": 39.8253374,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057268_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232868,
+      "lng": 39.8252868,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057268_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232583,
+      "lng": 39.8253078,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057270_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423267,
+      "lng": 39.8252607,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057270_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232396,
+      "lng": 39.8252786,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235771,
+      "lng": 39.8258304,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236022,
+      "lng": 39.8258168,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235806,
+      "lng": 39.8257805,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423564,
+      "lng": 39.8257546,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234327,
+      "lng": 39.8255363,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233038,
+      "lng": 39.8253201,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232868,
+      "lng": 39.8252868,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057273_pt7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423267,
+      "lng": 39.8252607,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057278_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423564,
+      "lng": 39.8257546,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057278_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235385,
+      "lng": 39.8257716,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057279_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235806,
+      "lng": 39.8257805,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057279_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235571,
+      "lng": 39.8258008,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057285_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232621,
+      "lng": 39.82687,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057285_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231546,
+      "lng": 39.8267017,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057292_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236831,
+      "lng": 39.8262774,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057292_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42369,
+      "lng": 39.8262423,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057292_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236512,
+      "lng": 39.8262336,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057293_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235807,
+      "lng": 39.8265783,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057293_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236204,
+      "lng": 39.8265867,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057293_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236549,
+      "lng": 39.8264226,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057293_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236831,
+      "lng": 39.8262774,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057293_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236449,
+      "lng": 39.8262684,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057295_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215896,
+      "lng": 39.8267097,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057295_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215454,
+      "lng": 39.8267012,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057295_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215519,
+      "lng": 39.8266501,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057296_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42166,
+      "lng": 39.8265743,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057296_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4217134,
+      "lng": 39.8265826,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057296_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216793,
+      "lng": 39.8266054,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057305_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421374,
+      "lng": 39.8260711,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057305_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4213674,
+      "lng": 39.8261062,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057305_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4214062,
+      "lng": 39.8261147,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057314_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225128,
+      "lng": 39.8244473,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057314_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224453,
+      "lng": 39.8244934,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057314_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4218137,
+      "lng": 39.8249307,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057314_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4220631,
+      "lng": 39.8253796,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057315_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210652,
+      "lng": 39.8264059,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949057315_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215872,
+      "lng": 39.8262861,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949646364_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248623,
+      "lng": 39.827417,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949646364_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248656,
+      "lng": 39.8274467,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949646366_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225614,
+      "lng": 39.8277123,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949646366_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225647,
+      "lng": 39.827742,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825306_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208849,
+      "lng": 39.8254567,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825306_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209214,
+      "lng": 39.8254314,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825306_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209406,
+      "lng": 39.8254181,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825306_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208993,
+      "lng": 39.8253471,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825307_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208052,
+      "lng": 39.8253037,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825307_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208441,
+      "lng": 39.8252775,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825307_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208549,
+      "lng": 39.8252708,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825307_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208993,
+      "lng": 39.8253471,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825310_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209277,
+      "lng": 39.8254624,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825310_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209138,
+      "lng": 39.8254367,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825310_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208931,
+      "lng": 39.825451,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825311_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208086,
+      "lng": 39.8252628,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825311_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208247,
+      "lng": 39.8252906,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/949825311_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4207976,
+      "lng": 39.8253088,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139173_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209562,
+      "lng": 39.8253077,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139173_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208994,
+      "lng": 39.8253473,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139173_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209405,
+      "lng": 39.8254181,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139173_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209305,
+      "lng": 39.8254251,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139174_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208356,
+      "lng": 39.8252833,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139174_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.420855,
+      "lng": 39.825271,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/950139174_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208994,
+      "lng": 39.8253473,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961081732_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237746,
+      "lng": 39.8276028,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961081732_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240534,
+      "lng": 39.8275646,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136052_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4239919,
+      "lng": 39.8275299,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136052_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237636,
+      "lng": 39.8275569,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136052_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236016,
+      "lng": 39.827576,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136057_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237717,
+      "lng": 39.8275827,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136057_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237731,
+      "lng": 39.8275921,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136057_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237746,
+      "lng": 39.8276028,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136057_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237759,
+      "lng": 39.827612,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136057_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237772,
+      "lng": 39.8276209,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136058_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236506,
+      "lng": 39.8276493,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136058_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237715,
+      "lng": 39.8276342,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136058_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237788,
+      "lng": 39.8276333,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136058_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4237772,
+      "lng": 39.8276209,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136059_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236425,
+      "lng": 39.8275979,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136059_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236441,
+      "lng": 39.8276081,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136059_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236455,
+      "lng": 39.8276177,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136059_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236472,
+      "lng": 39.8276286,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136059_pt4",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236486,
+      "lng": 39.8276372,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136059_pt5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236506,
+      "lng": 39.8276493,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136060_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236455,
+      "lng": 39.8276177,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136060_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236068,
+      "lng": 39.8276224,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136060_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236016,
+      "lng": 39.827576,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136061_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240683,
+      "lng": 39.8275626,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136061_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240769,
+      "lng": 39.8275616,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136061_pt2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.424075,
+      "lng": 39.8275458,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136061_pt3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240718,
+      "lng": 39.8275186,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136063_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240769,
+      "lng": 39.8275616,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136063_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240848,
+      "lng": 39.8275602,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136065_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240993,
+      "lng": 39.8275588,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136065_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244027,
+      "lng": 39.8275098,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136066_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244726,
+      "lng": 39.8274722,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/961136066_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244761,
+      "lng": 39.8274982,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/1087600525_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210239,
+      "lng": 39.8235558,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/1087600525_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210083,
+      "lng": 39.8235379,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/1087600526_pt0",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209283,
+      "lng": 39.82343,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "way/1087600526_pt1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209564,
+      "lng": 39.8234528,
+      "floor": 0,
+      "type": "waypoint",
+      "category": "footway"
+    },
+    {
+      "id": "gate_0",
+      "name_ar": "باب قريش 28",
+      "name_en": "Quraish Gate",
+      "lat": 21.4254428,
+      "lng": 39.8269231,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209022,
+      "lng": 39.8252202,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210042,
+      "lng": 39.8253842,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_3",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223466,
+      "lng": 39.824176,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_4",
+      "name_ar": "باب الملك فھد - 79",
+      "name_en": "King Fahd Gate - 79",
+      "lat": 21.421232,
+      "lng": 39.8240461,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_5",
+      "name_ar": "باب الفتح",
+      "name_en": "Fateh Gate",
+      "lat": 21.4240151,
+      "lng": 39.8265147,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_6",
+      "name_ar": "باب العمرة - 40",
+      "name_en": "Umra Gate 40",
+      "lat": 21.4228378,
+      "lng": 39.8245696,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4254685,
+      "lng": 39.8271687,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_8",
+      "name_ar": "باب السلام",
+      "name_en": "Bab Al Salam",
+      "lat": 21.4230322,
+      "lng": 39.8275662,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_9",
+      "name_ar": "باب المروة - 25",
+      "name_en": "Bab Al Marwah 25",
+      "lat": 21.4253183,
+      "lng": 39.8273872,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_10",
+      "name_ar": "باب الملك عبد العزیز (1)",
+      "name_en": "King Abdul Aziz Gate 1",
+      "lat": 21.4210447,
+      "lng": 39.8258406,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_11",
+      "name_ar": "باب الكعبة",
+      "name_en": "Bab al Kaaba",
+      "lat": 21.4225173,
+      "lng": 39.8262411,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_12",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225544,
+      "lng": 39.8243138,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_13",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225597,
+      "lng": 39.8245256,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_14",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224512,
+      "lng": 39.8243476,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_15",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4224354,
+      "lng": 39.8241224,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_16",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222608,
+      "lng": 39.8240354,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_17",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208086,
+      "lng": 39.8252628,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_18",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209277,
+      "lng": 39.8254624,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_19",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210994,
+      "lng": 39.8255488,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_20",
+      "name_ar": "باب علي",
+      "name_en": "باب علي",
+      "lat": 21.4229524,
+      "lng": 39.8275792,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_21",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4223494,
+      "lng": 39.8276612,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_22",
+      "name_ar": "باب الحديبية",
+      "name_en": "Bab al-Hudaybiyah",
+      "lat": 21.4233538,
+      "lng": 39.824743,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_23",
+      "name_ar": "باب 3 أجياد",
+      "name_en": "Bab Ajyad - Gate 3",
+      "lat": 21.4210652,
+      "lng": 39.8264059,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_24",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241024,
+      "lng": 39.825277,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_25",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4238083,
+      "lng": 39.8248492,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_26",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241467,
+      "lng": 39.8253797,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_27",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242912,
+      "lng": 39.8258979,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_28",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4238785,
+      "lng": 39.8249317,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_29",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234545,
+      "lng": 39.8245488,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_30",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240786,
+      "lng": 39.8259286,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_31",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.420775,
+      "lng": 39.8248784,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_32",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4220685,
+      "lng": 39.823929,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_33",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244162,
+      "lng": 39.8269623,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_34",
+      "name_ar": "إلى باب العمرة",
+      "name_en": "To Umra Gate",
+      "lat": 21.4226591,
+      "lng": 39.8254572,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_35",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230626,
+      "lng": 39.824229,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_36",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244369,
+      "lng": 39.8264074,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_37",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240235,
+      "lng": 39.8256464,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_38",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241869,
+      "lng": 39.8255874,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_39",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235726,
+      "lng": 39.8249119,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_40",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423685,
+      "lng": 39.8247715,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_41",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240857,
+      "lng": 39.8262311,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_42",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242698,
+      "lng": 39.8262355,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_43",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231623,
+      "lng": 39.8244426,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_44",
+      "name_ar": "باب الملك عبد الله",
+      "name_en": "King Abdullah Gate -100",
+      "lat": 21.4253914,
+      "lng": 39.824132,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_45",
+      "name_ar": "باب أجياد 5",
+      "name_en": "Ajyad Gate 5",
+      "lat": 21.4213059,
+      "lng": 39.8268532,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_46",
+      "name_ar": "باب الصفا",
+      "name_en": "As-Safa Gate",
+      "lat": 21.4219419,
+      "lng": 39.8264354,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_47",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4251852,
+      "lng": 39.8274041,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_48",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257566,
+      "lng": 39.8265113,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_49",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258671,
+      "lng": 39.8260695,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_50",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257905,
+      "lng": 39.8254521,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_51",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233679,
+      "lng": 39.8233973,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_52",
+      "name_ar": "Bani Shaibah Bridge Gate - 21",
+      "name_en": "Bani Shaibah Bridge Gate - 21",
+      "lat": 21.4244632,
+      "lng": 39.827387,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_53",
+      "name_ar": "باب بني شيبة 22",
+      "name_en": "22 Bani Shaibah Gate",
+      "lat": 21.4246888,
+      "lng": 39.8273569,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_54",
+      "name_ar": "إلى باب الملك عبد العزيز",
+      "name_en": "To King Abdul Aziz Gate",
+      "lat": 21.4218558,
+      "lng": 39.8260296,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_55",
+      "name_ar": "إلى باب الملك فهد",
+      "name_en": "To King Fahd Gate",
+      "lat": 21.4221802,
+      "lng": 39.8256169,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_56",
+      "name_ar": "إلى باب الفتح",
+      "name_en": "To Fateh Gate",
+      "lat": 21.4231996,
+      "lng": 39.8263278,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_57",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210223,
+      "lng": 39.8243683,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_58",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421628,
+      "lng": 39.8239482,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_59",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210652,
+      "lng": 39.8243,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_60",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209167,
+      "lng": 39.8244405,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_61",
+      "name_ar": "باب القدس 35",
+      "name_en": "Al Quds Gate 35",
+      "lat": 21.4238175,
+      "lng": 39.8252692,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_62",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4201593,
+      "lng": 39.8234368,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_63",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.424106,
+      "lng": 39.8230331,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_64",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4244004,
+      "lng": 39.8232249,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_65",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258286,
+      "lng": 39.8256473,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_66",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4230997,
+      "lng": 39.824128,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_67",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232073,
+      "lng": 39.8240511,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_68",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232915,
+      "lng": 39.8236056,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_69",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242646,
+      "lng": 39.8231187,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_70",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250248,
+      "lng": 39.8237933,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_71",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4256044,
+      "lng": 39.8247215,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_72",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208019,
+      "lng": 39.8250574,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_73",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4221171,
+      "lng": 39.8239401,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_74",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421845,
+      "lng": 39.8238782,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_75",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248184,
+      "lng": 39.8274063,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_76",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4247579,
+      "lng": 39.8268586,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_77",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234909,
+      "lng": 39.8230643,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_78",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242718,
+      "lng": 39.8257612,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_79",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243127,
+      "lng": 39.8260892,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_80",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.423388,
+      "lng": 39.8245016,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_81",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421688,
+      "lng": 39.8239039,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_82",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235608,
+      "lng": 39.8246182,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_83",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210413,
+      "lng": 39.8262726,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_84",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4211869,
+      "lng": 39.8266054,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_85",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4219351,
+      "lng": 39.8276581,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_86",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4210054,
+      "lng": 39.8243794,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_87",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209865,
+      "lng": 39.8243931,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_88",
+      "name_ar": "باب سلم الأرقم الكهربائي",
+      "name_en": "باب سلم الأرقم الكهربائي",
+      "lat": 21.4224983,
+      "lng": 39.8277405,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_89",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4260586,
+      "lng": 39.8262801,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_90",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4260579,
+      "lng": 39.8263161,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_91",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248566,
+      "lng": 39.8233401,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_92",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258731,
+      "lng": 39.8249786,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_93",
+      "name_ar": "باب المروة - 25",
+      "name_en": "Bab Al Marwah 25",
+      "lat": 21.4253089,
+      "lng": 39.8273881,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_94",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4240699,
+      "lng": 39.8274905,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_95",
+      "name_ar": "باب النبي",
+      "name_en": "Al Nabi Gate 14",
+      "lat": 21.4222008,
+      "lng": 39.8276781,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_96",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4222985,
+      "lng": 39.8272306,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_97",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4249135,
+      "lng": 39.8236159,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_98",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4249683,
+      "lng": 39.8236984,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_99",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250759,
+      "lng": 39.8238786,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_100",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4254926,
+      "lng": 39.8245471,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_101",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4255473,
+      "lng": 39.8246296,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_102",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4256577,
+      "lng": 39.8248174,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_103",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215934,
+      "lng": 39.8239744,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_104",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4216101,
+      "lng": 39.8239611,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_105",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4212315,
+      "lng": 39.8241489,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_106",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421272,
+      "lng": 39.8241205,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_107",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4213125,
+      "lng": 39.8240921,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_108",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4251877,
+      "lng": 39.8267429,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_109",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252777,
+      "lng": 39.8267317,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_110",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233003,
+      "lng": 39.8244521,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_111",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233412,
+      "lng": 39.8244745,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_112",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235238,
+      "lng": 39.8245865,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_113",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236006,
+      "lng": 39.8246489,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_114",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4238427,
+      "lng": 39.8248831,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_115",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4239124,
+      "lng": 39.8249715,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_116",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241268,
+      "lng": 39.8253281,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_117",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4241705,
+      "lng": 39.8254334,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_118",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242621,
+      "lng": 39.8257091,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_119",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243081,
+      "lng": 39.8260395,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_120",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4243031,
+      "lng": 39.8259857,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_121",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4242793,
+      "lng": 39.8258135,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_122",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4245269,
+      "lng": 39.8264091,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_123",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246937,
+      "lng": 39.8264404,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_124",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4255618,
+      "lng": 39.8264392,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_125",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4254599,
+      "lng": 39.8264365,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_126",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42517,
+      "lng": 39.8264289,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_127",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4252683,
+      "lng": 39.8264315,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_128",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.425361,
+      "lng": 39.8264339,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_129",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4249716,
+      "lng": 39.8264237,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_130",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248736,
+      "lng": 39.8264211,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_131",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250628,
+      "lng": 39.8264261,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_132",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258574,
+      "lng": 39.8259605,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_133",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258456,
+      "lng": 39.8258431,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_134",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257583,
+      "lng": 39.8252366,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_135",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4257733,
+      "lng": 39.8253432,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_136",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246037,
+      "lng": 39.8233597,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_137",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4245001,
+      "lng": 39.8232927,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_138",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232223,
+      "lng": 39.823794,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_139",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232587,
+      "lng": 39.823695,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_140",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4233264,
+      "lng": 39.8235106,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_141",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4254558,
+      "lng": 39.8270416,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_142",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4251155,
+      "lng": 39.8267519,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_143",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4236708,
+      "lng": 39.8250287,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_144",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.422429,
+      "lng": 39.8241269,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_145",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225452,
+      "lng": 39.8243216,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_146",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209576,
+      "lng": 39.8253101,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_147",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.421901,
+      "lng": 39.8238909,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_148",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4215062,
+      "lng": 39.8239877,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_149",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208312,
+      "lng": 39.8245926,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_150",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4208221,
+      "lng": 39.8246388,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_151",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4207846,
+      "lng": 39.8248296,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_152",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4246346,
+      "lng": 39.826334,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_153",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4247557,
+      "lng": 39.8263306,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_154",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234074,
+      "lng": 39.8232186,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_155",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4235173,
+      "lng": 39.8231904,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_156",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4234692,
+      "lng": 39.8233252,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_157",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4232601,
+      "lng": 39.8239086,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_158",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231418,
+      "lng": 39.8239383,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_159",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4209562,
+      "lng": 39.8253077,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_0",
+      "name_ar": "باب المروة - 25",
+      "name_en": "Bab Al Marwah 25",
+      "lat": 21.4253183,
+      "lng": 39.8273872,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_1",
+      "name_ar": "الصفا",
+      "name_en": "As Safa",
+      "lat": 21.4217996,
+      "lng": 39.8274307,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_2",
+      "name_ar": "المروة",
+      "name_en": "Al Marwa",
+      "lat": 21.4251754,
+      "lng": 39.8271276,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_3",
+      "name_ar": "باب الكعبة",
+      "name_en": "Bab al Kaaba",
+      "lat": 21.4225173,
+      "lng": 39.8262411,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_4",
+      "name_ar": "باب الصفا",
+      "name_en": "As-Safa Gate",
+      "lat": 21.4219419,
+      "lng": 39.8264354,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_5",
+      "name_ar": "باب المروة - 25",
+      "name_en": "Bab Al Marwah 25",
+      "lat": 21.4253089,
+      "lng": 39.8273881,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_6",
+      "name_ar": "إلى الدور الأول للمطاف",
+      "name_en": "To Mataf First Floor",
+      "lat": 21.4203959,
+      "lng": 39.8266698,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_0",
+      "name_ar": "دورات مياه الرجال - 6",
+      "name_en": "Men's Toilets - 6",
+      "lat": 21.4204508,
+      "lng": 39.8231372,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_1",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4265989,
+      "lng": 39.8252752,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_2",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4266483,
+      "lng": 39.8256969,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_3",
+      "name_ar": "دورات مياه الرجال - 13",
+      "name_en": "Men's Toilets - 13",
+      "lat": 21.4261655,
+      "lng": 39.8250195,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_4",
+      "name_ar": "دورات مياه النساء - 14",
+      "name_en": "Women's Toiltets - 14",
+      "lat": 21.4263157,
+      "lng": 39.8260134,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_5",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4260335,
+      "lng": 39.8246296,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_6",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.42608,
+      "lng": 39.8238216,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_7",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258504,
+      "lng": 39.8234695,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_8",
+      "name_ar": "دورات مياه النساء - 11",
+      "name_en": "Women's Toiltets - 11",
+      "lat": 21.4252093,
+      "lng": 39.8232884,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_9",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4249317,
+      "lng": 39.8230268,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_10",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4231774,
+      "lng": 39.8230239,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_11",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4204047,
+      "lng": 39.8244831,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_12",
+      "name_ar": "دورات مياه الرجال - 3",
+      "name_en": "Men's Toilets - 3",
+      "lat": 21.419966,
+      "lng": 39.8261451,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_13",
+      "name_ar": "حمامات نساء 4",
+      "name_en": "Women's Toilets - 4",
+      "lat": 21.4200069,
+      "lng": 39.8249748,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_14",
+      "name_ar": "مستشفى الحرم للطوارئ",
+      "name_en": "Al Haram Emergency Hospital",
+      "lat": 21.4267071,
+      "lng": 39.8232661,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_15",
+      "name_ar": "ابوبكر الصديق-الطابق الثالث",
+      "name_en": "Masjid Abu Baker As-Siddiq - 3rd Floor",
+      "lat": 21.420018,
+      "lng": 39.8242339,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_16",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248517,
+      "lng": 39.8286892,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_17",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250444,
+      "lng": 39.8282164,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_18",
+      "name_ar": "مكتب الإفتاء الديني",
+      "name_en": "Religious Guidance Office",
+      "lat": 21.4217735,
+      "lng": 39.8239342,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_19",
+      "name_ar": "مكتب الإفتاء الديني",
+      "name_en": "Religious Guidance Office",
+      "lat": 21.4209205,
+      "lng": 39.8246751,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_20",
+      "name_ar": "حمامات رجال",
+      "name_en": "Men's WC - 8",
+      "lat": 21.4206025,
+      "lng": 39.8237035,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_21",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.420029,
+      "lng": 39.8270862,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_22",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4200382,
+      "lng": 39.8263764,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_23",
+      "name_ar": "إلى باب العمرة",
+      "name_en": "To Umra Gate",
+      "lat": 21.4226591,
+      "lng": 39.8254572,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_24",
+      "name_ar": "باب الصفا",
+      "name_en": "As-Safa Gate",
+      "lat": 21.4219419,
+      "lng": 39.8264354,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_25",
+      "name_ar": "إلى الدور الأرضي من المسعى",
+      "name_en": "To Masa'a Ground Floor",
+      "lat": 21.4232621,
+      "lng": 39.82687,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_26",
+      "name_ar": "إلى باب الملك عبد العزيز",
+      "name_en": "To King Abdul Aziz Gate",
+      "lat": 21.4218558,
+      "lng": 39.8260296,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_27",
+      "name_ar": "إلى باب الملك فهد",
+      "name_en": "To King Fahd Gate",
+      "lat": 21.4221802,
+      "lng": 39.8256169,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_28",
+      "name_ar": "إلى توسعة الملك عبد الله",
+      "name_en": "To King Abdullah Expansion",
+      "lat": 21.4230578,
+      "lng": 39.8258054,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_29",
+      "name_ar": "إلى باب الفتح",
+      "name_en": "To Fateh Gate",
+      "lat": 21.4231996,
+      "lng": 39.8263278,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_30",
+      "name_ar": "إلى المسعى",
+      "name_en": "To Masa'a",
+      "lat": 21.4231546,
+      "lng": 39.8267017,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_31",
+      "name_ar": "سلم الملك فهد رقم 80",
+      "name_en": "King Fahd Stair No. 80",
+      "lat": 21.4210767,
+      "lng": 39.8242008,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_32",
+      "name_ar": "إلى مكتبة المسجد الحرام",
+      "name_en": "To Library al-Masjid al-Haram",
+      "lat": 21.4210307,
+      "lng": 39.8243277,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_33",
+      "name_ar": "إلى قبو المسعى",
+      "name_en": "To Masa'a Basement",
+      "lat": 21.4231986,
+      "lng": 39.8270751,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_34",
+      "name_ar": "Masjid al Haram Map",
+      "name_en": "Masjid al Haram Map",
+      "lat": 21.420928,
+      "lng": 39.8232464,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_35",
+      "name_ar": "Masjid al Haram Map",
+      "name_en": "Masjid al Haram Map",
+      "lat": 21.4206984,
+      "lng": 39.8236373,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_36",
+      "name_ar": "Masjid al Haram Map",
+      "name_en": "Masjid al Haram Map",
+      "lat": 21.4201529,
+      "lng": 39.8249666,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_37",
+      "name_ar": "Masjid al Haram Map",
+      "name_en": "Masjid al Haram Map",
+      "lat": 21.4248282,
+      "lng": 39.8281714,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_38",
+      "name_ar": "إلى الدور الأول للمطاف",
+      "name_en": "To Mataf First Floor",
+      "lat": 21.4203959,
+      "lng": 39.8266698,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_39",
+      "name_ar": "ترجمة خطب الجمعة إلى لغة الإشارة",
+      "name_en": "ترجمة خطب الجمعة إلى لغة الإشارة",
+      "lat": 21.4210911,
+      "lng": 39.825449,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_40",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.425182,
+      "lng": 39.8233198,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_41",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4204201,
+      "lng": 39.8231105,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_42",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248131,
+      "lng": 39.823173,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_43",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4250853,
+      "lng": 39.8234278,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_44",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4258793,
+      "lng": 39.8247166,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_45",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4260241,
+      "lng": 39.8251846,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_46",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4261464,
+      "lng": 39.8260322,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_47",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4248656,
+      "lng": 39.8274467,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "gate_48",
+      "name_ar": "",
+      "name_en": "",
+      "lat": 21.4225647,
+      "lng": 39.827742,
+      "floor": 0,
+      "type": "gate",
+      "category": "entrance"
+    },
+    {
+      "id": "building_0",
+      "name_ar": "الكعبة",
+      "name_en": "Kaaba",
+      "lat": 21.422520483333333,
+      "lng": 39.826180066666666,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_1",
+      "name_ar": "فندق دار التوحيد",
+      "name_en": "Dar Al Tawhid InterContinental",
+      "lat": 21.42102907142857,
+      "lng": 39.82279678571429,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_2",
+      "name_ar": "قصر الصفا",
+      "name_en": "Al Safa Royal Palace",
+      "lat": 21.422533939726026,
+      "lng": 39.828775146575346,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_3",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.420803139130435,
+      "lng": 39.827369669565215,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_4",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.4210401,
+      "lng": 39.82831222,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_5",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.420812627272724,
+      "lng": 39.82793146363636,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_6",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42079406,
+      "lng": 39.828528459999994,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_7",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42073954,
+      "lng": 39.82836612,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_8",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42090608,
+      "lng": 39.829034840000006,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_9",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42096202,
+      "lng": 39.82868988,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_10",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42124378,
+      "lng": 39.828709759999995,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_11",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42086588,
+      "lng": 39.82884142,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_12",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42119592857143,
+      "lng": 39.829118928571425,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_13",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.421467999999997,
+      "lng": 39.828650440000004,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_14",
+      "name_ar": "مبنى",
+      "name_en": "Al Massa Hotel",
+      "lat": 21.419885813333334,
+      "lng": 39.82809944666667,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_15",
+      "name_ar": "فنادق ميره الساحة",
+      "name_en": "Mira Saha Hotel",
+      "lat": 21.420043839999998,
+      "lng": 39.8282066,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_16",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.4206676625,
+      "lng": 39.828039725,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_17",
+      "name_ar": "الرئاسة العامة لشؤون المسجد الحرام والمسجد النبوي",
+      "name_en": "General Presidency of the Affairs of the two Holy Mosques",
+      "lat": 21.419981981818182,
+      "lng": 39.828544418181814,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_18",
+      "name_ar": "الحجر",
+      "name_en": "Al-Hijr (Hateem)",
+      "lat": 21.42261311304348,
+      "lng": 39.826121513043475,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_19",
+      "name_ar": "فندق مريديان",
+      "name_en": "Le Meridien Makkah Hotel",
+      "lat": 21.420227427272724,
+      "lng": 39.82916118181818,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_20",
+      "name_ar": "دورات مياه الرجال - 6",
+      "name_en": "Men's Toilets - 6",
+      "lat": 21.420395223529415,
+      "lng": 39.82315848823529,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_21",
+      "name_ar": "مقام إبراهيم",
+      "name_en": "Maqam Ibrahim",
+      "lat": 21.422578171428572,
+      "lng": 39.82630601428571,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_22",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.4265444,
+      "lng": 39.82533044,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_23",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.426583479999998,
+      "lng": 39.82574746,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_24",
+      "name_ar": "دورات مياه الرجال - 13",
+      "name_en": "Men's Toilets - 13",
+      "lat": 21.42610604,
+      "lng": 39.82509384,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_25",
+      "name_ar": "دورات مياه النساء - 14",
+      "name_en": "Women's Toiltets - 14",
+      "lat": 21.42624292,
+      "lng": 39.82606442,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_26",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.425981139999998,
+      "lng": 39.82470774,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_27",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.426040519999997,
+      "lng": 39.823912039999996,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_28",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.4258198,
+      "lng": 39.8235598,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_29",
+      "name_ar": "دورات مياه النساء - 11",
+      "name_en": "Women's Toiltets - 11",
+      "lat": 21.425112300000002,
+      "lng": 39.82332976666667,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_30",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.4248461,
+      "lng": 39.82305976,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_31",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.423117859999998,
+      "lng": 39.823092880000004,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_32",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42411327142857,
+      "lng": 39.82560124285715,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_33",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.423627214285716,
+      "lng": 39.82485737142857,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_34",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.423136983333336,
+      "lng": 39.82452811666667,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_35",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.424178416666667,
+      "lng": 39.82621866666667,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_36",
+      "name_ar": "حمامات القشاشية",
+      "name_en": "حمامات القشاشية",
+      "lat": 21.425143022222223,
+      "lng": 39.82813266666667,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_37",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42034822,
+      "lng": 39.8245341,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_38",
+      "name_ar": "مركز المقام السكني",
+      "name_en": "Al-Maqam al-Sakani Hotel",
+      "lat": 21.420023880000002,
+      "lng": 39.8280859,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_39",
+      "name_ar": "دورات مياه الرجال - 3",
+      "name_en": "Men's Toilets - 3",
+      "lat": 21.41997408,
+      "lng": 39.8262443,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_40",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.41997678,
+      "lng": 39.827128619999996,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_41",
+      "name_ar": "حمامات نساء 4",
+      "name_en": "Women's Toilets - 4",
+      "lat": 21.419950714285715,
+      "lng": 39.82507185714286,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_42",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.420091463157895,
+      "lng": 39.82357572105263,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_43",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.419841717391304,
+      "lng": 39.82432780869565,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_44",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.421046760000003,
+      "lng": 39.82712886,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_45",
+      "name_ar": "الهلال الاحمر",
+      "name_en": "Red Crescent",
+      "lat": 21.4224289,
+      "lng": 39.82308744,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_46",
+      "name_ar": "صناديق الأمانات - 7",
+      "name_en": "Luggage Lockers - 7",
+      "lat": 21.42182464,
+      "lng": 39.823222220000005,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_47",
+      "name_ar": "صناديق الأمانات - 4",
+      "name_en": "Luggage Lockers - 4",
+      "lat": 21.42173234,
+      "lng": 39.82315224,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_48",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42011434,
+      "lng": 39.825847599999996,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_49",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.4201549125,
+      "lng": 39.82593755,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_50",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.425144257142854,
+      "lng": 39.82300871428571,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_51",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.426256557142857,
+      "lng": 39.82484771428572,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_52",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42660925714286,
+      "lng": 39.8262899,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    },
+    {
+      "id": "building_53",
+      "name_ar": "مبنى",
+      "name_en": "Building",
+      "lat": 21.42729881212121,
+      "lng": 39.82709425757576,
+      "floor": 0,
+      "type": "poi",
+      "category": "building"
+    }
+  ]
+}
