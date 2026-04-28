@@ -396,8 +396,7 @@ backend/migrations/create_pois.sql      — هجرة نقاط الاهتمام
 | QA-06 | ✨ توثيق API (Swagger) | 🟡 جزئي | متوسطة | FastAPI يولد /docs تلقائياً، بس يحتاج وصف أحسن |
 | QA-07 | ✨ README شامل | 🔲 لم يبدأ | متوسطة | تعليمات التشغيل لكل عضو جديد |
 | QA-08 | ✨ اختبار الأداء (Load Testing) | 🔲 لم يبدأ | منخفضة | locust أو k6 |
-| QA-09 | ✨ بناء APK/IPA للتوزيع | 🔲 لم يبدأ | عالية | EAS Build |
-| QA-10 | ✨ تنسيق Sprint Planning | 🔲 لم يبدأ | عالية | تقسيم على أسبوعين |
+| QA-09 | ✨ تنسيق Sprint Planning | 🔲 لم يبدأ | عالية | تقسيم على أسبوعين |
 
 ---
 
@@ -408,8 +407,7 @@ backend/migrations/create_pois.sql      — هجرة نقاط الاهتمام
 | 🔴 1 | تعبئة routing_nodes + routing_edges بالقاعدة | DB + BE-2 | بدونها المسارات تعتمد على ملفات Python فقط |
 | 🔴 2 | WebSocket للمجموعات | BE-1 | تتبع الأعضاء لحظياً |
 | 🔴 3 | تتبع GPS الحقيقي | FE-1 | حالياً كله mock location |
-| 🔴 4 | بناء APK/IPA | QA | لازم نقدر نوزع التطبيق |
-| 🔴 5 | Unit Tests | QA + BE-1 | ضمان استقرار APIs |
+| 🔴 4 | Unit Tests | QA + BE-1 | ضمان استقرار APIs |
 
 ---
 
