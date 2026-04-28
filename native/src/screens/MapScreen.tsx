@@ -4,7 +4,7 @@
  * عرض المسار بدقة عالية مع النقاط الوسطية (via points)
  */
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -33,7 +33,9 @@ import {
   getStepIcon,
   getRouteGradient,
 } from '../services/routing';
-import { updateMockPosition, getLastPosition } from '../services/locationTracking';
+import { updateMockPosition, getLastPosition, calculateBearing } from '../services/locationTracking';
+import * as voiceGuidance from '../services/voiceGuidance';
+import * as haptic from '../services/haptic';
 
 const { width, height } = Dimensions.get('window');
 
@@ -70,6 +72,11 @@ export default function MapScreen() {
   const [currentStep, setCurrentStep] = useState(0);
   const [accessibleMode, setAccessibleMode] = useState(false);
   const [mockUserPos, setMockUserPos] = useState<{ lat: number; lng: number }>({ lat: 21.4225, lng: 39.8262 });
+  const [isVoiceEnabled, setIsVoiceEnabled] = useState(true);
+  const [isHapticEnabled, setIsHapticEnabled] = useState(true);
+  const [mockDistance, setMockDistance] = useState<number | null>(null);
+  const lastSpokenDir = useRef<string>('');
+  const lastSpokenAt = useRef<number>(0);
 
   // Update selected destination when language changes
   useEffect(() => {
@@ -78,6 +85,66 @@ export default function MapScreen() {
       setSelectedDestination(currentDest);
     }
   }, [i18n.language]);
+
+  // Initialize voice guidance
+  useEffect(() => {
+    voiceGuidance.initVoiceGuidance(i18n.language === 'ar' ? 'ar' : 'en');
+    updateMockPosition(21.4225, 39.8262);
+    return () => { voiceGuidance.stopSpeaking(); };
+  }, []);
+
+  // Distance helper
+  const calcDist = (lat1: number, lng1: number, lat2: number, lng2: number) => {
+    const R = 6371000, toRad = (d: number) => (d * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  };
+
+  // Direction info for voice guidance
+  const getDirectionLabel = (angle: number) => {
+    const a = ((angle % 360) + 360) % 360;
+    const isAr = i18n.language === 'ar';
+    if (a < 22.5 || a >= 337.5) return isAr ? '\u0633\u0650\u0631 \u0644\u0644\u0623\u0645\u0627\u0645' : 'Go straight';
+    if (a < 67.5)               return isAr ? '\u064a\u0645\u064a\u0646 \u0642\u0644\u064a\u0644\u0627\u064b' : 'Slight right';
+    if (a < 112.5)              return isAr ? '\u0627\u062a\u062c\u0647 \u064a\u0645\u064a\u0646\u0627\u064b' : 'Turn right';
+    if (a < 157.5)              return isAr ? '\u064a\u0645\u064a\u0646 \u062d\u0627\u062f' : 'Sharp right';
+    if (a < 202.5)              return isAr ? '\u0627\u0633\u062a\u062f\u0650\u0631 \u0644\u0644\u062e\u0644\u0641' : 'U-turn';
+    if (a < 247.5)              return isAr ? '\u064a\u0633\u0627\u0631 \u062d\u0627\u062f' : 'Sharp left';
+    if (a < 292.5)              return isAr ? '\u0627\u062a\u062c\u0647 \u064a\u0633\u0627\u0631\u0627\u064b' : 'Turn left';
+    return isAr ? '\u064a\u0633\u0627\u0631 \u0642\u0644\u064a\u0644\u0627\u064b' : 'Slight left';
+  };
+
+  // Update after mock movement
+  const onMockMove = useCallback((newPos: { lat: number; lng: number }) => {
+    const dest = selectedDestination;
+    const dist = calcDist(newPos.lat, newPos.lng, dest.lat, dest.lng);
+    setMockDistance(dist);
+
+    // Calculate direction
+    const bear = calculateBearing(newPos.lat, newPos.lng, dest.lat, dest.lng);
+    const dirLabel = getDirectionLabel(bear);
+
+    // Voice guidance with cooldown
+    if (isVoiceEnabled) {
+      const now = Date.now();
+      if (lastSpokenDir.current !== dirLabel && now - lastSpokenAt.current > 4000) {
+        voiceGuidance.speak(dirLabel, 'normal');
+        lastSpokenDir.current = dirLabel;
+        lastSpokenAt.current = now;
+      }
+    }
+
+    // Haptic
+    if (isHapticEnabled) haptic.lightImpact();
+
+    // Arrival
+    if (dist <= 5) {
+      const msg = i18n.language === 'ar' ? '\u0644\u0642\u062f \u0648\u0635\u0644\u062a \u0625\u0644\u0649 \u0648\u062c\u0647\u062a\u0643' : 'You have reached your destination';
+      voiceGuidance.speak(msg, 'urgent');
+      haptic.destinationReached();
+    }
+  }, [selectedDestination, isVoiceEnabled, isHapticEnabled, i18n.language]);
 
   // الحصول على موقع المستخدم
   useEffect(() => {
@@ -173,71 +240,62 @@ export default function MapScreen() {
     }
   }, [userLocation]);
 
-  // Movement simulation for mock location
+  // Movement simulation for mock location - bearing-aware
   const moveForward = () => {
-    const step = 0.0001;
+    const step = 0.00003; // ~3m toward target
     setMockUserPos(prev => {
-      const newPos = { lat: prev.lat + step, lng: prev.lng };
+      const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng);
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
       updateMockPosition(newPos.lat, newPos.lng);
-      // Move map to follow user
+      onMockMove(newPos);
       if (mapRef.current) {
-        mapRef.current.animateToRegion({
-          latitude: newPos.lat,
-          longitude: newPos.lng,
-          latitudeDelta: 0.001,
-          longitudeDelta: 0.001,
-        });
+        mapRef.current.animateToRegion({ latitude: newPos.lat, longitude: newPos.lng, latitudeDelta: 0.002, longitudeDelta: 0.002 });
       }
       return newPos;
     });
   };
 
   const moveBackward = () => {
-    const step = 0.0001;
+    const step = 0.00003;
     setMockUserPos(prev => {
-      const newPos = { lat: prev.lat - step, lng: prev.lng };
+      const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng) + 180;
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
       updateMockPosition(newPos.lat, newPos.lng);
+      onMockMove(newPos);
       if (mapRef.current) {
-        mapRef.current.animateToRegion({
-          latitude: newPos.lat,
-          longitude: newPos.lng,
-          latitudeDelta: 0.001,
-          longitudeDelta: 0.001,
-        });
+        mapRef.current.animateToRegion({ latitude: newPos.lat, longitude: newPos.lng, latitudeDelta: 0.002, longitudeDelta: 0.002 });
       }
       return newPos;
     });
   };
 
   const moveLeft = () => {
-    const step = 0.0001;
+    const step = 0.00003;
     setMockUserPos(prev => {
-      const newPos = { lat: prev.lat, lng: prev.lng - step };
+      const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng) - 90;
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
       updateMockPosition(newPos.lat, newPos.lng);
+      onMockMove(newPos);
       if (mapRef.current) {
-        mapRef.current.animateToRegion({
-          latitude: newPos.lat,
-          longitude: newPos.lng,
-          latitudeDelta: 0.001,
-          longitudeDelta: 0.001,
-        });
+        mapRef.current.animateToRegion({ latitude: newPos.lat, longitude: newPos.lng, latitudeDelta: 0.002, longitudeDelta: 0.002 });
       }
       return newPos;
     });
   };
 
   const moveRight = () => {
-    const step = 0.0001;
+    const step = 0.00003;
     setMockUserPos(prev => {
-      const newPos = { lat: prev.lat, lng: prev.lng + step };
+      const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng) + 90;
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
       updateMockPosition(newPos.lat, newPos.lng);
+      onMockMove(newPos);
       if (mapRef.current) {
-        mapRef.current.animateToRegion({
-          latitude: newPos.lat,
-          longitude: newPos.lng,
-          latitudeDelta: 0.001,
-          longitudeDelta: 0.001,
-        });
+        mapRef.current.animateToRegion({ latitude: newPos.lat, longitude: newPos.lng, latitudeDelta: 0.002, longitudeDelta: 0.002 });
       }
       return newPos;
     });
@@ -468,10 +526,34 @@ export default function MapScreen() {
         </View>
       )}
 
+      {/* Mock Distance Badge */}
+      {mockDistance !== null && (
+        <View style={styles.mockDistBadge}>
+          <Text style={styles.mockDistText}>{mockDistance}m</Text>
+          <Text style={styles.mockDistLabel}>{i18n.language === 'ar' ? 'المسافة الوهمية' : 'Mock Distance'}</Text>
+        </View>
+      )}
+
+      {/* Voice/Haptic Toggles */}
+      <View style={styles.togglesContainer}>
+        <TouchableOpacity
+          style={[styles.toggleBtn, isVoiceEnabled && styles.toggleBtnActive]}
+          onPress={() => { setIsVoiceEnabled(v => { voiceGuidance.setMuted(v); return !v; }); }}
+        >
+          <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={20} color={isVoiceEnabled ? '#3B82F6' : '#9CA3AF'} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.toggleBtn, isHapticEnabled && styles.toggleBtnActive]}
+          onPress={() => setIsHapticEnabled(v => !v)}
+        >
+          <Ionicons name={isHapticEnabled ? 'phone-portrait' : 'phone-portrait-outline'} size={20} color={isHapticEnabled ? '#3B82F6' : '#9CA3AF'} />
+        </TouchableOpacity>
+      </View>
+
       {/* Joystick Controls - Bottom Right */}
       <View style={styles.joystickContainer}>
         <View style={styles.joystickRow}>
-          <TouchableOpacity style={styles.joystickBtn} onPress={moveForward}>
+          <TouchableOpacity style={[styles.joystickBtn, styles.joystickBtnMain]} onPress={moveForward}>
             <Ionicons name="arrow-up" size={20} color="#fff" />
           </TouchableOpacity>
         </View>
@@ -479,6 +561,9 @@ export default function MapScreen() {
           <TouchableOpacity style={styles.joystickBtn} onPress={moveLeft}>
             <Ionicons name="arrow-back" size={20} color="#fff" />
           </TouchableOpacity>
+          <View style={styles.joystickCenter}>
+            <View style={styles.joystickDot} />
+          </View>
           <TouchableOpacity style={styles.joystickBtn} onPress={moveRight}>
             <Ionicons name="arrow-forward" size={20} color="#fff" />
           </TouchableOpacity>
@@ -685,38 +770,95 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
+  // Mock distance badge
+  mockDistBadge: {
+    position: 'absolute',
+    top: 110,
+    left: 16,
+    backgroundColor: '#fff',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 4,
+    alignItems: 'center',
+  },
+  mockDistText: { fontSize: 18, fontWeight: 'bold', color: '#3B82F6' },
+  mockDistLabel: { fontSize: 10, color: '#9CA3AF', marginTop: 2 },
+
+  // Voice/Haptic Toggles
+  togglesContainer: {
+    position: 'absolute',
+    left: 16,
+    bottom: 280,
+    gap: 8,
+  },
+  toggleBtn: {
+    backgroundColor: '#fff',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  toggleBtnActive: {
+    backgroundColor: '#EFF6FF',
+    borderWidth: 1,
+    borderColor: '#3B82F6',
+  },
+
   // Joystick Controls
   joystickContainer: {
     position: 'absolute',
     bottom: 100,
     right: 10,
-    width: 100,
-    height: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(0,0,0,0.55)',
+    borderRadius: 16,
     padding: 8,
     zIndex: 100,
+    gap: 4,
   },
   joystickRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 4,
     justifyContent: 'center',
   },
   joystickBtn: {
-    width: 28,
-    height: 28,
-    backgroundColor: 'rgba(27, 94, 59, 0.95)',
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    backgroundColor: 'rgba(59,130,246,0.7)',
+    borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#fff',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.5,
-    shadowRadius: 3,
-    elevation: 5,
+    borderColor: 'rgba(255,255,255,0.3)',
+  },
+  joystickBtnMain: {
+    backgroundColor: 'rgba(34,197,94,0.8)',
+    borderColor: '#22c55e',
+  },
+  joystickCenter: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  joystickDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#fff',
   },
 });

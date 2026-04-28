@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet,
   Animated, Easing, Modal, ScrollView, Dimensions,
@@ -11,6 +11,9 @@ import * as Location from 'expo-location';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { getAccessToken } from '../services/api';
+import * as voiceGuidance from '../services/voiceGuidance';
+import * as haptic from '../services/haptic';
+import { updateMockPosition, getLastPosition } from '../services/locationTracking';
 
 const { width: W, height: H } = Dimensions.get('window');
 
@@ -74,9 +77,15 @@ export default function ARNavigationScreen() {
   const compassAnim = useRef(new Animated.Value(0)).current;
   const prevHeading = useRef(0);
 
-  // Location
-  const [userPos, setUserPos] = useState<{ lat: number; lng: number } | null>(null);
+  // Location - use mock position for testing
+  const [userPos, setUserPos] = useState<{ lat: number; lng: number }>({ lat: 21.4225, lng: 39.8262 });
   const [distance, setDistance] = useState<number | null>(null);
+
+  // Voice & Haptic
+  const [isVoiceEnabled, setIsVoiceEnabled] = useState(true);
+  const [isHapticEnabled, setIsHapticEnabled] = useState(true);
+  const lastSpokenDirection = useRef<string>('');
+  const lastSpokenTime = useRef<number>(0);
 
   // Destinations from API
   const [destinations, setDestinations] = useState<Destination[]>([]);
@@ -173,20 +182,108 @@ export default function ARNavigationScreen() {
     fetchDestinations();
   }, [targetLocation, targetName]);
 
-  // Location
+  // Initialize mock location and voice
   useEffect(() => {
-    (async () => {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return;
-      const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
-      setUserPos({ lat: loc.coords.latitude, lng: loc.coords.longitude });
-      // Watch
-      Location.watchPositionAsync(
-        { accuracy: Location.Accuracy.High, distanceInterval: 2 },
-        (l) => setUserPos({ lat: l.coords.latitude, lng: l.coords.longitude })
-      );
-    })();
+    updateMockPosition(21.4225, 39.8262);
+    voiceGuidance.initVoiceGuidance(lang);
+    return () => { voiceGuidance.stopSpeaking(); };
   }, []);
+
+  // Auto-update direction to target with voice + haptic
+  const updateDirectionToTarget = useCallback(() => {
+    if (!userPos || !selectedDest) return;
+
+    const dist = calcDistance(userPos.lat, userPos.lng, selectedDest.lat, selectedDest.lng);
+    setDistance(dist);
+
+    const bear = calcBearing(userPos.lat, userPos.lng, selectedDest.lat, selectedDest.lng);
+    const rel = ((bear - heading) + 360) % 360;
+    const info = getDirectionInfo(rel);
+
+    // Voice: only if direction label changed + cooldown
+    if (isVoiceEnabled) {
+      const now = Date.now();
+      const changed = lastSpokenDirection.current !== info.label;
+      if (changed && now - lastSpokenTime.current > 4000) {
+        voiceGuidance.speak(info.label, 'normal');
+        lastSpokenDirection.current = info.label;
+        lastSpokenTime.current = now;
+      }
+    }
+
+    // Haptic on direction change
+    if (isHapticEnabled && lastSpokenDirection.current !== info.label) {
+      if (info.label.includes('خلف') || info.label.includes('حاد')) {
+        haptic.heavyImpact();
+      } else {
+        haptic.mediumImpact();
+      }
+    }
+
+    // Check arrival
+    if (dist <= 3) {
+      voiceGuidance.speak(lang === 'ar' ? 'لقد وصلت إلى وجهتك' : 'You have reached your destination', 'urgent');
+      haptic.destinationReached();
+    }
+  }, [userPos, selectedDest, heading, isVoiceEnabled, isHapticEnabled, lang]);
+
+  // Movement functions - bearing-aware
+  const moveForward = () => {
+    if (!selectedDest) return;
+    const step = 0.00003; // ~3m
+    setUserPos(prev => {
+      const bear = calcBearing(prev.lat, prev.lng, selectedDest.lat, selectedDest.lng);
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
+      updateMockPosition(newPos.lat, newPos.lng);
+      if (isHapticEnabled) haptic.lightImpact();
+      return newPos;
+    });
+  };
+
+  const moveBackward = () => {
+    if (!selectedDest) return;
+    const step = 0.00003;
+    setUserPos(prev => {
+      const bear = calcBearing(prev.lat, prev.lng, selectedDest.lat, selectedDest.lng) + 180;
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
+      updateMockPosition(newPos.lat, newPos.lng);
+      if (isHapticEnabled) haptic.lightImpact();
+      return newPos;
+    });
+  };
+
+  const moveLeft = () => {
+    if (!selectedDest) return;
+    const step = 0.00003;
+    setUserPos(prev => {
+      const bear = calcBearing(prev.lat, prev.lng, selectedDest.lat, selectedDest.lng) - 90;
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
+      updateMockPosition(newPos.lat, newPos.lng);
+      if (isHapticEnabled) haptic.lightImpact();
+      return newPos;
+    });
+  };
+
+  const moveRight = () => {
+    if (!selectedDest) return;
+    const step = 0.00003;
+    setUserPos(prev => {
+      const bear = calcBearing(prev.lat, prev.lng, selectedDest.lat, selectedDest.lng) + 90;
+      const rad = (bear * Math.PI) / 180;
+      const newPos = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
+      updateMockPosition(newPos.lat, newPos.lng);
+      if (isHapticEnabled) haptic.lightImpact();
+      return newPos;
+    });
+  };
+
+  // Recalculate direction every time position changes
+  useEffect(() => {
+    updateDirectionToTarget();
+  }, [userPos, selectedDest, updateDirectionToTarget]);
 
   // Derived values
   const bearing = userPos && selectedDest
@@ -300,13 +397,29 @@ export default function ARNavigationScreen() {
         </View>
       )}
 
+      {/* ─── VOICE / HAPTIC TOGGLES ─── */}
+      <View style={[s.togglesWrap, { top: insets.top + 80, left: 16 }]}>
+        <TouchableOpacity
+          style={[s.toggleBtn, isVoiceEnabled && s.toggleBtnActive]}
+          onPress={() => { setIsVoiceEnabled(v => { const nv = !v; voiceGuidance.setMuted(nv ? false : true); return nv; }); }}
+        >
+          <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={20} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[s.toggleBtn, isHapticEnabled && s.toggleBtnActive]}
+          onPress={() => setIsHapticEnabled(v => !v)}
+        >
+          <Ionicons name={isHapticEnabled ? 'phone-portrait' : 'phone-portrait-outline'} size={20} color="#fff" />
+        </TouchableOpacity>
+      </View>
+
       {/* ─── COMPACT JOYSTICK CONTROLS (Bottom Right) ─── */}
       <View style={[s.joystickWrap, { bottom: insets.bottom + 100, right: 16 }]}>
-        {/* Top - Forward */}
+        {/* Top - Forward (toward target) */}
         <View style={s.joystickRow}>
           <TouchableOpacity
             style={[s.joystickBtn, s.joystickMain]}
-            onPress={() => {}}
+            onPress={moveForward}
             activeOpacity={0.7}
           >
             <Ionicons name="chevron-up" size={20} color="#fff" />
@@ -315,7 +428,7 @@ export default function ARNavigationScreen() {
         
         {/* Middle - Left, Center, Right */}
         <View style={s.joystickRow}>
-          <TouchableOpacity style={[s.joystickBtn]} activeOpacity={0.7}>
+          <TouchableOpacity style={[s.joystickBtn]} onPress={moveLeft} activeOpacity={0.7}>
             <Ionicons name="chevron-back" size={18} color="#fff" />
           </TouchableOpacity>
           
@@ -323,14 +436,14 @@ export default function ARNavigationScreen() {
             <View style={s.joystickCenterDot} />
           </TouchableOpacity>
           
-          <TouchableOpacity style={[s.joystickBtn]} activeOpacity={0.7}>
+          <TouchableOpacity style={[s.joystickBtn]} onPress={moveRight} activeOpacity={0.7}>
             <Ionicons name="chevron-forward" size={18} color="#fff" />
           </TouchableOpacity>
         </View>
         
-        {/* Bottom - Backward */}
+        {/* Bottom - Backward (away from target) */}
         <View style={s.joystickRow}>
-          <TouchableOpacity style={[s.joystickBtn]} activeOpacity={0.7}>
+          <TouchableOpacity style={[s.joystickBtn]} onPress={moveBackward} activeOpacity={0.7}>
             <Ionicons name="chevron-down" size={20} color="#fff" />
           </TouchableOpacity>
         </View>
@@ -437,6 +550,11 @@ const s = StyleSheet.create({
   destItem: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#ffffff08' },
   destItemIcon: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   destItemName: { flex: 1, color: 'white', fontSize: 16 },
+  
+  // Toggle buttons
+  togglesWrap: { position: 'absolute', gap: 10, zIndex: 10 },
+  toggleBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#00000055', borderWidth: 1, borderColor: '#ffffff20', alignItems: 'center', justifyContent: 'center' },
+  toggleBtnActive: { backgroundColor: '#22c55e55', borderColor: '#22c55e' },
   
   // Compact Joystick Styles
   joystickWrap: { position: 'absolute', backgroundColor: '#00000060', borderRadius: 16, padding: 8, borderWidth: 1, borderColor: '#ffffff20', gap: 6 },

@@ -987,6 +987,45 @@ export default function ARScreen() {
     );
   }
 
+  // Get direction text and icon for the current direction
+  const getDirectionText = () => {
+    const map: Record<string, { text: string; icon: string }> = {
+      forward: { text: lang === 'ar' ? 'أكمل مباشرة' : 'Continue Straight', icon: 'arrow-up' },
+      slightRight: { text: lang === 'ar' ? 'انعطف يميناً قليلاً' : 'Slight Right', icon: 'arrow-up' },
+      right: { text: lang === 'ar' ? 'اتجه يميناً' : 'Turn Right', icon: 'return-down-forward' },
+      sharpRight: { text: lang === 'ar' ? 'دور يميناً بقوة' : 'Sharp Right', icon: 'return-down-forward' },
+      slightLeft: { text: lang === 'ar' ? 'انعطف يساراً قليلاً' : 'Slight Left', icon: 'arrow-up' },
+      left: { text: lang === 'ar' ? 'اتجه يساراً' : 'Turn Left', icon: 'return-down-back' },
+      sharpLeft: { text: lang === 'ar' ? 'دور يساراً بقوة' : 'Sharp Left', icon: 'return-down-back' },
+      uTurn: { text: lang === 'ar' ? 'استدر للخلف' : 'U-Turn', icon: 'refresh' },
+    };
+    return map[currentDirection as string] || map.forward;
+  };
+
+  // Get next turn info
+  const getNextTurnText = () => {
+    const map: Record<string, string> = {
+      forward: lang === 'ar' ? 'مباشرة' : 'Straight',
+      right: lang === 'ar' ? 'يمين' : 'Right',
+      left: lang === 'ar' ? 'يسار' : 'Left',
+      slightRight: lang === 'ar' ? 'يمين قليلاً' : 'Slight Right',
+      slightLeft: lang === 'ar' ? 'يسار قليلاً' : 'Slight Left',
+      sharpRight: lang === 'ar' ? 'يمين حاد' : 'Sharp Right',
+      sharpLeft: lang === 'ar' ? 'يسار حاد' : 'Sharp Left',
+      uTurn: lang === 'ar' ? 'استدارة' : 'U-Turn',
+    };
+    return map[currentDirection as string] || map.forward;
+  };
+
+  // Estimate walking time (avg 1.2m/s)
+  const getEstimatedTime = () => {
+    const numDist = destination?.distance || 0;
+    const mins = Math.max(1, Math.round(numDist / 72));
+    return `${mins} ${lang === 'ar' ? 'دقيقة' : 'min'}`;
+  };
+
+  const dirInfo = getDirectionText();
+
   return (
     <View style={s.container} {...panResponder.panHandlers}>
       {/* Camera View */}
@@ -996,184 +1035,180 @@ export default function ARScreen() {
         facing="back"
       />
 
-      {/* 🎯 AR Visual Elements - Center Direction Arrow */}
-      {destination && (
-        <View style={s.arDirectionContainer} pointerEvents="none">
-          {/* Instruction Banner - Clear Text */}
-          <View style={s.instructionBanner}>
-            <Text style={s.instructionBannerText}>
-              {currentDirection === 'forward' && '⬆️ امشِ للأمام'}
-              {currentDirection === 'left' && '⬅️ اتجه يساراً'}
-              {currentDirection === 'right' && '➡️ اتجه يميناً'}
-              {currentDirection === 'slightLeft' && '↖️ انعطف يساراً قليلاً'}
-              {currentDirection === 'slightRight' && '↗️ انعطف يميناً قليلاً'}
-              {currentDirection === 'sharpLeft' && '⬅️⬅️ دور يساراً بقوة'}
-              {currentDirection === 'sharpRight' && '➡️➡️ دور يميناً بقوة'}
-              {currentDirection === 'uTurn' && '🔄 استدر للخلف'}
+      {/* ═══ TOP: Direction Card ═══ */}
+      <View style={[s.topCard, { paddingTop: insets.top + 8 }]}>  
+        <View style={s.topCardInner}>
+          <View style={s.topCardArrow}>
+            <Ionicons name={dirInfo.icon as any} size={28} color="#00E676" />
+          </View>
+          <View style={s.topCardInfo}>
+            <Text style={s.topCardTitle}>{dirInfo.text}</Text>
+            <Text style={s.topCardDistance}>{distance}</Text>
+            <Text style={s.topCardDest}>
+              {lang === 'ar' ? 'باتجاه' : 'Towards'} {destination?.name || t('navigation.destination')}
             </Text>
           </View>
+        </View>
+      </View>
 
-          {/* Floating 3D Arrow with glow animation */}
-          <Animated.View
-            style={[
-              s.arrow3DContainer,
-              { transform: [{ rotate: (arrowRotation as any).__getValue() + 'deg' }] }
-            ]}
-          >
-            {/* Glow layers */}
-            <View style={s.arrowGlowOuter} />
-            <View style={s.arrowGlowMiddle} />
-            <View style={s.arrowGlowInner} />
-            
-            {/* Main arrow with 3D effect */}
-            <View style={s.arrowMain3D}>
-              <MaterialCommunityIcons name="navigation" size={70} color="#FFD700" />
-            </View>
-            
-            {/* Light beam passing through */}
-            <View style={s.lightBeam}>
-              <View style={s.lightBeam1} />
-              <View style={s.lightBeam2} />
-            </View>
-            
-            {/* Pulsing ring */}
-            <Animated.View style={[s.pulseRing3D, { transform: [{ scale: pulseAnim }] }]} />
-          </Animated.View>
+      {/* ═══ LEFT: Sidebar Tools ═══ */}
+      <View style={[s.leftSidebar, { top: insets.top + 120 }]}>  
+        <TouchableOpacity style={s.sidebarBtn} onPress={() => setShowSearch(true)}>
+          <MaterialCommunityIcons name="compass-outline" size={22} color="#fff" />
+          <Text style={s.sidebarLabel}>{lang === 'ar' ? 'بوصلة' : 'Compass'}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={s.sidebarBtn} onPress={toggleVoice}>
+          <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={22} color="#fff" />
+          <Text style={s.sidebarLabel}>{lang === 'ar' ? 'الصوت' : 'Sound'}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={s.sidebarBtn} onPress={() => setShowPoiSelector(true)}>
+          <MaterialCommunityIcons name="map-outline" size={22} color="#fff" />
+          <Text style={s.sidebarLabel}>{lang === 'ar' ? 'خريطة' : 'Map'}</Text>
+        </TouchableOpacity>
+      </View>
 
-          {/* Distance ring */}
-          <View style={s.arDistanceRing}>
-            <Text style={s.arDistanceText}>{distance}</Text>
-            <Text style={s.arDestinationName}>
-              {destination?.name || t('navigation.destination')}
-            </Text>
+      {/* ═══ RIGHT: Floor Indicator ═══ */}
+      <View style={[s.rightSidebar, { top: insets.top + 140 }]}>
+        <View style={s.floorItem}>
+          <Text style={s.floorNum}>2</Text>
+          <Text style={s.floorLabel}>{lang === 'ar' ? 'علوي' : 'Upper'}</Text>
+        </View>
+        <View style={[s.floorItem, s.floorItemActive]}>
+          <Text style={[s.floorNum, s.floorNumActive]}>1</Text>
+          <Text style={[s.floorLabel, s.floorLabelActive]}>{lang === 'ar' ? 'أرضي' : 'Ground'}</Text>
+        </View>
+        <View style={s.floorItem}>
+          <Text style={s.floorNum}>B1</Text>
+          <Text style={s.floorLabel}>{lang === 'ar' ? 'سفلي' : 'Lower'}</Text>
+        </View>
+      </View>
+
+      {/* ═══ CENTER: AR Green Marker on Ground ═══ */}
+      {destination && (
+        <View style={s.arCenterMarker} pointerEvents="none">
+          <Animated.View style={[s.markerPulseOuter, { transform: [{ scale: pulseAnim }] }]} />
+          <View style={s.markerGreenDot}>
+            <Ionicons name="location" size={24} color="#fff" />
+          </View>
+          <View style={s.markerDistancePill}>
+            <Text style={s.markerDistanceText}>{distance}</Text>
           </View>
         </View>
       )}
 
-      {/* Radar-style indicator at bottom */}
-      <View style={s.radarContainer} pointerEvents="none">
-        <View style={s.radarCircle}>
-          <View style={s.radarDot} />
-          <Animated.View
-            style={[
-              s.radarSweep,
-              { transform: [{ rotate: (radarRotation as any).__getValue() + 'deg' }] }
-            ]}
-          />
-        </View>
-        <Text style={s.radarText}>{t('ar.scanning')}</Text>
-      </View>
-
-      {/* AR Markers Overlay */}
+      {/* ═══ AR Markers Overlay ═══ */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        {markers.map((marker, index) => (
+        {markers.map((marker) => (
           <Animated.View
             key={marker.point.id}
             style={[
               s.marker,
               {
-                left: marker.screenPosition.x - 40,
-                top: marker.screenPosition.y - 60,
+                left: marker.screenPosition.x - 30,
+                top: marker.screenPosition.y - 50,
                 transform: [{ scale: marker.scale }],
                 opacity: marker.opacity,
               },
             ]}
           >
-            {/* Marker Icon */}
-            <View
-              style={[
-                s.markerIcon,
-                { backgroundColor: marker.point.color },
-              ]}
-            >
+            <View style={[s.markerIcon, { backgroundColor: marker.point.color }]}>
               {isEmoji(marker.point.icon) ? (
-                <Text style={{ fontSize: 20 }}>{marker.point.icon}</Text>
+                <Text style={{ fontSize: 16 }}>{marker.point.icon}</Text>
               ) : (
-                <Ionicons
-                  name={getValidIcon(marker.point.icon) as any}
-                  size={24}
-                  color="#fff"
-                />
+                <Ionicons name={getValidIcon(marker.point.icon) as any} size={18} color="#fff" />
               )}
             </View>
-
-            {/* Marker Label */}
             <View style={s.markerLabel}>
-              <Text style={s.markerText}>
-                {isRTL ? marker.point.nameAr : marker.point.name}
-              </Text>
-              <Text style={s.markerDistance}>
-                {Math.round(marker.screenPosition.distance)}m
-              </Text>
+              <Text style={s.markerText}>{isRTL ? marker.point.nameAr : marker.point.name}</Text>
+              <Text style={s.markerDistLabel}>{Math.round(marker.screenPosition.distance)}m</Text>
             </View>
-
-            {/* Pulsing ring */}
-            <Animated.View
-              style={[
-                s.pulseRing,
-                {
-                  transform: [{ scale: pulseAnim }],
-                  opacity: Animated.subtract(1, Animated.divide(pulseAnim, 2)),
-                },
-              ]}
-            />
           </Animated.View>
         ))}
       </View>
 
-      {/* Top Control Bar */}
-      <View style={[s.topBar, { paddingTop: insets.top + 10 }]}>
-        <TouchableOpacity style={s.controlBtn} onPress={exitAR}>
-          <Ionicons name="close" size={28} color="#fff" />
-        </TouchableOpacity>
-
-        <View style={s.distanceBadge}>
-          <Text style={s.distanceText}>{distance}</Text>
+      {/* ═══ BOTTOM: Navigation Panel ═══ */}
+      <View style={[s.bottomPanel, { paddingBottom: insets.bottom + 8 }]}>
+        {/* Navigation Info Row */}
+        <View style={s.navInfoRow}>
+          {/* Left: Destination */}
+          <View style={s.navInfoLeft}>
+            <View style={s.navDestIcon}>
+              <Ionicons name="navigate" size={18} color="#00E676" />
+            </View>
+            <View>
+              <Text style={s.navDestName} numberOfLines={1}>
+                {lang === 'ar' ? 'إلى' : 'To'} {destination?.name || t('navigation.destination')}
+              </Text>
+              <Text style={s.navDestMeta}>{distance}  ·  {getEstimatedTime()}</Text>
+            </View>
+          </View>
+          {/* Right: Next Turn */}
+          <View style={s.navInfoRight}>
+            <Text style={s.nextTurnLabel}>{lang === 'ar' ? 'المنعطف التالي' : 'Next Turn'}</Text>
+            <View style={s.nextTurnRow}>
+              <View style={s.nextTurnIconWrap}>
+                <Ionicons name={dirInfo.icon as any} size={22} color="#fff" />
+              </View>
+              <Text style={s.nextTurnText}>{getNextTurnText()}</Text>
+            </View>
+          </View>
         </View>
 
-        <View style={s.controlsRight}>
-          {/* Search Button */}
-          <TouchableOpacity style={s.controlBtn} onPress={() => setShowSearch(true)}>
-            <Ionicons name="search" size={24} color="#fff" />
+        {/* Controls Row */}
+        <View style={s.controlsRow}>
+          <TouchableOpacity style={s.ctrlBtn} onPress={exitAR}>
+            <Ionicons name="close-circle-outline" size={22} color="#fff" />
           </TouchableOpacity>
-
-          {/* POI Selector Button */}
-          <TouchableOpacity style={s.controlBtn} onPress={() => setShowPoiSelector(true)}>
-            <Ionicons name="location" size={24} color="#fff" />
+          <TouchableOpacity style={s.ctrlBtn} onPress={() => setShowSearch(true)}>
+            <Ionicons name="search" size={22} color="#fff" />
           </TouchableOpacity>
-
-          <TouchableOpacity style={s.controlBtn} onPress={toggleVoice}>
-            <Ionicons
-              name={isVoiceEnabled ? 'volume-high' : 'volume-mute'}
-              size={24}
-              color="#fff"
-            />
+          <TouchableOpacity style={s.ctrlBtn} onPress={toggleVoice}>
+            <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={22} color="#fff" />
           </TouchableOpacity>
-
-          <TouchableOpacity style={s.controlBtn} onPress={toggleHaptic}>
-            <MaterialCommunityIcons
-              name={isHapticEnabled ? 'vibrate' : 'vibrate-off'}
-              size={24}
-              color="#fff"
-            />
+          <TouchableOpacity style={s.ctrlBtn} onPress={toggleHaptic}>
+            <MaterialCommunityIcons name={isHapticEnabled ? 'vibrate' : 'vibrate-off'} size={22} color="#fff" />
           </TouchableOpacity>
         </View>
       </View>
 
-      {/* POI Selector Modal */}
+      {/* ═══ Joystick Controls - Bottom Right ═══ */}
+      <View style={s.joystickContainer}>
+        <View style={s.joystickRow}>
+          <TouchableOpacity style={s.joystickBtn} onPress={moveForward}>
+            <Ionicons name="arrow-up" size={18} color="#fff" />
+          </TouchableOpacity>
+        </View>
+        <View style={s.joystickRow}>
+          <TouchableOpacity style={s.joystickBtn} onPress={moveLeft}>
+            <Ionicons name="arrow-back" size={18} color="#fff" />
+          </TouchableOpacity>
+          <TouchableOpacity style={[s.joystickBtn, s.joystickCenter]}>
+            <View style={s.joystickDot} />
+          </TouchableOpacity>
+          <TouchableOpacity style={s.joystickBtn} onPress={moveRight}>
+            <Ionicons name="arrow-forward" size={18} color="#fff" />
+          </TouchableOpacity>
+        </View>
+        <View style={s.joystickRow}>
+          <TouchableOpacity style={s.joystickBtn} onPress={moveBackward}>
+            <Ionicons name="arrow-down" size={18} color="#fff" />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* ═══ POI Selector Modal ═══ */}
       {showPoiSelector && (
         <View style={s.poiSelectorOverlay}>
           <View style={s.poiSelector}>
             <View style={s.poiSelectorHeader}>
               <Text style={s.poiSelectorTitle}>{lang === 'ar' ? 'اختر وجهة' : 'Choose Destination'}</Text>
               <TouchableOpacity onPress={() => setShowPoiSelector(false)}>
-                <Ionicons name="close" size={28} color="#1B5E3B" />
+                <Ionicons name="close" size={28} color="#00E676" />
               </TouchableOpacity>
             </View>
-
             {loadingPois ? (
               <View style={s.loadingPois}>
-                <ActivityIndicator size="large" color="#1B5E3B" />
+                <ActivityIndicator size="large" color="#00E676" />
                 <Text style={s.loadingPoisText}>{lang === 'ar' ? 'جاري تحميل المواقع...' : 'Loading locations...'}</Text>
               </View>
             ) : (
@@ -1181,10 +1216,7 @@ export default function ARScreen() {
                 {pois.map((poi) => (
                   <TouchableOpacity
                     key={poi.id}
-                    style={[
-                      s.poiItem,
-                      selectedPoi?.id === poi.id && s.poiItemSelected,
-                    ]}
+                    style={[s.poiItem, selectedPoi?.id === poi.id && s.poiItemSelected]}
                     onPress={() => selectPoiForAR(poi)}
                   >
                     <View style={[s.poiIcon, { backgroundColor: poi.color }]}>
@@ -1197,12 +1229,11 @@ export default function ARScreen() {
                     <View style={s.poiInfo}>
                       <Text style={s.poiName}>{poi.nameAr}</Text>
                       <Text style={s.poiNameEn}>{poi.name}</Text>
-                      <Text style={s.poiType}>{poi.category || poi.type}</Text>
                     </View>
                     <Ionicons
                       name={selectedPoi?.id === poi.id ? 'checkmark-circle' : 'chevron-forward'}
                       size={24}
-                      color={selectedPoi?.id === poi.id ? '#1B5E3B' : '#ccc'}
+                      color={selectedPoi?.id === poi.id ? '#00E676' : '#555'}
                     />
                   </TouchableOpacity>
                 ))}
@@ -1212,40 +1243,35 @@ export default function ARScreen() {
         </View>
       )}
 
-      {/* Search Bar */}
+      {/* ═══ Search Overlay ═══ */}
       {showSearch && (
-        <View style={[s.searchOverlay, { paddingTop: insets.top + 70 }]}>
+        <View style={[s.searchOverlay, { paddingTop: insets.top + 10 }]}>
           <View style={s.searchContainer}>
-            <Ionicons name="search" size={20} color="#666" />
+            <Ionicons name="search" size={20} color="#888" />
             <TextInput
               style={s.searchInput}
               placeholder={lang === 'ar' ? 'ابحث عن موقع...' : 'Search for location...'}
+              placeholderTextColor="#666"
               value={searchQuery}
               onChangeText={handleSearch}
               autoFocus
             />
             <TouchableOpacity onPress={() => setShowSearch(false)}>
-              <Ionicons name="close" size={20} color="#666" />
+              <Ionicons name="close" size={20} color="#888" />
             </TouchableOpacity>
           </View>
           {searchResults.length > 0 && (
             <ScrollView style={s.searchResults}>
               {searchResults.map(poi => (
-                <TouchableOpacity
-                  key={poi.id}
-                  style={s.searchResultItem}
-                  onPress={() => selectSearchResult(poi)}
-                >
+                <TouchableOpacity key={poi.id} style={s.searchResultItem} onPress={() => selectSearchResult(poi)}>
                   {isEmoji(poi.icon) ? (
                     <Text style={{ fontSize: 18 }}>{poi.icon || '📍'}</Text>
                   ) : (
-                    <Ionicons name={getValidIcon(poi.icon || 'location') as any} size={20} color="#1B5E3B" />
+                    <Ionicons name={getValidIcon(poi.icon || 'location') as any} size={20} color="#00E676" />
                   )}
                   <View style={s.searchResultInfo}>
                     <Text style={s.searchResultName}>{poi.nameAr}</Text>
-                    <Text style={s.searchResultDistance}>
-                      {poi.distance ? `${Math.round(poi.distance)}m` : ''}
-                    </Text>
+                    <Text style={s.searchResultDistance}>{poi.distance ? `${Math.round(poi.distance)}m` : ''}</Text>
                   </View>
                 </TouchableOpacity>
               ))}
@@ -1253,803 +1279,168 @@ export default function ARScreen() {
           )}
         </View>
       )}
-
-      {/* Center 3D Direction Arrow */}
-      <View style={s.centerContainer} pointerEvents="none">
-        {/* 3D Arrow Container */}
-        <Animated.View
-          style={[
-            s.directionArrow3D,
-            {
-              transform: [
-                { rotate: rotation },
-                { perspective: 1000 },
-                { rotateX: isVerticalMode ? `${deviceOrientation.pitch * 0.5}deg` : '0deg' },
-                { rotateY: `${deviceOrientation.roll * 0.3}deg` },
-              ],
-              backgroundColor: getCurrentDirection3D().color + '40',
-              borderColor: getCurrentDirection3D().color,
-            },
-          ]}
-        >
-          <View style={s.arrowInner3D}>
-            <FontAwesome5
-              name={getCurrentDirection3D().icon as any}
-              size={60}
-              color={getCurrentDirection3D().color}
-            />
-          </View>
-          
-          {/* Direction Label Badge */}
-          <View style={[s.directionBadge, { backgroundColor: getCurrentDirection3D().color }]}>
-            <Text style={s.directionBadgeText}>{getCurrentDirection3D().label}</Text>
-          </View>
-        </Animated.View>
-
-        {/* Instruction Text */}
-        <View style={s.instructionContainer}>
-          <Text style={[s.instructionText, { color: getCurrentDirection3D().color }]}>
-            {instruction}
-          </Text>
-          {isVerticalMode && (
-            <Text style={s.orientationHint}>🎯 الوضع العمودي مفعل</Text>
-          )}
-        </View>
-
-        {/* Destination info */}
-        {destination && (
-          <View style={[s.destinationCard, { borderColor: getCurrentDirection3D().color }]}>
-            <Ionicons name="flag" size={20} color={getCurrentDirection3D().color} />
-            <View style={s.destinationInfo}>
-              <Text style={s.destinationName}>{destination.name}</Text>
-              <Text style={s.destinationDistance}>
-                {typeof destination.distance === 'number' ? `${Math.round(destination.distance)}m` : distance}
-              </Text>
-            </View>
-          </View>
-        )}
-      </View>
-
-      {/* Small Joystick Controls - Bottom Right Corner */}
-      <View style={s.joystickContainer}>
-        <View style={s.joystickRow}>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveForward}>
-            <Ionicons name="arrow-up" size={20} color="#fff" />
-          </TouchableOpacity>
-        </View>
-        <View style={s.joystickRow}>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveLeft}>
-            <Ionicons name="arrow-back" size={20} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveRight}>
-            <Ionicons name="arrow-forward" size={20} color="#fff" />
-          </TouchableOpacity>
-        </View>
-        <View style={s.joystickRow}>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveBackward}>
-            <Ionicons name="arrow-down" size={20} color="#fff" />
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* Wrong direction warning */}
-      {currentDirection !== 'forward' && (
-        <View style={s.warningOverlay} pointerEvents="none">
-          <Text style={s.warningText}>{t('ar.wrongDirection')}</Text>
-        </View>
-      )}
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#000',
+  container: { flex: 1, backgroundColor: '#000' },
+  loading: { flex: 1, backgroundColor: '#0a1a10', justifyContent: 'center', alignItems: 'center', padding: 20 },
+  loadingText: { color: '#ccc', fontSize: 18, textAlign: 'center', marginBottom: 20 },
+  button: { backgroundColor: '#00E676', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 12 },
+  buttonText: { color: '#0a1a10', fontSize: 16, fontWeight: '700' },
+
+  // ═══ TOP CARD ═══
+  topCard: {
+    position: 'absolute', top: 0, left: 16, right: 16, zIndex: 60,
+    backgroundColor: 'rgba(10,26,16,0.88)',
+    borderRadius: 20, paddingBottom: 14, paddingHorizontal: 16,
+    borderWidth: 1, borderColor: 'rgba(0,230,118,0.25)',
   },
-  loading: {
-    flex: 1,
-    backgroundColor: '#000',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
+  topCardInner: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  topCardArrow: {
+    width: 48, height: 48, borderRadius: 24,
+    backgroundColor: 'rgba(0,230,118,0.18)', justifyContent: 'center', alignItems: 'center',
   },
-  loadingText: {
-    color: '#fff',
-    fontSize: 18,
-    textAlign: 'center',
-    marginBottom: 20,
+  topCardInfo: { flex: 1 },
+  topCardTitle: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  topCardDistance: { color: '#00E676', fontSize: 26, fontWeight: '800', marginTop: 2 },
+  topCardDest: { color: 'rgba(255,255,255,0.6)', fontSize: 13, marginTop: 2 },
+
+  // ═══ LEFT SIDEBAR ═══
+  leftSidebar: { position: 'absolute', left: 12, zIndex: 50, gap: 16 },
+  sidebarBtn: {
+    width: 52, height: 52, borderRadius: 26,
+    backgroundColor: 'rgba(10,26,16,0.75)', justifyContent: 'center', alignItems: 'center',
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)',
   },
-  button: {
-    backgroundColor: '#1B5E3B',
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 8,
+  sidebarLabel: { color: 'rgba(255,255,255,0.5)', fontSize: 8, marginTop: 2, textAlign: 'center' },
+
+  // ═══ RIGHT SIDEBAR (Floors) ═══
+  rightSidebar: { position: 'absolute', right: 12, zIndex: 50, gap: 4 },
+  floorItem: {
+    width: 56, paddingVertical: 8, borderRadius: 12,
+    backgroundColor: 'rgba(10,26,16,0.65)', alignItems: 'center',
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)',
   },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+  floorItemActive: { backgroundColor: 'rgba(0,230,118,0.2)', borderColor: '#00E676' },
+  floorNum: { color: 'rgba(255,255,255,0.5)', fontSize: 16, fontWeight: '700' },
+  floorNumActive: { color: '#00E676' },
+  floorLabel: { color: 'rgba(255,255,255,0.35)', fontSize: 9, marginTop: 2 },
+  floorLabelActive: { color: '#00E676' },
+
+  // ═══ CENTER AR MARKER ═══
+  arCenterMarker: {
+    position: 'absolute', top: '55%', alignSelf: 'center', alignItems: 'center', zIndex: 30,
   },
-  topBar: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+  markerPulseOuter: {
+    position: 'absolute', width: 80, height: 80, borderRadius: 40,
+    borderWidth: 2, borderColor: 'rgba(0,230,118,0.35)',
   },
-  controlBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
+  markerGreenDot: {
+    width: 44, height: 44, borderRadius: 22,
+    backgroundColor: '#00E676', justifyContent: 'center', alignItems: 'center',
+    shadowColor: '#00E676', shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.7, shadowRadius: 16, elevation: 10,
   },
-  controlsRight: {
-    flexDirection: 'row',
-    gap: 8,
+  markerDistancePill: {
+    marginTop: 8, backgroundColor: 'rgba(0,230,118,0.9)',
+    paddingHorizontal: 14, paddingVertical: 4, borderRadius: 12,
   },
-  distanceBadge: {
-    backgroundColor: '#1B5E3B',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-  },
-  distanceText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  marker: {
-    position: 'absolute',
-    alignItems: 'center',
-    width: 80,
-  },
+  markerDistanceText: { color: '#0a1a10', fontSize: 14, fontWeight: '800' },
+
+  // ═══ AR MARKERS ═══
+  marker: { position: 'absolute', alignItems: 'center', width: 70 },
   markerIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
+    width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center',
+    shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.4, shadowRadius: 4, elevation: 5,
   },
   markerLabel: {
-    backgroundColor: 'rgba(0,0,0,0.7)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
-    marginTop: 4,
+    backgroundColor: 'rgba(10,26,16,0.85)', paddingHorizontal: 6, paddingVertical: 3, borderRadius: 6, marginTop: 4,
   },
-  markerText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: '600',
-    textAlign: 'center',
+  markerText: { color: '#fff', fontSize: 10, fontWeight: '600', textAlign: 'center' },
+  markerDistLabel: { color: '#00E676', fontSize: 9, textAlign: 'center' },
+
+  // ═══ BOTTOM PANEL ═══
+  bottomPanel: {
+    position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 60,
+    backgroundColor: 'rgba(10,26,16,0.92)',
+    borderTopLeftRadius: 24, borderTopRightRadius: 24,
+    paddingTop: 16, paddingHorizontal: 16,
+    borderTopWidth: 1, borderColor: 'rgba(0,230,118,0.2)',
   },
-  markerDistance: {
-    color: '#00FF88',
-    fontSize: 10,
-    textAlign: 'center',
+  navInfoRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
+  navInfoLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
+  navDestIcon: {
+    width: 36, height: 36, borderRadius: 18,
+    backgroundColor: 'rgba(0,230,118,0.15)', justifyContent: 'center', alignItems: 'center',
   },
-  // AR Visual Elements - Direction Arrow and Distance
-  arDirectionContainer: {
-    position: 'absolute',
-    top: '30%',
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 50,
+  navDestName: { color: '#fff', fontSize: 14, fontWeight: '600', maxWidth: 130 },
+  navDestMeta: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginTop: 2 },
+  navInfoRight: { alignItems: 'flex-end' },
+  nextTurnLabel: { color: 'rgba(255,255,255,0.45)', fontSize: 11 },
+  nextTurnRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
+  nextTurnIconWrap: {
+    width: 34, height: 34, borderRadius: 10,
+    backgroundColor: '#00E676', justifyContent: 'center', alignItems: 'center',
   },
-  arArrow: {
-    width: 120,
-    height: 120,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 20,
-    elevation: 10,
-  },
-  // Instruction Banner Styles
-  instructionBanner: {
-    backgroundColor: 'rgba(0,0,0,0.8)',
-    paddingVertical: 15,
-    paddingHorizontal: 30,
-    borderRadius: 30,
-    marginBottom: 20,
-    borderWidth: 2,
-    borderColor: '#FFD700',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 15,
-    elevation: 10,
-  },
-  instructionBannerText: {
-    color: '#FFD700',
-    fontSize: 22,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.9)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 4,
+  nextTurnText: { color: '#fff', fontSize: 18, fontWeight: '800' },
+  controlsRow: { flexDirection: 'row', justifyContent: 'center', gap: 20, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' },
+  ctrlBtn: {
+    width: 40, height: 40, borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.08)', justifyContent: 'center', alignItems: 'center',
   },
 
-  // 3D Arrow with animation styles
-  arrow3DContainer: {
-    width: 140,
-    height: 140,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 20,
+  // ═══ JOYSTICK ═══
+  joystickContainer: {
+    position: 'absolute', bottom: 170, right: 10, zIndex: 70,
+    backgroundColor: 'rgba(10,26,16,0.8)', borderRadius: 16, padding: 6,
+    borderWidth: 1, borderColor: 'rgba(0,230,118,0.2)',
   },
-  arrowGlowOuter: {
-    position: 'absolute',
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 30,
-    elevation: 20,
+  joystickRow: { flexDirection: 'row', gap: 4, justifyContent: 'center' },
+  joystickBtn: {
+    width: 30, height: 30, borderRadius: 15,
+    backgroundColor: 'rgba(0,230,118,0.3)', justifyContent: 'center', alignItems: 'center',
   },
-  arrowGlowMiddle: {
-    position: 'absolute',
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: 'rgba(255, 215, 0, 0.3)',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.7,
-    shadowRadius: 20,
-    elevation: 15,
-  },
-  arrowGlowInner: {
-    position: 'absolute',
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: 'rgba(255, 215, 0, 0.4)',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.9,
-    shadowRadius: 15,
-    elevation: 10,
-  },
-  arrowMain3D: {
-    width: 70,
-    height: 70,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 10,
-    elevation: 20,
-    transform: [{ translateY: -5 }],
-  },
-  lightBeam: {
-    position: 'absolute',
-    width: '100%',
-    height: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  lightBeam1: {
-    position: 'absolute',
-    width: 3,
-    height: 60,
-    backgroundColor: 'rgba(255, 255, 255, 0.8)',
-    transform: [{ rotate: '45deg' }],
-    shadowColor: '#fff',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 1,
-    shadowRadius: 10,
-  },
-  lightBeam2: {
-    position: 'absolute',
-    width: 3,
-    height: 60,
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
-    transform: [{ rotate: '-45deg' }],
-    shadowColor: '#fff',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 8,
-  },
-  pulseRing3D: {
-    position: 'absolute',
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    borderWidth: 2,
-    borderColor: 'rgba(255, 215, 0, 0.5)',
-  },
+  joystickCenter: { backgroundColor: 'rgba(0,230,118,0.1)' },
+  joystickDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#00E676' },
 
-  arDistanceRing: {
-    marginTop: 20,
-    paddingVertical: 12,
-    paddingHorizontal: 30,
-    backgroundColor: 'rgba(0,0,0,0.7)',
-    borderRadius: 30,
-    borderWidth: 3,
-    borderColor: '#FFD700',
-    alignItems: 'center',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.5,
-    shadowRadius: 10,
-    elevation: 8,
-  },
-  arDistanceText: {
-    color: '#FFD700',
-    fontSize: 36,
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 4,
-  },
-  arDestinationName: {
-    color: '#fff',
-    fontSize: 16,
-    marginTop: 4,
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-
-  // Radar indicator
-  radarContainer: {
-    position: 'absolute',
-    bottom: 180,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    zIndex: 40,
-  },
-  radarCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    borderWidth: 2,
-    borderColor: 'rgba(27, 94, 59, 0.6)',
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  radarDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#1B5E3B',
-    position: 'absolute',
-  },
-  radarSweep: {
-    position: 'absolute',
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'rgba(27, 94, 59, 0.3)',
-    borderLeftWidth: 2,
-    borderLeftColor: '#1B5E3B',
-  },
-  radarText: {
-    color: '#fff',
-    fontSize: 12,
-    marginTop: 8,
-    opacity: 0.7,
-  },
-
-  pulseRing: {
-    position: 'absolute',
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.5)',
-  },
-  centerContainer: {
-    position: 'absolute',
-    top: '30%',
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-  },
-  directionArrow: {
-    width: 100,
-    height: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    borderRadius: 50,
-    borderWidth: 3,
-    borderColor: '#00FF88',
-  },
-  instructionText: {
-    color: '#fff',
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginTop: 16,
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 4,
-  },
-  destinationCard: {
-    backgroundColor: 'rgba(27,94,59,0.9)',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 12,
-    marginTop: 20,
-  },
-  destinationName: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  destinationDistance: {
-    color: '#90EE90',
-    fontSize: 14,
-    marginTop: 4,
-  },
-  bottomControls: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: 'rgba(0,0,0,0.8)',
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 30,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-  },
-  directionPad: {
-    alignItems: 'center',
-    gap: 12,
-  },
-  directionBtn: {
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    borderRadius: 16,
-    padding: 16,
-    alignItems: 'center',
-    minWidth: 80,
-  },
-  forwardBtn: {
-    backgroundColor: '#1B5E3B',
-  },
-  backwardBtn: {
-    backgroundColor: 'rgba(255,59,48,0.6)',
-  },
-  sideBtn: {
-    minWidth: 70,
-    padding: 12,
-  },
-  middleRow: {
-    flexDirection: 'row',
-    gap: 20,
-    alignItems: 'center',
-  },
-  btnLabel: {
-    color: '#fff',
-    fontSize: 12,
-    marginTop: 4,
-  },
-  centerInfo: {
-    width: 80,
-    alignItems: 'center',
-  },
-  centerLabel: {
-    color: 'rgba(255,255,255,0.7)',
-    fontSize: 11,
-    textAlign: 'center',
-  },
-  voiceBtn: {
-    backgroundColor: '#007AFF',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 12,
-    borderRadius: 24,
-    marginTop: 16,
-  },
-  voiceBtnText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  warningOverlay: {
-    position: 'absolute',
-    top: '20%',
-    left: 20,
-    right: 20,
-    backgroundColor: 'rgba(255,59,48,0.8)',
-    padding: 16,
-    borderRadius: 12,
-  },
-  warningText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  // POI Selector styles
-  poiSelectorOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.7)',
-    justifyContent: 'flex-end',
-    zIndex: 100,
-  },
-  poiSelector: {
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    maxHeight: '70%',
-  },
+  // ═══ POI SELECTOR ═══
+  poiSelectorOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end', zIndex: 100 },
+  poiSelector: { backgroundColor: '#0f2218', borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '70%' },
   poiSelectorHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    padding: 20, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)',
   },
-  poiSelectorTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1B5E3B',
-  },
-  loadingPois: {
-    padding: 40,
-    alignItems: 'center',
-  },
-  loadingPoisText: {
-    marginTop: 12,
-    fontSize: 14,
-    color: '#666',
-  },
-  poiList: {
-    padding: 16,
-  },
+  poiSelectorTitle: { fontSize: 18, fontWeight: 'bold', color: '#00E676' },
+  loadingPois: { padding: 40, alignItems: 'center' },
+  loadingPoisText: { marginTop: 12, fontSize: 14, color: '#888' },
+  poiList: { padding: 16 },
   poiItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: '#f5f5f5',
-    marginBottom: 8,
+    flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.05)', marginBottom: 8,
   },
-  poiItemSelected: {
-    backgroundColor: '#e8f5e9',
-    borderWidth: 2,
-    borderColor: '#1B5E3B',
-  },
-  poiIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  poiInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  poiName: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  poiNameEn: {
-    fontSize: 12,
-    color: '#888',
-    marginTop: 2,
-  },
-  poiType: {
-    fontSize: 11,
-    color: '#666',
-    marginTop: 4,
-    textTransform: 'capitalize',
-  },
-  
-  // Search styles
+  poiItemSelected: { backgroundColor: 'rgba(0,230,118,0.12)', borderWidth: 1, borderColor: '#00E676' },
+  poiIcon: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center' },
+  poiInfo: { flex: 1, marginLeft: 12 },
+  poiName: { fontSize: 15, fontWeight: 'bold', color: '#fff' },
+  poiNameEn: { fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 2 },
+
+  // ═══ SEARCH ═══
   searchOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: 'rgba(0,0,0,0.8)',
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-    zIndex: 101,
+    position: 'absolute', top: 0, left: 0, right: 0,
+    backgroundColor: 'rgba(10,26,16,0.95)', paddingHorizontal: 16, paddingBottom: 16, zIndex: 101,
   },
   searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    gap: 8,
+    flexDirection: 'row', alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, gap: 8,
+    borderWidth: 1, borderColor: 'rgba(0,230,118,0.2)',
   },
-  searchInput: {
-    flex: 1,
-    fontSize: 16,
-    color: '#333',
-    paddingVertical: 4,
-  },
+  searchInput: { flex: 1, fontSize: 16, color: '#fff', paddingVertical: 4 },
   searchResults: {
-    maxHeight: 300,
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    marginTop: 8,
-    paddingVertical: 8,
+    maxHeight: 300, backgroundColor: 'rgba(15,34,24,0.95)', borderRadius: 14, marginTop: 8, paddingVertical: 8,
   },
-  searchResultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-    gap: 12,
-  },
-  searchResultInfo: {
-    flex: 1,
-  },
-  searchResultName: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#333',
-  },
-  searchResultDistance: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 2,
-  },
-  
-  // Joystick movement controls - small in bottom corner
-  joystickContainer: {
-    position: 'absolute',
-    bottom: 120,
-    right: 10,
-    width: 100,
-    height: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    borderRadius: 12,
-    padding: 8,
-    zIndex: 100,
-  },
-  joystickRow: {
-    flexDirection: 'row',
-    gap: 8,
-    justifyContent: 'center',
-  },
-  joystickBtn: {
-    width: 28,
-    height: 28,
-    backgroundColor: 'rgba(27, 94, 59, 0.95)',
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#fff',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.5,
-    shadowRadius: 3,
-    elevation: 5,
-  },
-
-  // 3D Direction Arrow styles
-  directionArrow3D: {
-    width: 140,
-    height: 140,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 70,
-    borderWidth: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.5,
-    shadowRadius: 20,
-    elevation: 20,
-  },
-  arrowInner3D: {
-    width: 100,
-    height: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  directionBadge: {
-    position: 'absolute',
-    bottom: -10,
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  directionBadgeText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: 'bold',
-  },
-  instructionContainer: {
-    alignItems: 'center',
-    marginTop: 20,
-  },
-  orientationHint: {
-    color: '#00FF88',
-    fontSize: 12,
-    marginTop: 8,
-    opacity: 0.8,
-  },
-  destinationInfo: {
-    marginLeft: 12,
-  },
-  
-  // 3D Direction Pad styles
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 16,
-    marginBottom: 12,
-  },
-  middleRow3D: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 20,
-    marginBottom: 12,
-  },
-  bottomRow3D: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 16,
-  },
-  directionBtn3D: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 12,
-    borderRadius: 16,
-    minWidth: 70,
-    minHeight: 60,
-    gap: 4,
-  },
-  mainBtn: {
-    minWidth: 90,
-    minHeight: 70,
-    borderRadius: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  btnLabel3D: {
-    fontSize: 11,
-    fontWeight: '600',
-  },
+  searchResultItem: { flexDirection: 'row', alignItems: 'center', padding: 12, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)', gap: 12 },
+  searchResultInfo: { flex: 1 },
+  searchResultName: { fontSize: 15, fontWeight: '600', color: '#fff' },
+  searchResultDistance: { fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 2 },
 });
