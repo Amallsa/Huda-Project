@@ -15,9 +15,8 @@ async def create_client() -> None:
             decode_responses=True,
         )
         await _client.ping()
-        print("✅ Redis connected")
     except Exception as e:
-        print(f"⚠️  Redis unavailable ({e}) — running without cache")
+        print(f"[redis] Redis not available, running without cache: {e}")
         _client = None
 
 
