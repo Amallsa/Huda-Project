@@ -67,6 +67,7 @@ osm_data/
 !backend/osm_data/04_directed_graph.pkl
 osm_processed/
 colab_codes_with_points/
+!colab_codes_with_points/03_clean_pois.json
 query_*.txt
 overpass_fixed.txt
 supabase_import.sql
