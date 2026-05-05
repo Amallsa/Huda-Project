@@ -39,14 +39,7 @@
     },
     "plugins": [
       "expo-secure-store",
-      "expo-localization",
-      [
-        "@kingstinct/react-native-activity-kit",
-        {
-          "widgetName": "HudaNavigationWidget",
-          "widgetDisplayName": "Huda Navigation"
-        }
-      ]
+      "expo-localization"
     ],
     "extra": {
       "EXPO_PUBLIC_API_URL": "http://172.20.10.3:8000/api/v1"
