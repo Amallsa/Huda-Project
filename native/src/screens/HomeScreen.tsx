@@ -43,6 +43,17 @@ const GREETING: Record<string, string> = {
 interface Prayer  { name: string; time: string; next?: boolean }
 interface CrowdItem { zone_ar: string; pct: number; color: string }
 
+const AZKAR = [
+  { ar: 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ لَا شَرِيكَ لَك', en: 'Here I am O Allah, here I am. Here I am, You have no partner, here I am. Verily all praise, grace and sovereignty belong to You. You have no partner.', category_ar: 'التلبية', category_en: 'Talbiyah' },
+  { ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', en: 'Glory be to Allah and His is the praise, Glory be to Allah the Almighty.', category_ar: 'تسبيح', category_en: 'Tasbih' },
+  { ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَة', en: 'O Allah, I ask You for pardon and well-being in this life and the next.', category_ar: 'دعاء', category_en: 'Dua' },
+  { ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', en: 'Our Lord, give us good in this world and good in the Hereafter, and protect us from the torment of the Fire.', category_ar: 'دعاء الطواف', category_en: 'Tawaf Dua' },
+  { ar: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', en: 'There is no god but Allah alone, He has no partner, to Him belongs all sovereignty and praise, and He is over all things capable.', category_ar: 'ذكر', category_en: 'Dhikr' },
+  { ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', en: 'I seek forgiveness from Allah the Almighty, there is no god but He, the Living, the Self-Subsisting, and I repent to Him.', category_ar: 'استغفار', category_en: 'Istighfar' },
+  { ar: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد', en: 'O Allah, send blessings and peace upon our Prophet Muhammad.', category_ar: 'صلاة على النبي', category_en: 'Salawat' },
+  { ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', en: 'Allah is sufficient for us and He is the best Disposer of affairs.', category_ar: 'توكل', category_en: 'Tawakkul' },
+];
+
 function crowdColor(pct: number) {
   if (pct >= 80) return '#DC2626';
   if (pct >= 55) return '#EA580C';
@@ -73,6 +84,7 @@ export default function HomeScreen() {
   const [prayersLoaded, setPrayersLoaded] = useState(false);
   const [userName,  setUserName]  = useState<string>('');
   const [userType,  setUserType]  = useState<string>('');
+  const [azkarIndex, setAzkarIndex] = useState(0);
 
   const fetchAll = useCallback(async () => {
     const API = process.env.EXPO_PUBLIC_API_URL;
@@ -136,6 +148,14 @@ export default function HomeScreen() {
   }, []);
 
   useEffect(() => { fetchAll(); }, [fetchAll]);
+
+  // Auto-rotate azkar every 15 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setAzkarIndex(prev => (prev + 1) % AZKAR.length);
+    }, 15000);
+    return () => clearInterval(timer);
+  }, []);
 
   async function onRefresh() {
     setRefreshing(true);
@@ -258,6 +278,42 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        {/* ── Azkar Card ── */}
+        <View style={s.section}>
+          <Text style={s.sectionTitle}>{lang === 'ar' ? 'أذكار وأدعية' : 'Azkar & Duas'}</Text>
+          <LinearGradient
+            colors={['#fefce8', '#fef9c3']}
+            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+            style={s.azkarCard}
+          >
+            <View style={s.azkarHeader}>
+              <View style={s.azkarCategoryBadge}>
+                <Ionicons name="sparkles" size={12} color="#92400e" />
+                <Text style={s.azkarCategoryText}>
+                  {lang === 'ar' ? AZKAR[azkarIndex].category_ar : AZKAR[azkarIndex].category_en}
+                </Text>
+              </View>
+              <TouchableOpacity
+                onPress={() => setAzkarIndex((azkarIndex + 1) % AZKAR.length)}
+                style={s.azkarNextBtn}
+              >
+                <Ionicons name="refresh" size={16} color="#92400e" />
+              </TouchableOpacity>
+            </View>
+            <Text style={s.azkarText}>
+              {lang === 'ar' ? AZKAR[azkarIndex].ar : AZKAR[azkarIndex].en}
+            </Text>
+            <View style={s.azkarFooter}>
+              <Text style={s.azkarCounter}>{azkarIndex + 1}/{AZKAR.length}</Text>
+              <View style={s.azkarDots}>
+                {AZKAR.map((_, i) => (
+                  <View key={i} style={[s.azkarDot, i === azkarIndex && s.azkarDotActive]} />
+                ))}
+              </View>
+            </View>
+          </LinearGradient>
+        </View>
+
         {/* ── Services ── */}
         <View style={s.section}>
           <Text style={s.sectionTitle}>{lang === 'ar' ? 'خدمات المعاقين وكبار السن' : 'Accessibility & Elderly Services'}</Text>
@@ -327,4 +383,16 @@ const s = StyleSheet.create({
   serviceRow:     { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
   serviceIcon:    { width: 30, height: 30, borderRadius: 10, backgroundColor: LIGHT, alignItems: 'center', justifyContent: 'center' },
   serviceText:    { flex: 1, fontSize: 13, color: '#334155', textAlign: 'right' },
+
+  azkarCard:          { borderRadius: 16, padding: 18, borderWidth: 1, borderColor: '#fde68a' },
+  azkarHeader:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
+  azkarCategoryBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#fef3c7', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
+  azkarCategoryText:  { fontSize: 11, fontWeight: '700', color: '#92400e' },
+  azkarNextBtn:       { width: 32, height: 32, borderRadius: 16, backgroundColor: '#fef3c7', alignItems: 'center', justifyContent: 'center' },
+  azkarText:          { fontSize: 16, lineHeight: 28, color: '#78350f', fontWeight: '600', textAlign: 'center', marginBottom: 14 },
+  azkarFooter:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  azkarCounter:       { fontSize: 11, color: '#a16207', fontWeight: '500' },
+  azkarDots:          { flexDirection: 'row', gap: 4 },
+  azkarDot:           { width: 6, height: 6, borderRadius: 3, backgroundColor: '#fde68a' },
+  azkarDotActive:     { backgroundColor: '#d97706', width: 16 },
 });

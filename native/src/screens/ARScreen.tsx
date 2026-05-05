@@ -1,1446 +1,955 @@
-/**
- * Enhanced Augmented Reality Navigation Screen
- * =============================================
- * واجهة واقع معزز متكاملة مع:
- * - أسهم ثلاثية الأبعاد لكل اتجاه
- * - دعم الوضع العمودي للجوال
- * - تعليمات صوتية متقدمة
- * - بحث مباشر في الواقع المعزز
- * - اختيار موقع خارجي
+﻿/**
+ * AR Navigation Screen - واجهة واقع معزز احترافية
+ * ================================================
+ * - Tilt-compensated heading (Accelerometer + Magnetometer) — يعمل بأي زاوية ميل
+ * - خطوات ملاحة من Backend مع تقدم تلقائي
+ * - اتجاهات ديناميكية: لو انعطفت يساراً يتعرف ويحدّث للأمام فوراً
+ * - خدمات سريعة، صوت، هابتيك، جويستيك
  */
-
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
-  Dimensions,
   Animated,
-  PanResponder,
   Alert,
   ScrollView,
-  ActivityIndicator,
-  TextInput,
-  DeviceEventEmitter,
+  Modal,
   Easing,
+  TextInput,
+  ActivityIndicator,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useTranslation } from 'react-i18next';
-import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
+import { Magnetometer, Accelerometer } from 'expo-sensors';
+import * as Location from 'expo-location';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { Accelerometer, Magnetometer } from 'expo-sensors';
-
-// Services
-import * as arService from '../services/arService';
 import * as voiceGuidance from '../services/voiceGuidance';
 import * as haptic from '../services/haptic';
-import { getLastPosition, onPositionUpdate, updateMockPosition, calculateBearing } from '../services/locationTracking';
-import * as navigationGuidance from '../services/navigationGuidance';
-import { api, getAccessToken } from '../services/api';
+import { updateMockPosition } from '../services/locationTracking';
+import { getAccessToken } from '../services/api';
 
-// Types
-interface ARMarker {
-  point: {
-    id: string;
-    lat: number;
-    lng: number;
-    name: string;
-    nameAr: string;
-    type: string;
-    icon: string;
-    color: string;
-  };
-  screenPosition: {
-    x: number;
-    y: number;
-    isVisible: boolean;
-    distance: number;
-  };
-  scale: number;
-  opacity: number;
+const MOCK_POS = { lat: 21.4225, lng: 39.8262 };
+
+// ── Geo Helpers ──────────────────────────────────────────────────────────────
+function calcBearing(lat1: number, lng1: number, lat2: number, lng2: number) {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLng = toRad(lng2 - lng1);
+  const y = Math.sin(dLng) * Math.cos(toRad(lat2));
+  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLng);
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
-interface Direction3D {
+function calcDist(lat1: number, lng1: number, lat2: number, lng2: number) {
+  const R = 6371000, toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+/**
+ * Tilt-compensated heading using Accelerometer + Magnetometer.
+ * Works whether the phone is upright (portrait), tilted, or flat.
+ */
+function computeTiltHeading(
+  ax: number, ay: number, az: number,
+  mx: number, my: number, mz: number,
+): number | null {
+  const normA = Math.sqrt(ax * ax + ay * ay + az * az);
+  if (normA < 0.1) return null;
+  const gx = ax / normA, gy = ay / normA, gz = az / normA;
+
+  // East = gravity x magnetic
+  let ex = gy * mz - gz * my;
+  let ey = gz * mx - gx * mz;
+  let ez = gx * my - gy * mx;
+  const normE = Math.sqrt(ex * ex + ey * ey + ez * ez);
+  if (normE < 0.01) return null;
+  ex /= normE; ey /= normE; ez /= normE;
+
+  // North = East x gravity
+  const nx = ey * gz - ez * gy;
+  const ny = ez * gx - ex * gz;
+  const nz = ex * gy - ey * gx;
+
+  // tiltH ~ 0 when flat, ~ 1 when upright
+  const tiltH = Math.sqrt(gx * gx + gy * gy);
+
+  let heading: number;
+  if (tiltH > 0.25) {
+    // Phone tilted/upright: camera direction (-Z axis)
+    heading = Math.atan2(-ez, -nz) * (180 / Math.PI);
+  } else {
+    // Phone nearly flat: top of phone (Y axis)
+    heading = Math.atan2(ey, ny) * (180 / Math.PI);
+  }
+  return ((heading + 360) % 360);
+}
+
+function getDirectionInfo(angle: number, lang: string) {
+  const a = ((angle % 360) + 360) % 360;
+  const ar = lang === 'ar';
+  if (a < 20 || a >= 340)  return { key: 'forward',     label: ar ? '\u0633\u0650\u0631 \u0644\u0644\u0623\u0645\u0627\u0645'    : 'Go Straight',   icon: 'arrow-up' as const,            color: '#22c55e' };
+  if (a < 55)              return { key: 'slightRight',  label: ar ? '\u064a\u0645\u064a\u0646 \u0642\u0644\u064a\u0644\u0627\u064b'   : 'Slight Right',  icon: 'arrow-forward' as const,       color: '#84cc16' };
+  if (a < 110)             return { key: 'right',        label: ar ? '\u0627\u062a\u062c\u0647 \u064a\u0645\u064a\u0646\u0627\u064b'   : 'Turn Right',    icon: 'arrow-forward' as const,       color: '#f59e0b' };
+  if (a < 160)             return { key: 'sharpRight',   label: ar ? '\u064a\u0645\u064a\u0646 \u062d\u0627\u062f'      : 'Sharp Right',   icon: 'return-down-forward' as const, color: '#f97316' };
+  if (a < 200)             return { key: 'uTurn',        label: ar ? '\u0627\u0633\u062a\u062f\u0650\u0631 \u0644\u0644\u062e\u0644\u0641'  : 'U-Turn',        icon: 'refresh' as const,             color: '#ef4444' };
+  if (a < 250)             return { key: 'sharpLeft',    label: ar ? '\u064a\u0633\u0627\u0631 \u062d\u0627\u062f'      : 'Sharp Left',    icon: 'return-down-back' as const,    color: '#f97316' };
+  if (a < 305)             return { key: 'left',         label: ar ? '\u0627\u062a\u062c\u0647 \u064a\u0633\u0627\u0631\u0627\u064b'   : 'Turn Left',     icon: 'arrow-back' as const,          color: '#f59e0b' };
+  return                          { key: 'slightLeft',   label: ar ? '\u064a\u0633\u0627\u0631 \u0642\u0644\u064a\u0644\u0627\u064b'   : 'Slight Left',   icon: 'arrow-back' as const,          color: '#84cc16' };
+}
+
+function getHeadingName(h: number, ar: boolean) {
+  const dirs = ar
+    ? ['\u0634\u0645\u0627\u0644','\u0634\u0645\u0627\u0644 \u0634\u0631\u0642','\u0634\u0631\u0642','\u062c\u0646\u0648\u0628 \u0634\u0631\u0642','\u062c\u0646\u0648\u0628','\u062c\u0646\u0648\u0628 \u063a\u0631\u0628','\u063a\u0631\u0628','\u0634\u0645\u0627\u0644 \u063a\u0631\u0628']
+    : ['N','NE','E','SE','S','SW','W','NW'];
+  return dirs[Math.round(h / 45) % 8];
+}
+
+// ── Types ────────────────────────────────────────────────────────────────────
+interface RouteStep {
+  instruction: string;
+  distance_m: number;
+  lat: number;
+  lng: number;
+  floor: number;
+  floor_change: number;
+  step_type: string;
   icon: string;
-  label: string;
-  color: string;
-  rotation: number;
-  voicePrompt: string;
+}
+interface Dest { id: string; name: string; lat: number; lng: number; icon: string; color: string; type?: string; }
+
+// ── Fetch POIs ───────────────────────────────────────────────────────────────
+async function fetchAllPOIs(): Promise<Dest[]> {
+  try {
+    const token = await getAccessToken();
+    const API_URL = process.env.EXPO_PUBLIC_API_URL;
+    const res = await fetch(`${API_URL}/pois`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const items = (json.data ?? json.pois ?? []).map((p: any) => ({
+        id: p.id,
+        name: p.name_ar || p.name_en || p.name,
+        lat: p.latitude ?? p.lat,
+        lng: p.longitude ?? p.lng,
+        icon: p.icon || '\u{1F4CD}',
+        color: p.color || '#1B5E3B',
+      }));
+      return items;
+    }
+  } catch (e) { console.warn('fetchAllPOIs error:', e); }
+  return [];
 }
 
-const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
-
-// Enhanced 3D direction arrows with voice prompts - supports both languages
-// Using FontAwesome5 valid icon names only
-const getDirection3D = (lang: string): Record<string, Direction3D> => ({
-  forward: {
-    icon: 'arrow-up',
-    label: lang === 'ar' ? 'امشِ للأمام' : 'Forward',
-    color: '#22c55e',
-    rotation: 0,
-    voicePrompt: lang === 'ar' ? 'امشِ للأمام مباشرة' : 'Go straight ahead',
-  },
-  slightRight: {
-    icon: 'location-arrow',
-    label: lang === 'ar' ? 'يمين قليلاً' : 'Slight Right',
-    color: '#84cc16',
-    rotation: 45,
-    voicePrompt: lang === 'ar' ? 'انعطف يميناً قليلاً' : 'Turn slightly right',
-  },
-  right: {
-    icon: 'arrow-right',
-    label: lang === 'ar' ? 'اتجه يميناً' : 'Right',
-    color: '#eab308',
-    rotation: 90,
-    voicePrompt: lang === 'ar' ? 'اتجه يميناً' : 'Turn right',
-  },
-  sharpRight: {
-    icon: 'reply',
-    label: lang === 'ar' ? 'يمين حاد' : 'Sharp Right',
-    color: '#f97316',
-    rotation: 135,
-    voicePrompt: lang === 'ar' ? 'انعطف يميناً بزاوية حادة' : 'Turn sharp right',
-  },
-  uTurn: {
-    icon: 'undo',
-    label: lang === 'ar' ? 'استدر للخلف' : 'U-Turn',
-    color: '#ef4444',
-    rotation: 180,
-    voicePrompt: lang === 'ar' ? 'استدر للخلف' : 'Make a U-turn',
-  },
-  sharpLeft: {
-    icon: 'reply',
-    label: lang === 'ar' ? 'يسار حاد' : 'Sharp Left',
-    color: '#f97316',
-    rotation: -135,
-    voicePrompt: lang === 'ar' ? 'انعطف يساراً بزاوية حادة' : 'Turn sharp left',
-  },
-  left: {
-    icon: 'arrow-left',
-    label: lang === 'ar' ? 'اتجه يساراً' : 'Left',
-    color: '#eab308',
-    rotation: -90,
-    voicePrompt: lang === 'ar' ? 'اتجه يساراً' : 'Turn left',
-  },
-  slightLeft: {
-    icon: 'location-arrow',
-    label: lang === 'ar' ? 'يسار قليلاً' : 'Slight Left',
-    color: '#84cc16',
-    rotation: -45,
-    voicePrompt: lang === 'ar' ? 'انعطف يساراً قليلاً' : 'Turn slightly left',
-  },
-  destination: {
-    icon: 'flag',
-    label: lang === 'ar' ? 'وصلت!' : 'Arrived!',
-    color: '#8b5cf6',
-    rotation: 0,
-    voicePrompt: lang === 'ar' ? 'لقد وصلت إلى وجهتك' : 'You have reached your destination',
-  },
-});
-const DIRECTION_3D = getDirection3D('ar'); // Default to Arabic for backward compatibility
-
-// Icon mapper - converts emojis and invalid icon names to valid Ionicons names
-const ICON_MAPPING: Record<string, string> = {
-  // Emojis to Ionicons
-  '🕋': 'cube',
-  '🙏': 'hand-left',
-  '🚶': 'walk',
-  '📍': 'location',
-  '🏥': 'medical',
-  '🚌': 'bus',
-  '📋': 'clipboard',
-  '🚻': 'man',
-  '💧': 'water',
-  '🚪': 'enter',
-  // Common invalid names
-  'place': 'location',
-  'mosque': 'home',
-  'wc': 'man',
-  'stairs': 'trending-up',
-  'location': 'location',
-  'star': 'star',
-  'door-open': 'enter',
-  'mountain': 'triangle',
-  'train': 'subway',
-  'flag': 'flag',
-  'home': 'home',
-};
-
-function getValidIcon(iconName: string): string {
-  if (!iconName) return 'location';
-  // Check if it's an emoji or needs mapping
-  const mapped = ICON_MAPPING[iconName];
-  if (mapped) return mapped;
-  // If it contains emoji characters, return default
-  if (/[\u{1F300}-\u{1F9FF}]/u.test(iconName)) return 'location';
-  return iconName;
+// ── Fetch route steps from backend ───────────────────────────────────────────
+async function fetchRouteSteps(from: {lat:number,lng:number}, to: {lat:number,lng:number}, name: string): Promise<RouteStep[]> {
+  try {
+    const apiBase = (process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+    const url = apiBase.endsWith('/api/v1') ? `${apiBase}/routing/route` : `${apiBase}/api/v1/routing/route`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from_lat: from.lat, from_lng: from.lng,
+        target_lat: to.lat, target_lng: to.lng,
+        target_name: name, target_level: '0', user_level: '0',
+      }),
+    });
+    if (res.ok) {
+      const d = await res.json();
+      if (d.found && d.steps?.length) {
+        return d.steps.map((s: any) => ({
+          instruction: s.instruction, distance_m: Math.round(s.distance_m),
+          lat: s.lat ?? to.lat, lng: s.lng ?? to.lng,
+          floor: s.floor ?? 0, floor_change: s.floor_change ?? 0,
+          step_type: s.step_type ?? 'walk', icon: s.icon ?? 'navigate',
+        }));
+      }
+    }
+  } catch (e) { console.warn('fetchRouteSteps error:', e); }
+  return [];
 }
 
-// Check if icon is an emoji (should render as text, not Ionicons)
-function isEmoji(iconName: string): boolean {
-  if (!iconName) return false;
-  return /[\u{1F300}-\u{1F9FF}]/u.test(iconName) || 
-    ['🕋', '🙏', '🚶', '📍', '🏥', '🚌', '📋', '🚻', '💧', '🚪'].includes(iconName);
-}
-
+// ══════════════════════════════════════════════════════════════════════════════
 export default function ARScreen() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const lang = i18n.language === 'ar' ? 'ar' : 'en';
-  const isRTL = i18n.language === 'ar';
-  const insets = useSafeAreaInsets();
+  const ar = lang === 'ar';
   const navigation = useNavigation();
-  
-  // Get localized direction labels
-  const DIRECTION_3D = getDirection3D(lang);
   const route = useRoute<any>();
+  const insets = useSafeAreaInsets();
+  const [permission, requestPermission] = useCameraPermissions();
 
-  // State
-  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
-  const [markers, setMarkers] = useState<ARMarker[]>([]);
-  const [currentDirection, setCurrentDirection] = useState<keyof typeof DIRECTION_3D>('forward');
-  const [deviceOrientation, setDeviceOrientation] = useState<{ pitch: number; roll: number; yaw: number }>({ pitch: 0, roll: 0, yaw: 0 });
-  const [isVerticalMode, setIsVerticalMode] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [mockUserPos, setMockUserPos] = useState<{ lat: number; lng: number }>({ lat: 21.4225, lng: 39.8262 });
-  const [searchResults, setSearchResults] = useState<any[]>([]);
-  const [showSearch, setShowSearch] = useState(false);
-  const [navigationSteps, setNavigationSteps] = useState<any[]>([]);
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [isNavigating, setIsNavigating] = useState(false);
-  const [distance, setDistance] = useState<string>('...');
-  const [instruction, setInstruction] = useState<string>(t('navigation.straight'));
+  // ── State ──
+  const [heading, setHeading] = useState(0);
+  const prevHeading = useRef(0);
+  const compassAnim = useRef(new Animated.Value(0)).current;
+  const arrowScale = useRef(new Animated.Value(1)).current;
+
+  const [userPos, setUserPos] = useState(MOCK_POS);
+  const [distance, setDistance] = useState<number | null>(null);
+
   const [isVoiceEnabled, setIsVoiceEnabled] = useState(true);
   const [isHapticEnabled, setIsHapticEnabled] = useState(true);
-  const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
-  const [destination, setDestination] = useState<{ name: string; distance: number } | null>(
-    route.params?.destination || null
-  );
-  const [pois, setPois] = useState<any[]>([]);
-  const [loadingPois, setLoadingPois] = useState(true);
-  const [selectedPoi, setSelectedPoi] = useState<any | null>(null);
-  const [showPoiSelector, setShowPoiSelector] = useState(false);
+  const [isGPSMode, setIsGPSMode] = useState(false); // false = Simulation (default), true = GPS
+  const [gpsPermissionGranted, setGpsPermissionGranted] = useState<boolean | null>(null);
+  const lastSpokenDir = useRef('');
+  const lastSpokenAt = useRef(0);
+  const locationSubscription = useRef<any>(null);
 
-  // Animated values
-  const arrowRotation = useRef(new Animated.Value(0)).current;
-  const pulseAnim = useRef(new Animated.Value(1)).current;
-  const slideAnim = useRef(new Animated.Value(SCREEN_H)).current;
-  const radarRotation = useRef(new Animated.Value(0)).current;
+  const [destinations, setDestinations] = useState<Dest[]>([]);
+  const [selectedDest, setSelectedDest] = useState<Dest | null>(null);
+  const [showPicker, setShowPicker] = useState(false);
+  const [loadingDests, setLoadingDests] = useState(true);
+  const [showQuickServices, setShowQuickServices] = useState(false);
+  const [serviceLoading, setServiceLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // Position tracking
-  const positionSubscription = useRef<(() => void) | null>(null);
+  // Route steps from backend
+  const [routeSteps, setRouteSteps] = useState<RouteStep[]>([]);
+  const [currentStepIdx, setCurrentStepIdx] = useState(0);
+  const [routeLoaded, setRouteLoaded] = useState(false);
+  const [arrived, setArrived] = useState(false);
+  const [gpsLocation, setGpsLocation] = useState<{lat: number, lng: number} | null>(null);
 
-  // Voice tracking to prevent spam
-  const lastSpokenDirection = useRef<string>('forward');
-  const lastSpokenTime = useRef<number>(0);
+  // Refs to avoid circular dependencies in callbacks
+  const arrivedRef = useRef(arrived);
+  const currentStepIdxRef = useRef(currentStepIdx);
+  const routeStepsRef = useRef(routeSteps);
 
-  // Camera ref
-  const cameraRef = useRef<CameraView>(null);
+  useEffect(() => { arrivedRef.current = arrived; }, [arrived]);
+  useEffect(() => { currentStepIdxRef.current = currentStepIdx; }, [currentStepIdx]);
+  useEffect(() => { routeStepsRef.current = routeSteps; }, [routeSteps]);
 
-  // Initialize target from route params immediately
+  // Accelerometer for tilt compensation
+  const accelRef = useRef({ x: 0, y: -1, z: 0 });
+
+  const targetLocation = route.params?.targetLocation;
+  const targetName = route.params?.targetName;
+
+  // ── Pulse animation ──
   useEffect(() => {
-    if (route.params?.targetLocation && route.params?.targetName) {
-      const { lat, lng } = route.params.targetLocation;
-      targetLocationRef.current = { lat, lng };
-      
-      // Calculate distance immediately
-      const position = getLastPosition();
-      let dist = 0;
-      if (position) {
-        dist = arService.calculateDistance(
-          position.coords.latitude,
-          position.coords.longitude,
-          lat,
-          lng
-        );
-      }
-      
-      setDestination({ name: route.params.targetName, distance: dist });
-      setDistance(`${dist}m`);
-      setSelectedPoi({
-        id: 'external_' + Date.now(),
-        lat,
-        lng,
-        name: route.params.targetName,
-        nameAr: route.params.targetName,
-        type: 'external',
-        icon: 'flag',
-        color: '#D4AF37',
-      });
-      arService.setTarget({
-        id: 'external_' + Date.now(),
-        lat,
-        lng,
-        name: route.params.targetName,
-        nameAr: route.params.targetName,
-        type: 'external',
-        icon: 'flag',
-        color: '#D4AF37',
-      });
-      console.log('AR: Target initialized:', route.params.targetName, { lat, lng }, 'distance:', dist);
-    }
-  }, []); // Empty dependency array - run once on mount
+    const pulse = () => {
+      Animated.sequence([
+        Animated.timing(arrowScale, { toValue: 1.12, duration: 700, useNativeDriver: true }),
+        Animated.timing(arrowScale, { toValue: 1, duration: 700, useNativeDriver: true }),
+      ]).start(() => pulse());
+    };
+    pulse();
+  }, []);
 
-  // Device orientation tracking for vertical mode
+  // ── Accelerometer: track device tilt ──
   useEffect(() => {
     Accelerometer.setUpdateInterval(100);
-    Magnetometer.setUpdateInterval(100);
-    
-    const accelSub = Accelerometer.addListener(({ x, y, z }) => {
-      const pitch = Math.atan2(y, Math.sqrt(x * x + z * z)) * (180 / Math.PI);
-      const roll = Math.atan2(-x, Math.sqrt(y * y + z * z)) * (180 / Math.PI);
-      
-      setDeviceOrientation(prev => ({ ...prev, pitch, roll }));
-      setIsVerticalMode(Math.abs(pitch) < 45); // Phone held vertically when pitch is small
+    const sub = Accelerometer.addListener(({ x, y, z }) => {
+      accelRef.current = { x, y, z };
     });
-    
-    const magnetSub = Magnetometer.addListener(({ x, y }) => {
-      let heading = Math.atan2(y, x) * (180 / Math.PI);
-      heading = (heading + 360) % 360;
-      setDeviceOrientation(prev => ({ ...prev, yaw: heading }));
-    });
-    
-    return () => {
-      accelSub.remove();
-      magnetSub.remove();
-    };
+    return () => sub.remove();
   }, []);
 
-  // Pan responder for swipe gestures
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: (_, gestureState) => {
-        // Handle swipe gestures for direction changes
-        if (gestureState.dx > 50) {
-          setCurrentDirection('right');
-        } else if (gestureState.dx < -50) {
-          setCurrentDirection('left');
-        } else if (gestureState.dy > 50) {
-          setCurrentDirection('backward');
-        } else if (gestureState.dy < -50) {
-          setCurrentDirection('forward');
-        }
-      },
-      onPanResponderRelease: () => {
-        // Reset direction after gesture
-        setTimeout(() => setCurrentDirection('forward'), 1000);
-      },
-    })
-  ).current;
-
-  // Fetch POIs from API
+  // ── Check GPS permission on mount ───────────────────────────────────────
   useEffect(() => {
-    fetchPois();
+    (async () => {
+      const { status } = await Location.getForegroundPermissionsAsync();
+      setGpsPermissionGranted(status === 'granted');
+    })();
   }, []);
 
-  const fetchPois = async () => {
+  // ── GPS Location Tracking ──
+  useEffect(() => {
+    if (!isGPSMode) {
+      // Simulation mode - use mock position
+      setUserPos(MOCK_POS);
+      return;
+    }
+
+    // GPS mode - only start if permission is granted
+    if (gpsPermissionGranted !== true) return;
+
+    (async () => {
+      try {
+        const location = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+        const newPos = { lat: location.coords.latitude, lng: location.coords.longitude };
+        setGpsLocation(newPos);
+        setUserPos(newPos);
+
+        // Watch for position updates
+        locationSubscription.current = await Location.watchPositionAsync(
+          { accuracy: Location.Accuracy.High, distanceInterval: 5, timeInterval: 2000 },
+          (location) => {
+            const newPos = { lat: location.coords.latitude, lng: location.coords.longitude };
+            setGpsLocation(newPos);
+            setUserPos(newPos);
+          }
+        );
+      } catch (e) {
+        console.log('AR: Error getting GPS location:', e);
+      }
+    })();
+
+    return () => {
+      if (locationSubscription.current) {
+        locationSubscription.current.remove();
+        locationSubscription.current = null;
+      }
+    };
+  }, [isGPSMode, gpsPermissionGranted]);
+
+  // ── Toggle GPS Mode ──────────────────────────────────────────────────────
+  const toggleGPSMode = useCallback(async () => {
+    if (isGPSMode) {
+      setIsGPSMode(false);
+      return;
+    }
+
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    setGpsPermissionGranted(status === 'granted');
+
+    if (status === 'granted') {
+      setIsGPSMode(true);
+    } else {
+      Alert.alert(
+        lang === 'ar' ? 'إذن الموقع مطلوب' : 'Location Permission Required',
+        lang === 'ar'
+          ? 'يرجى السماح بالوصول إلى موقعك GPS في إعدادات التطبيق'
+          : 'Please allow location access in app settings to use GPS mode',
+        [{ text: 'OK' }]
+      );
+    }
+  }, [isGPSMode, lang]);
+
+  // ── Recalculate route when GPS mode enabled and location obtained ───
+  useEffect(() => {
+    if (!isGPSMode || !gpsPermissionGranted || !selectedDest) return;
+
+    // Refetch route from new GPS position
+    (async () => {
+      console.log('AR: Recalculating route from GPS position to', selectedDest.name);
+      setRouteLoaded(false);
+      setArrived(false);
+      setCurrentStepIdx(0);
+
+      const steps = await fetchRouteSteps(userPos, selectedDest, selectedDest.name);
+      setRouteSteps(steps);
+      setRouteLoaded(true);
+
+      // Voice announcement
+      if (isVoiceEnabled && steps.length > 0) {
+        voiceGuidance.speak(lang === 'ar' ? 'تم تحديث المسار من موقعك الحالي' : 'Route updated from your current location', 'normal');
+        voiceGuidance.speak(steps[0].instruction, 'normal');
+      }
+    })();
+  }, [isGPSMode, gpsPermissionGranted, userPos?.lat, userPos?.lng, selectedDest?.id]);
+
+  // ── Magnetometer + Accelerometer = tilt-compensated heading ──
+  useEffect(() => {
+    Magnetometer.setUpdateInterval(80);
+    const sub = Magnetometer.addListener(({ x: mx, y: my, z: mz }) => {
+      const { x: ax, y: ay, z: az } = accelRef.current;
+      const computed = computeTiltHeading(ax, ay, az, mx, my, mz);
+      if (computed === null) return;
+
+      let diff = computed - prevHeading.current;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      const smooth = prevHeading.current + diff * 0.15;
+      prevHeading.current = smooth;
+      const h = ((smooth % 360) + 360) % 360;
+      setHeading(h);
+      Animated.timing(compassAnim, {
+        toValue: -h,
+        duration: 80,
+        useNativeDriver: true,
+        easing: Easing.out(Easing.quad),
+      }).start();
+    });
+    return () => sub.remove();
+  }, []);
+
+  // ── Init voice + mock location ──
+  useEffect(() => {
+    voiceGuidance.initVoiceGuidance(lang);
+    updateMockPosition(MOCK_POS.lat, MOCK_POS.lng);
+    return () => { voiceGuidance.stopSpeaking(); };
+  }, []);
+
+  // ── Fetch destinations ──
+  useEffect(() => {
+    (async () => {
+      try {
+        const data = await fetchAllPOIs();
+        setDestinations(data);
+        if (targetLocation && targetName) {
+          setSelectedDest({ id: 'target', name: targetName, lat: targetLocation.lat, lng: targetLocation.lng, icon: '\u{1F4CD}', color: '#D4AF37' });
+        } else if (data.length > 0) {
+          setSelectedDest(data[0]);
+        }
+      } catch (e) { console.error('AR: Failed to fetch POIs:', e); }
+      finally { setLoadingDests(false); }
+    })();
+  }, [targetLocation, targetName]);
+
+  // ── Fetch route steps when destination changes ──
+  useEffect(() => {
+    if (!selectedDest) return;
+    setRouteLoaded(false);
+    setArrived(false);
+    setCurrentStepIdx(0);
+    (async () => {
+      const steps = await fetchRouteSteps(userPos, selectedDest, selectedDest.name);
+      setRouteSteps(steps);
+      setRouteLoaded(true);
+      if (steps.length > 0 && isVoiceEnabled) {
+        voiceGuidance.speak(steps[0].instruction, 'normal');
+        lastSpokenDir.current = steps[0].instruction;
+        lastSpokenAt.current = Date.now();
+      }
+    })();
+  }, [selectedDest]);
+
+  // ── Current step ──
+  const currentStep = routeSteps[currentStepIdx] ?? null;
+
+  // ── Auto-advance steps (uses refs to avoid dependency loops) ──
+  const autoAdvanceStep = useCallback(() => {
+    const steps = routeStepsRef.current;
+    const idx = currentStepIdxRef.current;
+    const step = steps[idx];
+    if (!step || !userPos || arrivedRef.current) return;
+
+    const distToStep = calcDist(userPos.lat, userPos.lng, step.lat, step.lng);
+
+    if (distToStep < 8 && idx < steps.length - 1) {
+      const newIdx = idx + 1;
+      setCurrentStepIdx(newIdx);
+      const newStep = steps[newIdx];
+      if (isVoiceEnabled && newStep) {
+        voiceGuidance.speak(newStep.instruction, newStep.step_type === 'arrive' ? 'urgent' : 'normal');
+        lastSpokenDir.current = newStep.instruction;
+        lastSpokenAt.current = Date.now();
+      }
+      if (isHapticEnabled) {
+        if (newStep?.floor_change !== 0) haptic.heavyImpact();
+        else haptic.mediumImpact();
+      }
+      return;
+    }
+
+    if (distToStep < 5 && idx === steps.length - 1) {
+      setArrived(true);
+      if (isVoiceEnabled) {
+        voiceGuidance.speak(ar ? '\u0644\u0642\u062f \u0648\u0635\u0644\u062a \u0625\u0644\u0649 \u0648\u062c\u0647\u062a\u0643' : 'You arrived!', 'urgent');
+      }
+      if (isHapticEnabled) {
+        haptic.destinationReached();
+      }
+    }
+  }, [userPos, isVoiceEnabled, isHapticEnabled, ar]);
+
+  // ── Dynamic direction (recalculates as phone rotates) ──
+  const targetPoint = currentStep ?? selectedDest;
+  const bearingToTarget = userPos && targetPoint ? calcBearing(userPos.lat, userPos.lng, targetPoint.lat, targetPoint.lng) : 0;
+  const relativeAngle = ((bearingToTarget - heading) + 360) % 360;
+  const dirInfo = getDirectionInfo(relativeAngle, lang);
+
+  // ── Direct destination arrival check (uses refs to avoid loops) ──
+  const checkDirectArrival = useCallback(() => {
+    if (!selectedDest || !userPos || arrivedRef.current) return;
+    const distToDest = calcDist(userPos.lat, userPos.lng, selectedDest.lat, selectedDest.lng);
+    if (distToDest < 10) {
+      setArrived(true);
+      if (isVoiceEnabled) {
+        voiceGuidance.speak(ar ? '\u0644\u0642\u062f \u0648\u0635\u0644\u062a \u0625\u0644\u0649 \u0648\u062c\u0647\u062a\u0643' : 'You have reached your destination', 'urgent');
+      }
+      if (isHapticEnabled) {
+        haptic.destinationReached();
+      }
+    }
+  }, [selectedDest, userPos, isVoiceEnabled, isHapticEnabled, ar]);
+
+  // ── Update distance only ──
+  useEffect(() => {
+    if (!userPos || !selectedDest) return;
+    setDistance(calcDist(userPos.lat, userPos.lng, selectedDest.lat, selectedDest.lng));
+  }, [userPos, selectedDest]);
+
+  // ── Check arrival (runs when position changes) ──
+  useEffect(() => {
+    if (!userPos || !selectedDest || arrivedRef.current) return;
+    checkDirectArrival();
+  }, [userPos, selectedDest]);
+
+  // ── Auto-advance steps (only when position changes) ──
+  useEffect(() => {
+    if (!userPos || arrivedRef.current || routeStepsRef.current.length === 0) return;
+    autoAdvanceStep();
+  }, [userPos]);
+
+  // ── Voice guidance on direction change (only when heading changes) ──
+  useEffect(() => {
+    if (!targetPoint || !userPos || arrivedRef.current) return;
+
+    if (isVoiceEnabled) {
+      const now = Date.now();
+      if (lastSpokenDir.current !== dirInfo.label && now - lastSpokenAt.current > 3000) {
+        voiceGuidance.speak(dirInfo.label, 'normal');
+        lastSpokenDir.current = dirInfo.label;
+        lastSpokenAt.current = now;
+        if (isHapticEnabled) {
+          if (dirInfo.key === 'uTurn' || dirInfo.key.includes('sharp')) haptic.heavyImpact();
+          else haptic.mediumImpact();
+        }
+      }
+    }
+  }, [heading, dirInfo.label, isVoiceEnabled, isHapticEnabled, targetPoint, userPos]);
+
+  // ── Mock movement (joystick) ──
+  const mockMove = useCallback((bearOffset: number) => {
+    if (!selectedDest || isGPSMode) return; // Only work in simulation mode
+    const step = 0.00003;
+    setUserPos(prev => {
+      const bear = calcBearing(prev.lat, prev.lng, selectedDest.lat, selectedDest.lng) + bearOffset;
+      const rad = (bear * Math.PI) / 180;
+      const np = { lat: prev.lat + step * Math.cos(rad), lng: prev.lng + step * Math.sin(rad) };
+      updateMockPosition(np.lat, np.lng);
+      if (isHapticEnabled) haptic.lightImpact();
+      return np;
+    });
+  }, [selectedDest, isHapticEnabled, isGPSMode]);
+
+  // ── Find nearest POI from local list (fallback when API fails) ──
+  const findNearestFromList = useCallback((type: string): Dest | null => {
+    const categoryMap: Record<string, string[]> = {
+      toilet: ['toilet', 'wc', 'bathroom', 'restroom', '\u062d\u0645\u0627\u0645', '\u062f\u0648\u0631\u0629 \u0645\u064a\u0627\u0647'],
+      elevator: ['elevator', 'lift', '\u0645\u0635\u0639\u062f', '\u0627\u0633\u0643\u0627\u0646\u0633\u0631'],
+      emergency: ['emergency', 'medical', 'firstaid', 'hospital', '\u0637\u0648\u0627\u0631\u0626', '\u0627\u0633\u0639\u0627\u0641'],
+      security: ['security', 'police', 'guard', '\u0623\u0645\u0646', '\u062d\u0631\u0633'],
+    };
+    const keywords = categoryMap[type] || [type];
+
+    // Find POIs matching the category keywords
+    const matches = destinations.filter(d =>
+      keywords.some(k => d.name.toLowerCase().includes(k.toLowerCase()) || d.type?.toLowerCase().includes(k.toLowerCase()))
+    );
+
+    if (matches.length === 0) return null;
+
+    // Find nearest one
+    let nearest = matches[0];
+    let minDist = calcDist(userPos.lat, userPos.lng, nearest.lat, nearest.lng);
+    for (const poi of matches) {
+      const dist = calcDist(userPos.lat, userPos.lng, poi.lat, poi.lng);
+      if (dist < minDist) {
+        minDist = dist;
+        nearest = poi;
+      }
+    }
+    return nearest;
+  }, [destinations, userPos]);
+
+  // ── Quick services (nearest POI) ──
+  const findService = useCallback(async (type: string) => {
+    setServiceLoading(true);
+    setShowQuickServices(false);
+    let dest: Dest | null = null;
+
+    // Try API first
     try {
       const token = await getAccessToken();
       const API_URL = process.env.EXPO_PUBLIC_API_URL;
-      const res = await fetch(`${API_URL}/pois`, {
+      console.log('AR: Searching for service via API:', type);
+      const res = await fetch(`${API_URL}/pois/nearest?lat=${userPos.lat}&lng=${userPos.lng}&type=${type}&max_distance_m=1000`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
-
       if (res.ok) {
-        const json = await res.json();
-        const items = (json.data ?? json.pois ?? []).map((p: any) => ({
-          id: p.id,
-          lat: p.latitude ?? p.lat,
-          lng: p.longitude ?? p.lng,
-          name: p.name_en || p.name,
-          nameAr: p.name_ar || p.name,
-          type: p.category ?? 'poi',
-          icon: p.icon || 'location',
-          color: p.color || '#1B5E3B',
-          category: p.category,
-        }));
-        setPois(items);
-        // Initialize AR with API POIs
-        arService.initAR(items);
-      } else {
-        // Fallback: use HARAM_AR_POINTS if API fails
-        arService.initAR();
-      }
-    } catch (e) {
-      console.log('POIs fetch failed:', e);
-      arService.initAR(); // fallback
-    } finally {
-      setLoadingPois(false);
-    }
-  };
-
-  // Initialize
-  useEffect(() => {
-    checkPermissions();
-    startPositionTracking();
-
-    // Start voice guidance
-    voiceGuidance.initVoiceGuidance(i18n.language);
-
-    // Animate in
-    Animated.spring(slideAnim, {
-      toValue: 0,
-      friction: 8,
-      tension: 40,
-      useNativeDriver: true,
-    }).start();
-
-    // Start pulse animation
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulseAnim, {
-          toValue: 1.3,
-          duration: 1000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(pulseAnim, {
-          toValue: 1,
-          duration: 1000,
-          useNativeDriver: true,
-        }),
-      ]),
-    ).start();
-
-    // Start radar rotation animation
-    Animated.loop(
-      Animated.timing(radarRotation, {
-        toValue: 360,
-        duration: 3000,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      }),
-    ).start();
-
-    // Start pulse animation for markers
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulseAnim, {
-          toValue: 1.3,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-        Animated.timing(pulseAnim, {
-          toValue: 1,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-
-    return () => {
-      arService.stopAR();
-      if (positionSubscription.current) {
-        positionSubscription.current();
-      }
-      voiceGuidance.stopSpeaking();
-    };
-  }, []);
-
-  // Check camera permissions
-  const [permission, requestPermission] = useCameraPermissions();
-  
-  const checkPermissions = async () => {
-    const { granted } = await requestPermission();
-    setHasPermission(granted ?? false);
-  };
-
-  // Initialize AR
-  const initAR = () => {
-    arService.startAR((newMarkers) => {
-      setMarkers(newMarkers);
-    });
-  };
-
-  // Select external POI for AR
-  const selectPoiForAR = (poi: any) => {
-    setSelectedPoi(poi);
-    setDestination({ name: poi.nameAr, distance: 0 });
-    setShowPoiSelector(false);
-    
-    // Add this POI to AR and set as target
-    arService.setTarget(poi);
-    
-    // Update distance
-    const userPos = getLastPosition();
-    if (userPos) {
-      const dist = arService.calculateDistance(
-        userPos.coords.latitude,
-        userPos.coords.longitude,
-        poi.lat,
-        poi.lng
-      );
-      setDistance(`${dist}m`);
-      setDestination({ name: poi.nameAr, distance: dist });
-    }
-    
-    // Voice announcement
-    if (isVoiceEnabled) {
-      const destName = lang === 'ar' ? poi.nameAr : poi.name;
-      const msg = lang === 'ar' ? `الوجهة: ${destName}` : `Destination: ${destName}`;
-      voiceGuidance.speak(msg, 'urgent');
-    }
-  };
-
-  // Handle external location from route params AND DeviceEventEmitter
-  useEffect(() => {
-    const handleExternalTarget = (target: { lat: number; lng: number }, name: string) => {
-      console.log('AR: Setting target', name, target);
-      
-      // Update target location ref immediately
-      targetLocationRef.current = { lat: target.lat, lng: target.lng };
-      
-      setSelectedPoi({
-        id: 'external_' + Date.now(),
-        lat: target.lat,
-        lng: target.lng,
-        name: name,
-        nameAr: name,
-        type: 'external',
-        icon: 'flag',
-        color: '#D4AF37',
-      });
-      arService.setTarget({
-        id: 'external_' + Date.now(),
-        lat: target.lat,
-        lng: target.lng,
-        name: name,
-        nameAr: name,
-        type: 'external',
-        icon: 'flag',
-        color: '#D4AF37',
-      });
-      
-      // Calculate initial distance immediately
-      const userPos = getLastPosition();
-      if (userPos) {
-        const dist = arService.calculateDistance(
-          userPos.coords.latitude,
-          userPos.coords.longitude,
-          target.lat,
-          target.lng
-        );
-        console.log('AR: Initial distance calculated', dist, 'm');
-        setDistance(`${dist}m`);
-        setDestination({ name, distance: dist });
-      } else {
-        // Set destination without distance until we get position
-        setDestination({ name, distance: 0 });
-      }
-      
-      if (isVoiceEnabled) {
-        const msg = lang === 'ar' ? `تم تحديد ${name} كوجهة` : `${name} set as destination`;
-        voiceGuidance.speak(msg, 'urgent');
-      }
-    };
-
-    // Check route params first
-    if (route.params?.targetLocation) {
-      handleExternalTarget(route.params.targetLocation, route.params.targetName || 'الوجهة');
-    }
-
-    // Also listen for DeviceEventEmitter (for edge cases)
-    const subscription = DeviceEventEmitter.addListener('navigateToAR', (data: { location: { lat: number; lng: number }; name: string }) => {
-      handleExternalTarget(data.location, data.name);
-    });
-    
-    return () => subscription.remove();
-  }, [route.params?.targetLocation, route.params?.targetName, isVoiceEnabled]);
-
-  // Ref to track target location dynamically (avoids closure issues)
-  const targetLocationRef = useRef<{ lat: number; lng: number } | null>(null);
-  
-  // Initialize targetLocationRef immediately on mount if target is provided
-  if (route.params?.targetLocation && !targetLocationRef.current) {
-    targetLocationRef.current = { lat: route.params.targetLocation.lat, lng: route.params.targetLocation.lng };
-    console.log('AR: Target location set from route params:', route.params.targetLocation);
-  }
-
-  // Update ref when selectedPoi or route params change
-  useEffect(() => {
-    if (selectedPoi) {
-      targetLocationRef.current = { lat: selectedPoi.lat, lng: selectedPoi.lng };
-    } else if (route.params?.targetLocation) {
-      targetLocationRef.current = { lat: route.params.targetLocation.lat, lng: route.params.targetLocation.lng };
-    }
-  }, [selectedPoi, route.params?.targetLocation]);
-
-  // Start position tracking
-  const startPositionTracking = () => {
-    // Get initial position and update distance
-    const updateDistanceFromPosition = (userLat: number, userLng: number) => {
-      arService.updateUserLocation(userLat, userLng);
-
-      // Update distance display with real calculation
-      const target = targetLocationRef.current;
-      
-      if (target) {
-        const dist = arService.calculateDistance(userLat, userLng, target.lat, target.lng);
-        console.log('AR: Distance updated', dist, 'm');
-        setDistance(`${dist}m`);
-        setDestination(prev => prev ? { ...prev, distance: dist } : { name: t('navigation.destination'), distance: dist });
-      }
-    };
-
-    // Try to get last known position immediately
-    const lastPosition = getLastPosition();
-    if (lastPosition) {
-      updateDistanceFromPosition(
-        lastPosition.coords.latitude,
-        lastPosition.coords.longitude
-      );
-    }
-
-    // Subscribe to position updates
-    positionSubscription.current = onPositionUpdate((pos) => {
-      updateDistanceFromPosition(
-        pos.coords.latitude,
-        pos.coords.longitude
-      );
-    });
-  };
-
-  // Handle direction button press with 3D arrows
-  const handleDirection = (direction: keyof typeof DIRECTION_3D) => {
-    setCurrentDirection(direction);
-    const dir3D = DIRECTION_3D[direction];
-
-    setInstruction(dir3D.label);
-
-    // Animate 3D arrow
-    Animated.spring(arrowRotation, {
-      toValue: dir3D.rotation,
-      friction: 5,
-      tension: 40,
-      useNativeDriver: true,
-    }).start();
-
-    // Voice guidance - only speak when manually triggered (not automatic)
-    // Removed automatic voice to prevent speaking on its own
-
-    // Direction-specific haptic patterns
-    if (isHapticEnabled) {
-      if (direction === 'uTurn') {
-        haptic.error(); // Strong warning for U-turn
-      } else if (direction.includes('sharp')) {
-        haptic.heavyImpact(); // Strong for sharp turns
-      } else {
-        haptic.mediumImpact(); // Normal for slight turns
-      }
-    }
-
-    // Voice guidance - speak the direction clearly
-    if (isVoiceEnabled) {
-      const voiceMap: Record<string, string> = {
-        'forward': 'امشِ للأمام',
-        'left': 'اتجه يساراً',
-        'right': 'اتجه يميناً',
-        'slightLeft': 'انعطف يساراً قليلاً',
-        'slightRight': 'انعطف يميناً قليلاً',
-        'sharpLeft': 'دور يساراً بقوة',
-        'sharpRight': 'دور يميناً بقوة',
-        'uTurn': 'استدر للخلف',
-      };
-      const voiceText = voiceMap[direction] || dir3D.voicePrompt;
-      voiceGuidance.speak(voiceText, 'urgent');
-    }
-
-    // Auto reset after 4 seconds
-    setTimeout(() => {
-      setCurrentDirection('forward');
-      setInstruction(DIRECTION_3D.forward.label);
-      Animated.spring(arrowRotation, {
-        toValue: 0,
-        friction: 5,
-        tension: 40,
-      }).start();
-      setTimeout(() => updateDirectionToTarget(), 100);
-    }, 4000);
-  };
-
-  // Automatically calculate and show direction to target
-  const updateDirectionToTarget = () => {
-    const position = getLastPosition();
-    const target = targetLocationRef.current;
-    if (!position || !target) return;
-
-    const userLat = position.coords.latitude;
-    const userLng = position.coords.longitude;
-    
-    // Calculate bearing to target
-    const bearing = calculateBearing(userLat, userLng, target.lat, target.lng);
-    const heading = position.coords.heading || 0;
-    
-    // Calculate relative angle
-    let angle = bearing - heading;
-    while (angle < -180) angle += 360;
-    while (angle > 180) angle -= 360;
-    
-    // Determine direction based on angle
-    let direction: keyof typeof DIRECTION_3D = 'forward';
-    let arrowAngle = 0;
-    
-    if (Math.abs(angle) <= 15) {
-      direction = 'forward';
-      arrowAngle = 0;
-    } else if (angle > 15 && angle <= 45) {
-      direction = 'slightRight';
-      arrowAngle = -30;
-    } else if (angle < -15 && angle >= -45) {
-      direction = 'slightLeft';
-      arrowAngle = 30;
-    } else if (angle > 45 && angle <= 135) {
-      direction = 'right';
-      arrowAngle = -90;
-    } else if (angle < -45 && angle >= -135) {
-      direction = 'left';
-      arrowAngle = 90;
-    } else if (angle > 135 || angle < -135) {
-      direction = 'uTurn';
-      arrowAngle = 180;
-    }
-    
-    setCurrentDirection(direction);
-    
-    // Animate arrow to point to target
-    Animated.spring(arrowRotation, {
-      toValue: arrowAngle,
-      friction: 5,
-      tension: 40,
-      useNativeDriver: true,
-    }).start();
-    
-    // Speak direction only if direction changed and cooldown passed
-    if (isVoiceEnabled) {
-      const now = Date.now();
-      const timeSinceLastSpeak = now - lastSpokenTime.current;
-      const directionChanged = lastSpokenDirection.current !== direction;
-      
-      // Only speak if direction changed AND at least 4 seconds passed
-      if (directionChanged && timeSinceLastSpeak > 4000) {
-        const voiceMap: Record<string, string> = {
-          'forward': 'امشِ للأمام',
-          'left': 'اتجه يساراً',
-          'right': 'اتجه يميناً',
-          'slightLeft': 'انعطف يساراً قليلاً',
-          'slightRight': 'انعطف يميناً قليلاً',
-          'uTurn': 'استدر للخلف',
-        };
-        const voiceText = voiceMap[direction];
-        if (voiceText) {
-          voiceGuidance.speak(voiceText, 'normal');
-          lastSpokenDirection.current = direction;
-          lastSpokenTime.current = now;
+        const data = await res.json();
+        if (data.found && data.poi) {
+          dest = {
+            id: data.poi.id || `${type}_${Date.now()}`,
+            name: data.poi.name_ar || data.poi.name_en || data.poi.name || type,
+            lat: data.poi.lat ?? data.poi.latitude ?? userPos.lat,
+            lng: data.poi.lng ?? data.poi.longitude ?? userPos.lng,
+            icon: data.poi.icon || '\u{1F4CD}',
+            color: data.poi.color || '#1B5E3B'
+          };
         }
       }
+    } catch (e) {
+      console.log('AR: API search failed, using fallback');
     }
-  };
 
-  const moveForward = () => {
-    const step = 0.00002; // ~2 meters
-    setMockUserPos(prev => {
-      const target = targetLocationRef.current;
-      if (!target) return prev;
-      
-      // Calculate bearing to target and move toward it
-      const bearing = calculateBearing(prev.lat, prev.lng, target.lat, target.lng);
-      const bearingRad = (bearing * Math.PI) / 180;
-      
-      // Move toward target (along bearing)
-      const newPos = {
-        lat: prev.lat + step * Math.cos(bearingRad),
-        lng: prev.lng + step * Math.sin(bearingRad)
-      };
-      
-      updateMockPosition(newPos.lat, newPos.lng);
-      const dist = arService.calculateDistance(newPos.lat, newPos.lng, target.lat, target.lng);
-      setDistance(`${dist}m`);
-      setDestination(prevDest => prevDest ? { ...prevDest, distance: dist } : { name: t('navigation.destination'), distance: dist });
-      setTimeout(() => updateDirectionToTarget(), 100);
-      if (isHapticEnabled) haptic.mediumImpact();
-      return newPos;
-    });
-  };
-
-  const moveBackward = () => {
-    const step = 0.00002; // ~2 meters
-    setMockUserPos(prev => {
-      const target = targetLocationRef.current;
-      if (!target) return prev;
-      
-      // Calculate bearing to target and move away from it (opposite direction)
-      const bearing = calculateBearing(prev.lat, prev.lng, target.lat, target.lng);
-      const oppositeBearing = bearing + 180;
-      const bearingRad = (oppositeBearing * Math.PI) / 180;
-      
-      const newPos = {
-        lat: prev.lat + step * Math.cos(bearingRad),
-        lng: prev.lng + step * Math.sin(bearingRad)
-      };
-      
-      updateMockPosition(newPos.lat, newPos.lng);
-      const dist = arService.calculateDistance(newPos.lat, newPos.lng, target.lat, target.lng);
-      setDistance(`${dist}m`);
-      setDestination(prevDest => prevDest ? { ...prevDest, distance: dist } : { name: t('navigation.destination'), distance: dist });
-      setTimeout(() => updateDirectionToTarget(), 100);
-      if (isHapticEnabled) haptic.mediumImpact();
-      return newPos;
-    });
-  };
-
-  const moveLeft = () => {
-    const step = 0.00002; // ~2 meters
-    setMockUserPos(prev => {
-      const target = targetLocationRef.current;
-      if (!target) return prev;
-      
-      // Calculate bearing to target and move perpendicular left
-      const bearing = calculateBearing(prev.lat, prev.lng, target.lat, target.lng);
-      const leftBearing = bearing - 90; // 90 degrees left of target
-      const bearingRad = (leftBearing * Math.PI) / 180;
-      
-      const newPos = {
-        lat: prev.lat + step * Math.cos(bearingRad),
-        lng: prev.lng + step * Math.sin(bearingRad)
-      };
-      
-      updateMockPosition(newPos.lat, newPos.lng);
-      const dist = arService.calculateDistance(newPos.lat, newPos.lng, target.lat, target.lng);
-      setDistance(`${dist}m`);
-      setDestination(prevDest => prevDest ? { ...prevDest, distance: dist } : { name: t('navigation.destination'), distance: dist });
-      setTimeout(() => updateDirectionToTarget(), 100);
-      if (isHapticEnabled) haptic.mediumImpact();
-      return newPos;
-    });
-  };
-
-  const moveRight = () => {
-    const step = 0.00002; // ~2 meters
-    setMockUserPos(prev => {
-      const target = targetLocationRef.current;
-      if (!target) return prev;
-      
-      // Calculate bearing to target and move perpendicular right
-      const bearing = calculateBearing(prev.lat, prev.lng, target.lat, target.lng);
-      const rightBearing = bearing + 90; // 90 degrees right of target
-      const bearingRad = (rightBearing * Math.PI) / 180;
-      
-      const newPos = {
-        lat: prev.lat + step * Math.cos(bearingRad),
-        lng: prev.lng + step * Math.sin(bearingRad)
-      };
-      
-      updateMockPosition(newPos.lat, newPos.lng);
-      const dist = arService.calculateDistance(newPos.lat, newPos.lng, target.lat, target.lng);
-      setDistance(`${dist}m`);
-      setDestination(prevDest => prevDest ? { ...prevDest, distance: dist } : { name: t('navigation.destination'), distance: dist });
-      setTimeout(() => updateDirectionToTarget(), 100);
-      if (isHapticEnabled) haptic.mediumImpact();
-      return newPos;
-    });
-  };
-
-  // Search functionality
-  const handleSearch = useCallback(async (query: string) => {
-    setSearchQuery(query);
-    if (query.length < 2) {
-      setSearchResults([]);
-      return;
+    // Fallback: search from local POI list
+    if (!dest) {
+      console.log('AR: Searching for service in local list:', type);
+      dest = findNearestFromList(type);
     }
-    
-    // Search through POIs
-    const results = pois.filter(poi => 
-      poi.nameAr?.includes(query) || 
-      poi.name?.toLowerCase().includes(query.toLowerCase()) ||
-      poi.category?.includes(query)
-    );
-    setSearchResults(results);
-  }, [pois]);
 
-  // Select search result
-  const selectSearchResult = (poi: any) => {
-    selectPoiForAR(poi);
-    setShowSearch(false);
-    setSearchQuery('');
-    setSearchResults([]);
+    // Set destination if found
+    if (dest) {
+      console.log('AR: Setting destination:', dest);
+      setSelectedDest(dest);
+      setRouteSteps([]);
+      setCurrentStepIdx(0);
+      setArrived(false);
+      if (isVoiceEnabled) voiceGuidance.speak(ar ? `\u0627\u0644\u0648\u062c\u0647\u0629: ${dest.name}` : `Destination: ${dest.name}`, 'urgent');
+    } else {
+      console.log('AR: No service found');
+      Alert.alert(ar ? '\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631' : 'Not found', ar ? '\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u062e\u062f\u0645\u0629 \u0642\u0631\u064a\u0628\u0629' : 'No nearby service found');
+    }
+
+    setServiceLoading(false);
+  }, [userPos, isVoiceEnabled, ar, destinations, findNearestFromList]);
+
+  // ── Search ──
+  const filteredDests = searchQuery.length > 1
+    ? destinations.filter(d => d.name.includes(searchQuery))
+    : destinations;
+
+  // ── Ground path arrows ──
+  const renderPathArrows = () => {
+    return [0, 1, 2, 3, 4].map(i => {
+      let curveX = 0;
+      if (dirInfo.key.toLowerCase().includes('right')) curveX = Math.pow(i, 1.5) * 12;
+      else if (dirInfo.key.toLowerCase().includes('left')) curveX = -Math.pow(i, 1.5) * 12;
+      const scale = 0.55 + i * 0.11;
+      const opacity = 0.3 + i * 0.14;
+      return (
+        <View key={i} style={[st.groundArrow, { bottom: 40 + i * 40, left: '50%', marginLeft: -25, transform: [{ translateX: curveX }, { scale }], opacity, zIndex: 10 - i }]}>
+          <View style={[st.arrowHead, { borderBottomColor: dirInfo.color }]} />
+          <View style={[st.arrowBody, { backgroundColor: dirInfo.color }]} />
+        </View>
+      );
+    });
   };
 
-  // Effect to recalculate distance when target changes
-  useEffect(() => {
-    // Wait a bit for mock location to be ready, then calculate distance
-    const timer = setTimeout(() => {
-      const position = getLastPosition();
-      const target = targetLocationRef.current;
-      if (position && target) {
-        const userLat = position.coords.latitude;
-        const userLng = position.coords.longitude;
-        const dist = arService.calculateDistance(userLat, userLng, target.lat, target.lng);
-        console.log('AR: Distance calculated:', dist, 'm', 'to target:', target);
-        setDistance(`${dist}m`);
-      } else {
-        console.log('AR: Waiting...', { position: !!position, targetLat: target?.lat, targetLng: target?.lng });
-      }
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [selectedPoi?.id, destination?.name]);
+  // ── Permission screens ──
+  if (!permission) return <View style={st.center}><Text style={st.centerTxt}>{ar ? '\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644...' : 'Loading...'}</Text></View>;
+  if (!permission.granted) return (
+    <View style={st.center}>
+      <View style={st.permIcon}><Ionicons name="camera" size={40} color="#C9A227" /></View>
+      <Text style={st.permTitle}>{ar ? '\u0625\u0630\u0646 \u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627 \u0645\u0637\u0644\u0648\u0628' : 'Camera Permission Required'}</Text>
+      <Text style={st.permSub}>{ar ? '\u0646\u062d\u062a\u0627\u062c \u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627 \u0644\u062a\u062c\u0631\u0628\u0629 \u0627\u0644\u0648\u0627\u0642\u0639 \u0627\u0644\u0645\u0639\u0632\u0632' : 'Camera needed for AR'}</Text>
+      <TouchableOpacity style={st.permBtn} onPress={requestPermission}><Text style={st.permBtnTxt}>{ar ? '\u0645\u0646\u062d \u0627\u0644\u0625\u0630\u0646' : 'Grant'}</Text></TouchableOpacity>
+      <TouchableOpacity style={[st.permBtn, { backgroundColor: '#ffffff15', marginTop: 8 }]} onPress={() => navigation.goBack()}>
+        <Text style={[st.permBtnTxt, { color: '#aaa' }]}>{ar ? '\u0631\u062c\u0648\u0639' : 'Back'}</Text>
+      </TouchableOpacity>
+    </View>
+  );
 
-  // Effect to recalculate distance periodically
-  useEffect(() => {
-    const recalcDistance = () => {
-      const position = getLastPosition();
-      if (!position) {
-        console.log('AR: No position available yet');
-        return;
-      }
-
-      const userLat = position.coords.latitude;
-      const userLng = position.coords.longitude;
-      
-      const target = targetLocationRef.current;
-      
-      if (target) {
-        const dist = arService.calculateDistance(userLat, userLng, target.lat, target.lng);
-        setDistance(`${dist}m`);
-        setDestination(prev => prev ? { ...prev, distance: dist, name: prev.name } : { name: t('navigation.destination'), distance: dist });
-      }
-    };
-
-    // Wait 1 second before first calculation to ensure mock location is ready
-    const initialTimer = setTimeout(recalcDistance, 1000);
-    
-    // Also set up a timer to recalculate every 2 seconds (silent - no logging)
-    const interval = setInterval(recalcDistance, 2000);
-    return () => {
-      clearTimeout(initialTimer);
-      clearInterval(interval);
-    };
-  }, []); // Run once on mount
-
-  // Toggle voice
-  const toggleVoice = () => {
-    setIsVoiceEnabled(!isVoiceEnabled);
-    voiceGuidance.setMuted(!isVoiceEnabled);
-  };
-
-  // Toggle haptic
-  const toggleHaptic = () => {
-    setIsHapticEnabled(!isHapticEnabled);
-  };
-
-  // Exit AR
-  const exitAR = () => {
-    Alert.alert(
-      t('ar.exitAR'),
-      '',
-      [
-        { text: t('profile.cancel'), style: 'cancel' },
-        {
-          text: t('profile.save'),
-          onPress: () => {
-            arService.stopAR();
-            voiceGuidance.stopSpeaking();
-            navigation.goBack();
-          },
-        },
-      ]
-    );
-  };
-
-  // Get 3D direction info
-  const getCurrentDirection3D = () => DIRECTION_3D[currentDirection] || DIRECTION_3D.forward;
-
-  // Calculate arrow style based on device orientation (3D effect)
-  const getArrow3DStyle = () => {
-    const { pitch, roll } = deviceOrientation;
-    
-    // Create 3D perspective effect
-    const perspective = isVerticalMode ? 
-      { rotateX: `${pitch * 0.5}deg`, rotateY: `${roll * 0.3}deg` } :
-      { rotateX: '0deg', rotateY: '0deg' };
-    
-    return perspective;
-  };
-
-  // Interpolate rotation
-  const rotation = arrowRotation.interpolate({
-    inputRange: [-180, 180],
-    outputRange: ['-180deg', '180deg'],
-  });
-
-  if (hasPermission === null) {
-    return (
-      <View style={s.loading}>
-        <Text style={s.loadingText}>{t('ar.enableCamera')}</Text>
-      </View>
-    );
-  }
-
-  if (hasPermission === false) {
-    return (
-      <View style={s.loading}>
-        <Text style={s.loadingText}>{t('ar.cameraPermission')}</Text>
-        <TouchableOpacity style={s.button} onPress={checkPermissions}>
-          <Text style={s.buttonText}>{t('navigation.openSettings')}</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
-  // Get direction text and icon for the current direction
-  const getDirectionText = () => {
-    const map: Record<string, { text: string; icon: string }> = {
-      forward: { text: lang === 'ar' ? 'أكمل مباشرة' : 'Continue Straight', icon: 'arrow-up' },
-      slightRight: { text: lang === 'ar' ? 'انعطف يميناً قليلاً' : 'Slight Right', icon: 'arrow-up' },
-      right: { text: lang === 'ar' ? 'اتجه يميناً' : 'Turn Right', icon: 'return-down-forward' },
-      sharpRight: { text: lang === 'ar' ? 'دور يميناً بقوة' : 'Sharp Right', icon: 'return-down-forward' },
-      slightLeft: { text: lang === 'ar' ? 'انعطف يساراً قليلاً' : 'Slight Left', icon: 'arrow-up' },
-      left: { text: lang === 'ar' ? 'اتجه يساراً' : 'Turn Left', icon: 'return-down-back' },
-      sharpLeft: { text: lang === 'ar' ? 'دور يساراً بقوة' : 'Sharp Left', icon: 'return-down-back' },
-      uTurn: { text: lang === 'ar' ? 'استدر للخلف' : 'U-Turn', icon: 'refresh' },
-    };
-    return map[currentDirection as string] || map.forward;
-  };
-
-  // Get next turn info
-  const getNextTurnText = () => {
-    const map: Record<string, string> = {
-      forward: lang === 'ar' ? 'مباشرة' : 'Straight',
-      right: lang === 'ar' ? 'يمين' : 'Right',
-      left: lang === 'ar' ? 'يسار' : 'Left',
-      slightRight: lang === 'ar' ? 'يمين قليلاً' : 'Slight Right',
-      slightLeft: lang === 'ar' ? 'يسار قليلاً' : 'Slight Left',
-      sharpRight: lang === 'ar' ? 'يمين حاد' : 'Sharp Right',
-      sharpLeft: lang === 'ar' ? 'يسار حاد' : 'Sharp Left',
-      uTurn: lang === 'ar' ? 'استدارة' : 'U-Turn',
-    };
-    return map[currentDirection as string] || map.forward;
-  };
-
-  // Estimate walking time (avg 1.2m/s)
-  const getEstimatedTime = () => {
-    const numDist = destination?.distance || 0;
-    const mins = Math.max(1, Math.round(numDist / 72));
-    return `${mins} ${lang === 'ar' ? 'دقيقة' : 'min'}`;
-  };
-
-  const dirInfo = getDirectionText();
-
+  // ══════════════════════════════════════════════════════════════════════════
   return (
-    <View style={s.container} {...panResponder.panHandlers}>
-      {/* Camera View */}
-      <CameraView
-        ref={cameraRef}
-        style={StyleSheet.absoluteFill}
-        facing="back"
-      />
+    <View style={{ flex: 1 }}>
+      <CameraView style={StyleSheet.absoluteFill} facing="back" />
 
-      {/* ═══ TOP: Direction Card ═══ */}
-      <View style={[s.topCard, { paddingTop: insets.top + 8 }]}>  
-        <View style={s.topCardInner}>
-          <View style={s.topCardArrow}>
-            <Ionicons name={dirInfo.icon as any} size={28} color="#00E676" />
-          </View>
-          <View style={s.topCardInfo}>
-            <Text style={s.topCardTitle}>{dirInfo.text}</Text>
-            <Text style={s.topCardDistance}>{distance}</Text>
-            <Text style={s.topCardDest}>
-              {lang === 'ar' ? 'باتجاه' : 'Towards'} {destination?.name || t('navigation.destination')}
-            </Text>
-          </View>
-        </View>
-      </View>
-
-      {/* ═══ LEFT: Sidebar Tools ═══ */}
-      <View style={[s.leftSidebar, { top: insets.top + 120 }]}>  
-        <TouchableOpacity style={s.sidebarBtn} onPress={() => setShowSearch(true)}>
-          <MaterialCommunityIcons name="compass-outline" size={22} color="#fff" />
-          <Text style={s.sidebarLabel}>{lang === 'ar' ? 'بوصلة' : 'Compass'}</Text>
+      {/* TOP BAR */}
+      <View style={[st.topBar, { paddingTop: insets.top + 8 }]}>
+        <TouchableOpacity style={st.glassBtn} onPress={() => navigation.goBack()}>
+          <Ionicons name="close" size={22} color="white" />
         </TouchableOpacity>
-        <TouchableOpacity style={s.sidebarBtn} onPress={toggleVoice}>
-          <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={22} color="#fff" />
-          <Text style={s.sidebarLabel}>{lang === 'ar' ? 'الصوت' : 'Sound'}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={s.sidebarBtn} onPress={() => setShowPoiSelector(true)}>
-          <MaterialCommunityIcons name="map-outline" size={22} color="#fff" />
-          <Text style={s.sidebarLabel}>{lang === 'ar' ? 'خريطة' : 'Map'}</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* ═══ RIGHT: Floor Indicator ═══ */}
-      <View style={[s.rightSidebar, { top: insets.top + 140 }]}>
-        <View style={s.floorItem}>
-          <Text style={s.floorNum}>2</Text>
-          <Text style={s.floorLabel}>{lang === 'ar' ? 'علوي' : 'Upper'}</Text>
-        </View>
-        <View style={[s.floorItem, s.floorItemActive]}>
-          <Text style={[s.floorNum, s.floorNumActive]}>1</Text>
-          <Text style={[s.floorLabel, s.floorLabelActive]}>{lang === 'ar' ? 'أرضي' : 'Ground'}</Text>
-        </View>
-        <View style={s.floorItem}>
-          <Text style={s.floorNum}>B1</Text>
-          <Text style={s.floorLabel}>{lang === 'ar' ? 'سفلي' : 'Lower'}</Text>
-        </View>
-      </View>
-
-      {/* ═══ CENTER: AR Green Marker on Ground ═══ */}
-      {destination && (
-        <View style={s.arCenterMarker} pointerEvents="none">
-          <Animated.View style={[s.markerPulseOuter, { transform: [{ scale: pulseAnim }] }]} />
-          <View style={s.markerGreenDot}>
-            <Ionicons name="location" size={24} color="#fff" />
-          </View>
-          <View style={s.markerDistancePill}>
-            <Text style={s.markerDistanceText}>{distance}</Text>
-          </View>
-        </View>
-      )}
-
-      {/* ═══ AR Markers Overlay ═══ */}
-      <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        {markers.map((marker) => (
-          <Animated.View
-            key={marker.point.id}
-            style={[
-              s.marker,
-              {
-                left: marker.screenPosition.x - 30,
-                top: marker.screenPosition.y - 50,
-                transform: [{ scale: marker.scale }],
-                opacity: marker.opacity,
-              },
-            ]}
-          >
-            <View style={[s.markerIcon, { backgroundColor: marker.point.color }]}>
-              {isEmoji(marker.point.icon) ? (
-                <Text style={{ fontSize: 16 }}>{marker.point.icon}</Text>
-              ) : (
-                <Ionicons name={getValidIcon(marker.point.icon) as any} size={18} color="#fff" />
-              )}
-            </View>
-            <View style={s.markerLabel}>
-              <Text style={s.markerText}>{isRTL ? marker.point.nameAr : marker.point.name}</Text>
-              <Text style={s.markerDistLabel}>{Math.round(marker.screenPosition.distance)}m</Text>
-            </View>
+        <View style={st.compassWrap}>
+          <Animated.View style={{ transform: [{ rotate: compassAnim.interpolate({ inputRange: [-360, 360], outputRange: ['-360deg', '360deg'] }) }] }}>
+            <Ionicons name="compass" size={18} color="#C9A227" />
           </Animated.View>
-        ))}
+          <Text style={st.compassTxt}>{getHeadingName(heading, ar)} {Math.round(heading)}{'\u00B0'}</Text>
+        </View>
+        <TouchableOpacity style={st.glassBtn} onPress={() => setShowPicker(true)}>
+          <Ionicons name="list" size={22} color="white" />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[st.glassBtn, st.gpsBtn, isGPSMode ? st.gpsActive : st.simActive]}
+          onPress={toggleGPSMode}
+        >
+          <Ionicons name={isGPSMode ? 'navigate' : 'game-controller'} size={20} color={isGPSMode ? '#22c55e' : '#f59e0b'} />
+          <Text style={[st.gpsBtnTxt, { color: isGPSMode ? '#22c55e' : '#f59e0b' }]}>
+            {isGPSMode ? (ar ? 'GPS' : 'GPS') : (ar ? '\u0645\u062d\u0627\u0643\u0627\u0629' : 'SIM')}
+          </Text>
+        </TouchableOpacity>
       </View>
 
-      {/* ═══ BOTTOM: Navigation Panel ═══ */}
-      <View style={[s.bottomPanel, { paddingBottom: insets.bottom + 8 }]}>
-        {/* Navigation Info Row */}
-        <View style={s.navInfoRow}>
-          {/* Left: Destination */}
-          <View style={s.navInfoLeft}>
-            <View style={s.navDestIcon}>
-              <Ionicons name="navigate" size={18} color="#00E676" />
-            </View>
-            <View>
-              <Text style={s.navDestName} numberOfLines={1}>
-                {lang === 'ar' ? 'إلى' : 'To'} {destination?.name || t('navigation.destination')}
-              </Text>
-              <Text style={s.navDestMeta}>{distance}  ·  {getEstimatedTime()}</Text>
-            </View>
+      {/* STEP BANNER */}
+      {currentStep && !arrived && (
+        <View style={[st.stepBanner, { top: insets.top + 70 }]}>
+          <View style={[st.stepIconBg, { backgroundColor: dirInfo.color }]}>
+            <Ionicons name={dirInfo.icon as any} size={24} color="#fff" />
           </View>
-          {/* Right: Next Turn */}
-          <View style={s.navInfoRight}>
-            <Text style={s.nextTurnLabel}>{lang === 'ar' ? 'المنعطف التالي' : 'Next Turn'}</Text>
-            <View style={s.nextTurnRow}>
-              <View style={s.nextTurnIconWrap}>
-                <Ionicons name={dirInfo.icon as any} size={22} color="#fff" />
-              </View>
-              <Text style={s.nextTurnText}>{getNextTurnText()}</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Controls Row */}
-        <View style={s.controlsRow}>
-          <TouchableOpacity style={s.ctrlBtn} onPress={exitAR}>
-            <Ionicons name="close-circle-outline" size={22} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity style={s.ctrlBtn} onPress={() => setShowSearch(true)}>
-            <Ionicons name="search" size={22} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity style={s.ctrlBtn} onPress={toggleVoice}>
-            <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={22} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity style={s.ctrlBtn} onPress={toggleHaptic}>
-            <MaterialCommunityIcons name={isHapticEnabled ? 'vibrate' : 'vibrate-off'} size={22} color="#fff" />
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* ═══ Joystick Controls - Bottom Right ═══ */}
-      <View style={s.joystickContainer}>
-        <View style={s.joystickRow}>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveForward}>
-            <Ionicons name="arrow-up" size={18} color="#fff" />
-          </TouchableOpacity>
-        </View>
-        <View style={s.joystickRow}>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveLeft}>
-            <Ionicons name="arrow-back" size={18} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity style={[s.joystickBtn, s.joystickCenter]}>
-            <View style={s.joystickDot} />
-          </TouchableOpacity>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveRight}>
-            <Ionicons name="arrow-forward" size={18} color="#fff" />
-          </TouchableOpacity>
-        </View>
-        <View style={s.joystickRow}>
-          <TouchableOpacity style={s.joystickBtn} onPress={moveBackward}>
-            <Ionicons name="arrow-down" size={18} color="#fff" />
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* ═══ POI Selector Modal ═══ */}
-      {showPoiSelector && (
-        <View style={s.poiSelectorOverlay}>
-          <View style={s.poiSelector}>
-            <View style={s.poiSelectorHeader}>
-              <Text style={s.poiSelectorTitle}>{lang === 'ar' ? 'اختر وجهة' : 'Choose Destination'}</Text>
-              <TouchableOpacity onPress={() => setShowPoiSelector(false)}>
-                <Ionicons name="close" size={28} color="#00E676" />
-              </TouchableOpacity>
-            </View>
-            {loadingPois ? (
-              <View style={s.loadingPois}>
-                <ActivityIndicator size="large" color="#00E676" />
-                <Text style={s.loadingPoisText}>{lang === 'ar' ? 'جاري تحميل المواقع...' : 'Loading locations...'}</Text>
-              </View>
-            ) : (
-              <ScrollView style={s.poiList}>
-                {pois.map((poi) => (
-                  <TouchableOpacity
-                    key={poi.id}
-                    style={[s.poiItem, selectedPoi?.id === poi.id && s.poiItemSelected]}
-                    onPress={() => selectPoiForAR(poi)}
-                  >
-                    <View style={[s.poiIcon, { backgroundColor: poi.color }]}>
-                      {isEmoji(poi.icon) ? (
-                        <Text style={{ fontSize: 16 }}>{poi.icon}</Text>
-                      ) : (
-                        <Ionicons name={getValidIcon(poi.icon) as any} size={20} color="#fff" />
-                      )}
-                    </View>
-                    <View style={s.poiInfo}>
-                      <Text style={s.poiName}>{poi.nameAr}</Text>
-                      <Text style={s.poiNameEn}>{poi.name}</Text>
-                    </View>
-                    <Ionicons
-                      name={selectedPoi?.id === poi.id ? 'checkmark-circle' : 'chevron-forward'}
-                      size={24}
-                      color={selectedPoi?.id === poi.id ? '#00E676' : '#555'}
-                    />
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
+          <View style={{ flex: 1 }}>
+            <Text style={st.stepInstr} numberOfLines={2}>{currentStep.instruction}</Text>
+            {currentStep.distance_m > 0 && (
+              <Text style={st.stepDist}>{currentStep.distance_m > 1000 ? `${(currentStep.distance_m / 1000).toFixed(1)} \u0643\u0645` : `${currentStep.distance_m} \u0645`}</Text>
             )}
           </View>
+          <View style={st.stepCounterBadge}>
+            <Text style={st.stepCounterTxt}>{currentStepIdx + 1}/{routeSteps.length}</Text>
+          </View>
         </View>
       )}
 
-      {/* ═══ Search Overlay ═══ */}
-      {showSearch && (
-        <View style={[s.searchOverlay, { paddingTop: insets.top + 10 }]}>
-          <View style={s.searchContainer}>
-            <Ionicons name="search" size={20} color="#888" />
-            <TextInput
-              style={s.searchInput}
-              placeholder={lang === 'ar' ? 'ابحث عن موقع...' : 'Search for location...'}
-              placeholderTextColor="#666"
-              value={searchQuery}
-              onChangeText={handleSearch}
-              autoFocus
-            />
-            <TouchableOpacity onPress={() => setShowSearch(false)}>
-              <Ionicons name="close" size={20} color="#888" />
-            </TouchableOpacity>
+      {/* ARRIVAL CELEBRATION OVERLAY */}
+      {arrived && (
+        <View style={st.arrivalOverlay}>
+          <View style={st.arrivalGlow} />
+          <Animated.View style={[st.arrivalCircle, { transform: [{ scale: arrowScale }] }]}>
+            <Ionicons name="checkmark" size={80} color="#22c55e" />
+          </Animated.View>
+          <Text style={st.arrivalTitle}>{ar ? '\u0645\u0628\u0631\u0648\u0643!' : 'Congratulations!'}</Text>
+          <Text style={st.arrivalSub}>{ar ? '\u0644\u0642\u062f \u0648\u0635\u0644\u062a \u0625\u0644\u0649 \u0648\u062c\u0647\u062a\u0643 \u0628\u0646\u062c\u0627\u062d' : 'You have reached your destination'}</Text>
+          <View style={st.arrivalDestBox}>
+            <Text style={{ fontSize: 32 }}>{selectedDest?.icon}</Text>
+            <Text style={st.arrivalDestName}>{selectedDest?.name}</Text>
           </View>
-          {searchResults.length > 0 && (
-            <ScrollView style={s.searchResults}>
-              {searchResults.map(poi => (
-                <TouchableOpacity key={poi.id} style={s.searchResultItem} onPress={() => selectSearchResult(poi)}>
-                  {isEmoji(poi.icon) ? (
-                    <Text style={{ fontSize: 18 }}>{poi.icon || '📍'}</Text>
-                  ) : (
-                    <Ionicons name={getValidIcon(poi.icon || 'location') as any} size={20} color="#00E676" />
-                  )}
-                  <View style={s.searchResultInfo}>
-                    <Text style={s.searchResultName}>{poi.nameAr}</Text>
-                    <Text style={s.searchResultDistance}>{poi.distance ? `${Math.round(poi.distance)}m` : ''}</Text>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          )}
+          <TouchableOpacity style={st.arrivalBtn} onPress={() => { setArrived(false); setSelectedDest(null); }}>
+            <Text style={st.arrivalBtnTxt}>{ar ? '\u0627\u0644\u0628\u062d\u062b \u0639\u0646 \u0645\u0648\u0642\u0639 \u0622\u062e\u0631' : 'Find Another Place'}</Text>
+          </TouchableOpacity>
         </View>
       )}
+
+      {/* DISTANCE BADGE */}
+      {distance !== null && (
+        <View style={[st.distBadge, { top: insets.top + (currentStep && !arrived ? 140 : 80) }]}>
+          <Text style={st.distNum}>{distance > 1000 ? `${(distance / 1000).toFixed(1)}` : `${distance}`}</Text>
+          <Text style={st.distUnit}>{distance > 1000 ? (ar ? '\u0643\u0645' : 'km') : (ar ? '\u0645' : 'm')}</Text>
+        </View>
+      )}
+
+      {/* VOICE / HAPTIC TOGGLES */}
+      <View style={[st.togglesWrap, { top: insets.top + (currentStep && !arrived ? 140 : 80), left: 16 }]}>
+        <TouchableOpacity style={[st.toggleBtn, isVoiceEnabled && st.toggleActive]} onPress={() => { setIsVoiceEnabled(v => { voiceGuidance.setMuted(v); return !v; }); }}>
+          <Ionicons name={isVoiceEnabled ? 'volume-high' : 'volume-mute'} size={20} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity style={[st.toggleBtn, isHapticEnabled && st.toggleActive]} onPress={() => setIsHapticEnabled(v => !v)}>
+          <Ionicons name={isHapticEnabled ? 'phone-portrait' : 'phone-portrait-outline'} size={20} color="#fff" />
+        </TouchableOpacity>
+      </View>
+
+      {/* MAIN DIRECTION ARROW */}
+      <View style={st.arrowWrap} pointerEvents="none">
+        <Animated.View style={[st.outerRing, { transform: [{ scale: arrowScale }], borderColor: dirInfo.color }]} />
+        <Animated.View style={[st.arrowCircle, { backgroundColor: dirInfo.color, transform: [{ scale: arrowScale }] }]}>
+          <View style={{ transform: [{ rotate: `${relativeAngle}deg` }] }}>
+            <Ionicons name="arrow-up" size={52} color="white" />
+          </View>
+        </Animated.View>
+        <View style={[st.dirLabel, { backgroundColor: dirInfo.color + 'dd' }]}>
+          <Text style={st.dirLabelTxt}>{dirInfo.label}</Text>
+        </View>
+      </View>
+
+      {/* GROUND PATH ARROWS */}
+      {selectedDest && (
+        <View style={st.groundPath} pointerEvents="none">
+          {renderPathArrows()}
+        </View>
+      )}
+
+      {/* DESTINATION TAG */}
+      {selectedDest && (
+        <View style={st.destTag}>
+          <Text style={{ fontSize: 20 }}>{selectedDest.icon}</Text>
+          <Text style={st.destName}>{selectedDest.name}</Text>
+        </View>
+      )}
+
+      {/* QUICK SERVICES FAB */}
+      <View style={[st.fabWrap, { bottom: insets.bottom + 240, left: 16 }]}>
+        {showQuickServices && (
+          <View style={st.fabPopup}>
+            {[
+              { type: 'toilet', icon: 'water', label: ar ? '\u062f\u0648\u0631\u0629 \u0645\u064a\u0627\u0647' : 'Toilet', bg: '#06B6D4' },
+              { type: 'elevator', icon: 'arrow-up', label: ar ? '\u0645\u0635\u0639\u062f' : 'Elevator', bg: '#10B981' },
+              { type: 'emergency', icon: 'medkit', label: ar ? '\u0637\u0648\u0627\u0631\u0626' : 'Emergency', bg: '#EF4444' },
+              { type: 'security', icon: 'shield-checkmark', label: ar ? '\u0623\u0645\u0646' : 'Security', bg: '#F59E0B' },
+            ].map(svc => (
+              <TouchableOpacity key={svc.type} style={[st.fabItem, { backgroundColor: svc.bg }]} onPress={() => findService(svc.type)} disabled={serviceLoading}>
+                <Ionicons name={svc.icon as any} size={16} color="#fff" />
+                <Text style={st.fabItemTxt}>{svc.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+        <TouchableOpacity style={st.fabBtn} onPress={() => setShowQuickServices(v => !v)}>
+          <Ionicons name={showQuickServices ? 'close' : 'flash'} size={20} color="white" />
+        </TouchableOpacity>
+      </View>
+
+      {/* JOYSTICK - Only show in Simulation mode */}
+      {!isGPSMode && (
+        <View style={[st.jWrap, { bottom: insets.bottom + 100, right: 16 }]}>
+          <View style={st.jRow}><TouchableOpacity style={[st.jBtn, st.jMain]} onPress={() => mockMove(0)}><Ionicons name="chevron-up" size={20} color="#fff" /></TouchableOpacity></View>
+          <View style={st.jRow}>
+            <TouchableOpacity style={st.jBtn} onPress={() => mockMove(-90)}><Ionicons name="chevron-back" size={18} color="#fff" /></TouchableOpacity>
+            <View style={[st.jBtn, st.jCenter]}><View style={st.jDot} /></View>
+            <TouchableOpacity style={st.jBtn} onPress={() => mockMove(90)}><Ionicons name="chevron-forward" size={18} color="#fff" /></TouchableOpacity>
+          </View>
+          <View style={st.jRow}><TouchableOpacity style={st.jBtn} onPress={() => mockMove(180)}><Ionicons name="chevron-down" size={20} color="#fff" /></TouchableOpacity></View>
+        </View>
+      )}
+
+      {/* BOTTOM PANEL */}
+      <View style={[st.bottom, { paddingBottom: insets.bottom + 12 }]}>
+        <View style={st.progressBg}>
+          <View style={[st.progressFill, {
+            width: `${routeSteps.length > 0 ? Math.min(100, ((currentStepIdx + 1) / routeSteps.length) * 100) : Math.max(0, Math.min(100, 100 - (distance ?? 0) / 20))}%`,
+            backgroundColor: dirInfo.color,
+          }]} />
+        </View>
+        <View style={st.bottomRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={st.bottomDest}>{selectedDest?.name || '...'}</Text>
+            <Text style={st.bottomSub}>
+              {distance !== null ? (distance > 1000 ? `${(distance / 1000).toFixed(1)} ${ar ? '\u0643\u0645' : 'km'}` : `${distance} ${ar ? '\u0645\u062a\u0631' : 'm'}`) : (ar ? '\u062c\u0627\u0631\u064a...' : 'Locating...')}
+              {' \u00B7 ~'}{Math.ceil((distance ?? 100) / 80)} {ar ? '\u062f\u0642\u064a\u0642\u0629' : 'min'}
+              {routeSteps.length > 0 && ` \u00B7 ${routeSteps.length} ${ar ? '\u062e\u0637\u0648\u0627\u062a' : 'steps'}`}
+            </Text>
+          </View>
+          <View style={[st.dirBadge, { backgroundColor: dirInfo.color }]}>
+            <Ionicons name={dirInfo.icon as any} size={22} color="white" />
+          </View>
+          <TouchableOpacity style={[st.changeBtn, { backgroundColor: dirInfo.color }]} onPress={() => setShowPicker(true)}>
+            <Ionicons name="swap-vertical" size={18} color="white" />
+            <Text style={st.changeBtnTxt}>{ar ? '\u062a\u063a\u064a\u064a\u0631' : 'Change'}</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* DESTINATION PICKER */}
+      <Modal visible={showPicker} transparent animationType="slide" onRequestClose={() => setShowPicker(false)}>
+        <TouchableOpacity style={st.modalOverlay} activeOpacity={1} onPress={() => setShowPicker(false)} />
+        <View style={st.modalSheet}>
+          <View style={st.modalHandle} />
+          <Text style={st.modalTitle}>{ar ? '\u0627\u062e\u062a\u0631 \u0648\u062c\u0647\u062a\u0643' : 'Choose Destination'}</Text>
+          <View style={st.searchBox}>
+            <Ionicons name="search" size={18} color="#888" />
+            <TextInput
+              style={st.searchInput}
+              placeholder={ar ? '\u0627\u0628\u062d\u062b \u0639\u0646 \u0645\u0648\u0642\u0639...' : 'Search...'}
+              placeholderTextColor="#666"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery('')}>
+                <Ionicons name="close-circle" size={18} color="#666" />
+              </TouchableOpacity>
+            )}
+          </View>
+          <ScrollView>
+            {loadingDests ? (
+              <View style={{ padding: 40, alignItems: 'center' }}>
+                <ActivityIndicator size="large" color="#C9A227" />
+              </View>
+            ) : filteredDests.map(d => (
+              <TouchableOpacity key={d.id} style={[st.destItem, selectedDest?.id === d.id && { backgroundColor: d.color + '22' }]}
+                onPress={() => { setSelectedDest(d); setShowPicker(false); setSearchQuery(''); if (isVoiceEnabled) voiceGuidance.speak(ar ? `\u0627\u0644\u0648\u062c\u0647\u0629: ${d.name}` : `Destination: ${d.name}`, 'urgent'); }}>
+                <View style={[st.destItemIcon, { backgroundColor: d.color + '33' }]}><Text style={{ fontSize: 22 }}>{d.icon}</Text></View>
+                <View style={{ flex: 1 }}>
+                  <Text style={st.destItemName}>{d.name}</Text>
+                  <Text style={st.destItemDist}>{calcDist(userPos.lat, userPos.lng, d.lat, d.lng)}{'\u0645'}</Text>
+                </View>
+                {selectedDest?.id === d.id && <Ionicons name="checkmark-circle" size={22} color={d.color} />}
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000' },
-  loading: { flex: 1, backgroundColor: '#0a1a10', justifyContent: 'center', alignItems: 'center', padding: 20 },
-  loadingText: { color: '#ccc', fontSize: 18, textAlign: 'center', marginBottom: 20 },
-  button: { backgroundColor: '#00E676', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 12 },
-  buttonText: { color: '#0a1a10', fontSize: 16, fontWeight: '700' },
+// ══════════════════════════════════════════════════════════════════════════════
+const st = StyleSheet.create({
+  center: { flex: 1, backgroundColor: '#060611', alignItems: 'center', justifyContent: 'center', padding: 32 },
+  centerTxt: { color: '#aaa', fontSize: 16 },
+  permIcon: { width: 90, height: 90, borderRadius: 28, backgroundColor: '#C9A22720', alignItems: 'center', justifyContent: 'center', marginBottom: 20, borderWidth: 1, borderColor: '#C9A22740' },
+  permTitle: { color: 'white', fontSize: 22, fontWeight: 'bold', marginBottom: 8, textAlign: 'center' },
+  permSub: { color: '#888', fontSize: 14, textAlign: 'center', lineHeight: 22, marginBottom: 28 },
+  permBtn: { backgroundColor: '#C9A227', paddingHorizontal: 40, paddingVertical: 14, borderRadius: 18, width: '80%', alignItems: 'center' },
+  permBtnTxt: { color: '#060611', fontWeight: 'bold', fontSize: 16 },
 
-  // ═══ TOP CARD ═══
-  topCard: {
-    position: 'absolute', top: 0, left: 16, right: 16, zIndex: 60,
-    backgroundColor: 'rgba(10,26,16,0.88)',
-    borderRadius: 20, paddingBottom: 14, paddingHorizontal: 16,
-    borderWidth: 1, borderColor: 'rgba(0,230,118,0.25)',
-  },
-  topCardInner: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  topCardArrow: {
-    width: 48, height: 48, borderRadius: 24,
-    backgroundColor: 'rgba(0,230,118,0.18)', justifyContent: 'center', alignItems: 'center',
-  },
-  topCardInfo: { flex: 1 },
-  topCardTitle: { color: '#fff', fontSize: 17, fontWeight: '700' },
-  topCardDistance: { color: '#00E676', fontSize: 26, fontWeight: '800', marginTop: 2 },
-  topCardDest: { color: 'rgba(255,255,255,0.6)', fontSize: 13, marginTop: 2 },
+  topBar: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, zIndex: 60 },
+  glassBtn: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#00000055', borderWidth: 1, borderColor: '#ffffff20', alignItems: 'center', justifyContent: 'center' },
+  compassWrap: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#00000070', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#C9A22740' },
+  compassTxt: { color: '#C9A227', fontSize: 13, fontWeight: 'bold' },
 
-  // ═══ LEFT SIDEBAR ═══
-  leftSidebar: { position: 'absolute', left: 12, zIndex: 50, gap: 16 },
-  sidebarBtn: {
-    width: 52, height: 52, borderRadius: 26,
-    backgroundColor: 'rgba(10,26,16,0.75)', justifyContent: 'center', alignItems: 'center',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)',
-  },
-  sidebarLabel: { color: 'rgba(255,255,255,0.5)', fontSize: 8, marginTop: 2, textAlign: 'center' },
+  stepBanner: { position: 'absolute', left: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#000000cc', borderRadius: 18, padding: 14, borderWidth: 1, borderColor: '#ffffff15', zIndex: 10 },
+  stepIconBg: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  stepInstr: { color: '#fff', fontSize: 15, fontWeight: 'bold', textAlign: 'right' },
+  stepDist: { color: '#aaa', fontSize: 12, marginTop: 3, textAlign: 'right' },
+  stepCounterBadge: { backgroundColor: '#ffffff20', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 },
+  stepCounterTxt: { color: '#ccc', fontSize: 11, fontWeight: '600' },
 
-  // ═══ RIGHT SIDEBAR (Floors) ═══
-  rightSidebar: { position: 'absolute', right: 12, zIndex: 50, gap: 4 },
-  floorItem: {
-    width: 56, paddingVertical: 8, borderRadius: 12,
-    backgroundColor: 'rgba(10,26,16,0.65)', alignItems: 'center',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)',
-  },
-  floorItemActive: { backgroundColor: 'rgba(0,230,118,0.2)', borderColor: '#00E676' },
-  floorNum: { color: 'rgba(255,255,255,0.5)', fontSize: 16, fontWeight: '700' },
-  floorNumActive: { color: '#00E676' },
-  floorLabel: { color: 'rgba(255,255,255,0.35)', fontSize: 9, marginTop: 2 },
-  floorLabelActive: { color: '#00E676' },
+  // Arrival Celebration Styles
+  arrivalOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000000ee', zIndex: 100, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  arrivalGlow: { position: 'absolute', width: 300, height: 300, borderRadius: 150, backgroundColor: '#22c55e20', opacity: 0.5 },
+  arrivalCircle: { width: 140, height: 140, borderRadius: 70, backgroundColor: '#22c55e', alignItems: 'center', justifyContent: 'center', marginBottom: 24, shadowColor: '#22c55e', shadowOpacity: 0.8, shadowRadius: 40, elevation: 20 },
+  arrivalTitle: { color: '#22c55e', fontSize: 32, fontWeight: 'bold', marginBottom: 8, textAlign: 'center' },
+  arrivalSub: { color: '#aaa', fontSize: 16, marginBottom: 24, textAlign: 'center' },
+  arrivalDestBox: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#ffffff10', paddingHorizontal: 24, paddingVertical: 14, borderRadius: 20, marginBottom: 32, borderWidth: 1, borderColor: '#ffffff20' },
+  arrivalDestName: { color: 'white', fontSize: 20, fontWeight: 'bold' },
+  arrivalBtn: { backgroundColor: '#22c55e', paddingHorizontal: 32, paddingVertical: 16, borderRadius: 16 },
+  arrivalBtnTxt: { color: 'white', fontSize: 16, fontWeight: 'bold' },
 
-  // ═══ CENTER AR MARKER ═══
-  arCenterMarker: {
-    position: 'absolute', top: '55%', alignSelf: 'center', alignItems: 'center', zIndex: 30,
-  },
-  markerPulseOuter: {
-    position: 'absolute', width: 80, height: 80, borderRadius: 40,
-    borderWidth: 2, borderColor: 'rgba(0,230,118,0.35)',
-  },
-  markerGreenDot: {
-    width: 44, height: 44, borderRadius: 22,
-    backgroundColor: '#00E676', justifyContent: 'center', alignItems: 'center',
-    shadowColor: '#00E676', shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.7, shadowRadius: 16, elevation: 10,
-  },
-  markerDistancePill: {
-    marginTop: 8, backgroundColor: 'rgba(0,230,118,0.9)',
-    paddingHorizontal: 14, paddingVertical: 4, borderRadius: 12,
-  },
-  markerDistanceText: { color: '#0a1a10', fontSize: 14, fontWeight: '800' },
+  distBadge: { position: 'absolute', right: 16, backgroundColor: '#00000080', borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10, alignItems: 'center', borderWidth: 1, borderColor: '#ffffff15', zIndex: 50, flexDirection: 'row', gap: 4 },
+  distNum: { color: 'white', fontSize: 22, fontWeight: 'bold' },
+  distUnit: { color: '#aaa', fontSize: 13, marginTop: 2 },
 
-  // ═══ AR MARKERS ═══
-  marker: { position: 'absolute', alignItems: 'center', width: 70 },
-  markerIcon: {
-    width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center',
-    shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.4, shadowRadius: 4, elevation: 5,
-  },
-  markerLabel: {
-    backgroundColor: 'rgba(10,26,16,0.85)', paddingHorizontal: 6, paddingVertical: 3, borderRadius: 6, marginTop: 4,
-  },
-  markerText: { color: '#fff', fontSize: 10, fontWeight: '600', textAlign: 'center' },
-  markerDistLabel: { color: '#00E676', fontSize: 9, textAlign: 'center' },
+  togglesWrap: { position: 'absolute', gap: 10, zIndex: 50 },
+  toggleBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#00000055', borderWidth: 1, borderColor: '#ffffff20', alignItems: 'center', justifyContent: 'center' },
+  toggleActive: { backgroundColor: '#22c55e55', borderColor: '#22c55e' },
 
-  // ═══ BOTTOM PANEL ═══
-  bottomPanel: {
-    position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 60,
-    backgroundColor: 'rgba(10,26,16,0.92)',
-    borderTopLeftRadius: 24, borderTopRightRadius: 24,
-    paddingTop: 16, paddingHorizontal: 16,
-    borderTopWidth: 1, borderColor: 'rgba(0,230,118,0.2)',
-  },
-  navInfoRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  navInfoLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
-  navDestIcon: {
-    width: 36, height: 36, borderRadius: 18,
-    backgroundColor: 'rgba(0,230,118,0.15)', justifyContent: 'center', alignItems: 'center',
-  },
-  navDestName: { color: '#fff', fontSize: 14, fontWeight: '600', maxWidth: 130 },
-  navDestMeta: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginTop: 2 },
-  navInfoRight: { alignItems: 'flex-end' },
-  nextTurnLabel: { color: 'rgba(255,255,255,0.45)', fontSize: 11 },
-  nextTurnRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  nextTurnIconWrap: {
-    width: 34, height: 34, borderRadius: 10,
-    backgroundColor: '#00E676', justifyContent: 'center', alignItems: 'center',
-  },
-  nextTurnText: { color: '#fff', fontSize: 18, fontWeight: '800' },
-  controlsRow: { flexDirection: 'row', justifyContent: 'center', gap: 20, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' },
-  ctrlBtn: {
-    width: 40, height: 40, borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.08)', justifyContent: 'center', alignItems: 'center',
-  },
+  arrowWrap: { position: 'absolute', top: '30%', alignSelf: 'center', alignItems: 'center', zIndex: 40 },
+  outerRing: { position: 'absolute', width: 150, height: 150, borderRadius: 75, borderWidth: 2, opacity: 0.4 },
+  arrowCircle: { width: 120, height: 120, borderRadius: 60, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.6, shadowRadius: 24, elevation: 16, shadowColor: '#000' },
+  dirLabel: { marginTop: 18, paddingHorizontal: 20, paddingVertical: 8, borderRadius: 20 },
+  dirLabelTxt: { color: 'white', fontSize: 17, fontWeight: 'bold' },
 
-  // ═══ JOYSTICK ═══
-  joystickContainer: {
-    position: 'absolute', bottom: 170, right: 10, zIndex: 70,
-    backgroundColor: 'rgba(10,26,16,0.8)', borderRadius: 16, padding: 6,
-    borderWidth: 1, borderColor: 'rgba(0,230,118,0.2)',
-  },
-  joystickRow: { flexDirection: 'row', gap: 4, justifyContent: 'center' },
-  joystickBtn: {
-    width: 30, height: 30, borderRadius: 15,
-    backgroundColor: 'rgba(0,230,118,0.3)', justifyContent: 'center', alignItems: 'center',
-  },
-  joystickCenter: { backgroundColor: 'rgba(0,230,118,0.1)' },
-  joystickDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#00E676' },
+  groundPath: { position: 'absolute', top: '45%', left: 0, right: 0, height: 250, alignItems: 'center', justifyContent: 'flex-end', zIndex: 35 },
+  groundArrow: { position: 'absolute', alignItems: 'center' },
+  arrowHead: { width: 0, height: 0, borderLeftWidth: 30, borderRightWidth: 30, borderBottomWidth: 38, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderBottomColor: '#22c55e' },
+  arrowBody: { width: 34, height: 22, marginTop: -6, borderRadius: 3 },
 
-  // ═══ POI SELECTOR ═══
-  poiSelectorOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end', zIndex: 100 },
-  poiSelector: { backgroundColor: '#0f2218', borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '70%' },
-  poiSelectorHeader: {
-    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    padding: 20, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)',
-  },
-  poiSelectorTitle: { fontSize: 18, fontWeight: 'bold', color: '#00E676' },
-  loadingPois: { padding: 40, alignItems: 'center' },
-  loadingPoisText: { marginTop: 12, fontSize: 14, color: '#888' },
-  poiList: { padding: 16 },
-  poiItem: {
-    flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.05)', marginBottom: 8,
-  },
-  poiItemSelected: { backgroundColor: 'rgba(0,230,118,0.12)', borderWidth: 1, borderColor: '#00E676' },
-  poiIcon: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center' },
-  poiInfo: { flex: 1, marginLeft: 12 },
-  poiName: { fontSize: 15, fontWeight: 'bold', color: '#fff' },
-  poiNameEn: { fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 2 },
+  destTag: { position: 'absolute', top: '57%', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#00000070', paddingHorizontal: 18, paddingVertical: 10, borderRadius: 20, borderWidth: 1, borderColor: '#ffffff15', zIndex: 40 },
+  destName: { color: 'white', fontSize: 15, fontWeight: '600' },
 
-  // ═══ SEARCH ═══
-  searchOverlay: {
-    position: 'absolute', top: 0, left: 0, right: 0,
-    backgroundColor: 'rgba(10,26,16,0.95)', paddingHorizontal: 16, paddingBottom: 16, zIndex: 101,
-  },
-  searchContainer: {
-    flexDirection: 'row', alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, gap: 8,
-    borderWidth: 1, borderColor: 'rgba(0,230,118,0.2)',
-  },
-  searchInput: { flex: 1, fontSize: 16, color: '#fff', paddingVertical: 4 },
-  searchResults: {
-    maxHeight: 300, backgroundColor: 'rgba(15,34,24,0.95)', borderRadius: 14, marginTop: 8, paddingVertical: 8,
-  },
-  searchResultItem: { flexDirection: 'row', alignItems: 'center', padding: 12, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)', gap: 12 },
-  searchResultInfo: { flex: 1 },
-  searchResultName: { fontSize: 15, fontWeight: '600', color: '#fff' },
-  searchResultDistance: { fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 2 },
+  fabWrap: { position: 'absolute', zIndex: 60 },
+  fabBtn: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#FF6B00', alignItems: 'center', justifyContent: 'center', elevation: 6, shadowColor: '#FF6B00', shadowOpacity: 0.5, shadowRadius: 10, borderWidth: 2, borderColor: '#fff' },
+  gpsBtn: { flexDirection: 'row', gap: 4, paddingHorizontal: 10, width: 'auto' },
+  gpsBtnTxt: { fontSize: 11, fontWeight: 'bold' },
+  gpsActive: { backgroundColor: '#22c55e20', borderColor: '#22c55e' },
+  simActive: { backgroundColor: '#f59e0b20', borderColor: '#f59e0b' },
+  fabPopup: { gap: 6, marginBottom: 10, alignItems: 'flex-start' },
+  fabItem: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14, elevation: 5, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 4 },
+  fabItemTxt: { color: '#fff', fontWeight: 'bold', fontSize: 13 },
+
+  jWrap: { position: 'absolute', backgroundColor: '#00000060', borderRadius: 16, padding: 8, borderWidth: 1, borderColor: '#ffffff20', gap: 6, zIndex: 50 },
+  jRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 },
+  jBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#00000070', borderWidth: 1, borderColor: '#ffffff30', alignItems: 'center', justifyContent: 'center' },
+  jMain: { backgroundColor: '#22c55e50', borderColor: '#22c55e' },
+  jCenter: { backgroundColor: '#ffffff15', borderColor: '#ffffff30' },
+  jDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#888' },
+
+  bottom: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#0a0a0fee', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#ffffff10', zIndex: 55 },
+  progressBg: { height: 4, backgroundColor: '#ffffff15', borderRadius: 2, marginBottom: 14, overflow: 'hidden' },
+  progressFill: { height: '100%', borderRadius: 2 },
+  bottomRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  bottomDest: { color: 'white', fontSize: 16, fontWeight: 'bold' },
+  bottomSub: { color: '#888', fontSize: 13, marginTop: 3 },
+  dirBadge: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  changeBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 14 },
+  changeBtnTxt: { color: 'white', fontWeight: '600', fontSize: 14 },
+
+  modalOverlay: { flex: 1, backgroundColor: '#00000080' },
+  modalSheet: { backgroundColor: '#12121a', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingBottom: 40, maxHeight: '70%', borderTopWidth: 1, borderTopColor: '#ffffff15' },
+  modalHandle: { width: 40, height: 4, backgroundColor: '#ffffff30', borderRadius: 2, alignSelf: 'center', marginTop: 12, marginBottom: 8 },
+  modalTitle: { color: 'white', fontSize: 18, fontWeight: 'bold', textAlign: 'center', marginBottom: 12 },
+  searchBox: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 16, marginBottom: 12, backgroundColor: '#ffffff10', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#ffffff15' },
+  searchInput: { flex: 1, color: '#fff', fontSize: 15, paddingVertical: 0 },
+  destItem: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#ffffff08' },
+  destItemIcon: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  destItemName: { color: 'white', fontSize: 16, fontWeight: '600' },
+  destItemDist: { color: '#888', fontSize: 12, marginTop: 2 },
 });

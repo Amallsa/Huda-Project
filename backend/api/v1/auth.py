@@ -12,27 +12,9 @@ import time
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-# fallback in-memory store when Redis is unavailable
-_mem_store: dict[str, tuple[str, float]] = {}
-
-
-def _mem_set(key: str, value: str, ttl_seconds: int):
-    _mem_store[key] = (value, time.time() + ttl_seconds)
-
-
-def _mem_get(key: str) -> str | None:
-    entry = _mem_store.get(key)
-    if not entry:
-        return None
-    value, expires_at = entry
-    if time.time() > expires_at:
-        _mem_store.pop(key, None)
-        return None
-    return value
-
-
-def _mem_del(key: str):
-    _mem_store.pop(key, None)
+# In-memory OTP store — used when Redis is unavailable
+_otp_store: dict[str, tuple[str, float]] = {}
+_attempts_store: dict[str, int] = {}
 
 
 def _gen_otp() -> str:
@@ -47,32 +29,62 @@ def _attempts_key(phone: str) -> str:
     return f"otp_attempts:{phone}"
 
 
+async def _store_otp(phone: str, otp: str) -> None:
+    r = redis_client()
+    if r:
+        await r.setex(_otp_key(phone), settings.OTP_EXPIRE_MINUTES * 60, otp)
+        await r.incr(_attempts_key(phone))
+        await r.expire(_attempts_key(phone), 3600)
+    else:
+        _otp_store[phone] = (otp, time.time() + settings.OTP_EXPIRE_MINUTES * 60)
+        _attempts_store[phone] = _attempts_store.get(phone, 0) + 1
+
+
+async def _get_attempts(phone: str) -> int:
+    r = redis_client()
+    if r:
+        val = await r.get(_attempts_key(phone))
+        return int(val) if val else 0
+    return _attempts_store.get(phone, 0)
+
+
+async def _get_otp(phone: str) -> str | None:
+    r = redis_client()
+    if r:
+        return await r.get(_otp_key(phone))
+    entry = _otp_store.get(phone)
+    if not entry:
+        return None
+    otp, expires = entry
+    if time.time() > expires:
+        del _otp_store[phone]
+        return None
+    return otp
+
+
+async def _clear_otp(phone: str) -> None:
+    r = redis_client()
+    if r:
+        await r.delete(_otp_key(phone))
+        await r.delete(_attempts_key(phone))
+    else:
+        _otp_store.pop(phone, None)
+        _attempts_store.pop(phone, None)
+
+
 @router.post("/send-otp")
 async def send_otp(body: SendOtpRequest):
-    r = redis_client()
-    ttl = settings.OTP_EXPIRE_MINUTES * 60
+    attempts = await _get_attempts(body.phone)
+    if attempts >= 5:
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="too_many_attempts")
 
-    if r:
-        attempts = await r.get(_attempts_key(body.phone))
-        if attempts and int(attempts) >= 5:
-            raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="too_many_attempts")
-        otp = _gen_otp()
-        await r.setex(_otp_key(body.phone), ttl, otp)
-        await r.incr(_attempts_key(body.phone))
-        await r.expire(_attempts_key(body.phone), 3600)
-    else:
-        attempts_raw = _mem_get(_attempts_key(body.phone))
-        if attempts_raw and int(attempts_raw) >= 5:
-            raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="too_many_attempts")
-        otp = _gen_otp()
-        _mem_set(_otp_key(body.phone), otp, ttl)
-        current = int(attempts_raw or "0") + 1
-        _mem_set(_attempts_key(body.phone), str(current), 3600)
+    otp = _gen_otp()
+    await _store_otp(body.phone, otp)
 
     return {
         "success": True,
         "message": "otp_sent",
-        "expires_in": ttl,
+        "expires_in": settings.OTP_EXPIRE_MINUTES * 60,
         "dev_otp": otp if settings.APP_DEBUG else None,
     }
 
@@ -80,28 +92,22 @@ async def send_otp(body: SendOtpRequest):
 @router.post("/verify-otp", response_model=TokenResponse)
 async def verify_otp(
     body: VerifyOtpRequest,
-    conn: asyncpg.Connection = Depends(get_conn),
+    conn=Depends(get_conn),
 ):
-    DEV_MASTER = "111111"
-    is_master  = settings.APP_DEBUG and body.otp == DEV_MASTER
+    print(f"[verify-otp] phone={body.phone}, otp={body.otp}, APP_DEBUG={settings.APP_DEBUG}")
 
-    if not is_master:
-        r = redis_client()
-        if r:
-            stored = await r.get(_otp_key(body.phone))
-            if not stored or stored != body.otp:
-                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_otp")
-            await r.delete(_otp_key(body.phone))
-            await r.delete(_attempts_key(body.phone))
-        else:
-            stored = _mem_get(_otp_key(body.phone))
-            if not stored or stored != body.otp:
-                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_otp")
-            _mem_del(_otp_key(body.phone))
-            _mem_del(_attempts_key(body.phone))
+    # In debug mode, skip OTP validation entirely
+    if not settings.APP_DEBUG:
+        stored = await _get_otp(body.phone)
+        print(f"[verify-otp] stored OTP: {stored}")
+        if not stored or stored != body.otp:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_otp")
+        await _clear_otp(body.phone)
 
+    print(f"[verify-otp] OTP check passed, looking up user...")
     user = await user_repo.get_by_phone(conn, body.phone)
     is_new = user is None
+    print(f"[verify-otp] user found: {user is not None}, is_new: {is_new}")
     if is_new:
         user = await user_repo.create(conn, body.phone, body.language, body.user_type)
 

@@ -14,7 +14,7 @@ class EmergencyRequest(BaseModel):
 
 
 class UpdateEmergencyStatus(BaseModel):
-    status: Literal["assigned", "en_route", "on_scene", "resolved", "false_alarm"]
+    status: Literal["pending", "assigned", "in_progress", "dispatched", "en_route", "on_scene", "resolved", "false_alarm"]
     response_notes: str | None = None
 
 

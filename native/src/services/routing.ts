@@ -22,10 +22,27 @@ export interface RouteStep {
 export interface RouteResult {
   found: boolean;
   nodes: string[];
-  coords: [number, number][];  // [lng, lat] للخريطة
+  path: string[];  // Node IDs from colab routing
+  coords: Array<{ lat: number; lng: number; level?: string }>;  // New format from colab routing
   steps: RouteStep[];
   total_dist_m: number;
   total_time_s: number;
+  total_time_min: number;  // From colab routing
+  distance_m: number;  // From colab routing
+  start_snap_m: number;
+  target_snap_m: number;
+  path_points: number;
+  target?: {
+    osm_type: string;
+    osm_id: number;
+    type: string;
+    name: string;
+    name_ar: string;
+    name_en: string;
+    lat: number;
+    lng: number;
+    level: string;
+  };
   floor_changes: number;
   accessible: boolean;
   error?: string;
@@ -66,10 +83,16 @@ export async function calculateRoute(request: RouteRequest): Promise<RouteResult
     return {
       found: false,
       nodes: [],
+      path: [],
       coords: [],
       steps: [],
       total_dist_m: 0,
       total_time_s: 0,
+      total_time_min: 0,
+      distance_m: 0,
+      start_snap_m: 0,
+      target_snap_m: 0,
+      path_points: 0,
       floor_changes: 0,
       accessible: request.accessible || false,
       error: error instanceof Error ? error.message : 'Unknown error',
@@ -79,13 +102,20 @@ export async function calculateRoute(request: RouteRequest): Promise<RouteResult
 
 /**
  * تحويل إحداثيات المسار إلى تنسيق GeoJSON للخريطة
- * [lng, lat] → {latitude, longitude}
+ * [{lat, lng, level}] → {latitude, longitude}
  */
-export function coordsToMapPoints(coords: [number, number][]): { latitude: number; longitude: number }[] {
-  return coords.map(([lng, lat]) => ({
-    latitude: lat,
-    longitude: lng,
-  }));
+export function coordsToMapPoints(
+  coords: Array<{ lat: number; lng: number } | [number, number]>
+): { latitude: number; longitude: number }[] {
+  return coords.map((coord) => {
+    // Handle new format: {lat, lng}
+    if (Array.isArray(coord)) {
+      const [lng, lat] = coord;
+      return { latitude: lat, longitude: lng };
+    }
+    // Handle old format or new object format
+    return { latitude: coord.lat, longitude: coord.lng };
+  });
 }
 
 /**

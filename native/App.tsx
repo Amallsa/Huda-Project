@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { initI18n } from './src/i18n/i18n';
 import { useTranslation } from 'react-i18next';
+import { getAccessToken } from './src/services/api';
 
 import AuthNavigator    from './src/screens/auth/AuthNavigator';
 import HomeScreen       from './src/screens/HomeScreen';
@@ -18,6 +19,7 @@ import ProfileScreen    from './src/screens/ProfileScreen';
 import ARNavigationScreen from './src/screens/ARNavigationScreen';
 import ARScreen         from './src/screens/ARScreen';
 import EmergencyScreen  from './src/screens/EmergencyScreen';
+import StaffDashboardScreen from './src/screens/StaffDashboardScreen';
 import MapScreen        from './src/screens/MapScreen';
 
 export type RootStackParamList = {
@@ -25,6 +27,7 @@ export type RootStackParamList = {
   ARNavigation: undefined;
   AR: undefined;
   Emergency: undefined;
+  StaffDashboard: undefined;
   Group: undefined;
   Map: undefined;
 };
@@ -60,15 +63,51 @@ function MainTabs() {
   );
 }
 
+const API = process.env.EXPO_PUBLIC_API_URL;
+
 export default function App() {
   const [i18nReady, setI18nReady] = useState(false);
   const [authed, setAuthed]       = useState(false);
+  const [isStaff, setIsStaff]     = useState(false);
+  const [checking, setChecking]   = useState(false);
 
   useEffect(() => {
     initI18n().then(() => setI18nReady(true));
-    const sub = DeviceEventEmitter.addListener('logout', () => setAuthed(false));
+    const sub = DeviceEventEmitter.addListener('logout', () => {
+      setAuthed(false);
+      setIsStaff(false);
+    });
     return () => sub.remove();
   }, []);
+
+  async function checkStaffRole() {
+    setChecking(true);
+    try {
+      const token = await getAccessToken();
+      if (!token) { setChecking(false); return; }
+      const res = await fetch(`${API}/users/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const data = json.data;
+        if (data?.is_staff && data?.staff?.permissions) {
+          const perms: string[] = data.staff.permissions;
+          if (perms.includes('handle_emergency') || perms.includes('full_control')) {
+            setIsStaff(true);
+          }
+        }
+      }
+    } catch (e) {
+      console.log('[App] staff check error:', e);
+    }
+    setChecking(false);
+  }
+
+  function handleAuthenticated() {
+    setAuthed(true);
+    checkStaffRole();
+  }
 
   if (!i18nReady) {
     return (
@@ -81,8 +120,16 @@ export default function App() {
   if (!authed) {
     return (
       <SafeAreaProvider>
-        <AuthNavigator onAuthenticated={() => setAuthed(true)} />
+        <AuthNavigator onAuthenticated={handleAuthenticated} />
       </SafeAreaProvider>
+    );
+  }
+
+  if (checking) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0f172a' }}>
+        <ActivityIndicator size="large" color="#DC2626" />
+      </View>
     );
   }
 
@@ -90,7 +137,17 @@ export default function App() {
     <SafeAreaProvider>
       <NavigationContainer>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="Main"         component={MainTabs} />
+          {isStaff ? (
+            <>
+              <Stack.Screen name="StaffDashboard" component={StaffDashboardScreen} />
+              <Stack.Screen name="Main"         component={MainTabs} />
+            </>
+          ) : (
+            <>
+              <Stack.Screen name="Main"         component={MainTabs} />
+              <Stack.Screen name="StaffDashboard" component={StaffDashboardScreen} />
+            </>
+          )}
           <Stack.Screen name="ARNavigation" component={ARNavigationScreen} />
           <Stack.Screen name="AR"           component={ARScreen} />
           <Stack.Screen name="Emergency"    component={EmergencyScreen} />

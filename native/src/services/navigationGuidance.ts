@@ -8,6 +8,7 @@ import { getI18n } from '../i18n/i18n';
 import * as voiceGuidance from './voiceGuidance';
 import * as haptic from './haptic';
 import { isOnTrack, calculateDistance, calculateBearing } from './locationTracking';
+import { ColabRouteStep, ColabRouteResponse } from './colabRouting';
 
 // Types
 interface NavigationStep {
@@ -46,6 +47,10 @@ let config: GuidanceConfig = {
 
 // POI data will be fetched from API
 let poiCache: Record<string, { ar: string; en: string; location: { lat: number; lng: number } }> = {};
+
+// Colab routing result cache
+let colabRouteResult: ColabRouteResponse | null = null;
+let colabCurrentStepIndex = 0;
 
 /**
  * Load POI data from API
@@ -88,6 +93,50 @@ function getPOIName(poiId?: string): { ar: string; en: string } {
 /**
  * Start navigation guidance
  */
+/**
+ * Start navigation guidance with Colab route
+ */
+export function startColabGuidance(
+  routeResult: ColabRouteResponse,
+  guidanceConfig?: Partial<GuidanceConfig>
+): void {
+  if (guidanceConfig) {
+    config = { ...config, ...guidanceConfig };
+  }
+
+  colabRouteResult = routeResult;
+  colabCurrentStepIndex = 0;
+  
+  // Convert Colab steps to our format
+  currentSteps = routeResult.steps.map(step => ({
+    instruction: step.instruction,
+    instruction_en: step.instruction_en,
+    distance: step.distance_m,
+    icon: step.icon,
+    floor: step.floor,
+    floor_change: step.floor_change,
+    step_type: step.step_type,
+    duration_s: step.duration_s,
+    locationName: step.nearby_poi,
+  }));
+  
+  currentStepIndex = 0;
+  lastAnnouncedStep = -1;
+  isGuidanceActive = true;
+
+  // Initial guidance
+  if (currentSteps.length > 0) {
+    const firstStep = currentSteps[0];
+    voiceGuidance.speakInstruction(
+      firstStep.instruction,
+      firstStep.distance,
+      firstStep.locationName
+    );
+  }
+
+  console.log('Colab navigation guidance started with', currentSteps.length, 'steps');
+}
+
 export function startGuidance(
   steps: NavigationStep[],
   guidanceConfig?: Partial<GuidanceConfig>
@@ -426,4 +475,65 @@ export function getGateInfo(key: string): { ar: string; en: string; location: { 
  */
 export function getAllGates(): Record<string, { ar: string; en: string; location: { lat: number; lng: number } }> {
   return getAllPOIs();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Colab Routing Helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Get current Colab route result
+ */
+export function getColabRouteResult(): ColabRouteResponse | null {
+  return colabRouteResult;
+}
+
+/**
+ * Get current step in Colab route
+ */
+export function getCurrentColabStepIndex(): number {
+  return colabCurrentStepIndex;
+}
+
+/**
+ * Get path coordinates from Colab route
+ */
+export function getColabPathCoords(): Array<{ lat: number; lng: number; level: string }> {
+  return colabRouteResult?.coords || [];
+}
+
+/**
+ * Get target info from Colab route
+ */
+export function getColabTarget(): { name: string; lat: number; lng: number; type: string } | null {
+  if (!colabRouteResult?.target) return null;
+  return {
+    name: colabRouteResult.target.name_ar || colabRouteResult.target.name,
+    lat: colabRouteResult.target.lat,
+    lng: colabRouteResult.target.lng,
+    type: colabRouteResult.target.type,
+  };
+}
+
+/**
+ * Check if route is from Colab
+ */
+export function isColabRoute(): boolean {
+  return colabRouteResult !== null;
+}
+
+/**
+ * Get remaining distance in Colab route
+ */
+export function getColabRemainingDistance(): number {
+  if (!colabRouteResult) return 0;
+  return colabRouteResult.distance_m;
+}
+
+/**
+ * Get estimated arrival time from Colab route
+ */
+export function getColabEstimatedTime(): number {
+  if (!colabRouteResult) return 0;
+  return colabRouteResult.total_time_min;
 }

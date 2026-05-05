@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAccessToken } from '../../services/api';
+import { registerForPushNotifications } from '../../services/pushNotifications';
 import LanguageScreen from './LanguageScreen';
 import OnboardingScreen from './OnboardingScreen';
 import PhoneScreen from './PhoneScreen';
@@ -56,6 +57,7 @@ export default function AuthNavigator({ onAuthenticated }: Props) {
 
   function handleVerified(isNew: boolean) {
     if (isNew || isRegistering) { setScreen('profile'); return; }
+    registerForPushNotifications();
     onAuthenticated();
   }
 

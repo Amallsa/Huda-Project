@@ -1,11 +1,19 @@
-import redis.asyncio as aioredis
+try:
+    import redis.asyncio as aioredis
+    _redis_available = True
+except ImportError:
+    _redis_available = False
+
 from core.config import settings
 
-_client: aioredis.Redis | None = None
+_client = None
 
 
 async def create_client() -> None:
     global _client
+    if not _redis_available:
+        print("[Redis] redis package not installed, running without cache")
+        return
     try:
         _client = aioredis.Redis(
             host=settings.REDIS_HOST,
@@ -13,10 +21,11 @@ async def create_client() -> None:
             password=settings.REDIS_PASSWORD or None,
             db=settings.REDIS_DB,
             decode_responses=True,
+            socket_connect_timeout=2,
         )
         await _client.ping()
     except Exception as e:
-        print(f"[redis] Redis not available, running without cache: {e}")
+        print(f"[Redis] Not available ({e}), running without cache")
         _client = None
 
 
@@ -27,5 +36,5 @@ async def close_client() -> None:
         _client = None
 
 
-def client() -> aioredis.Redis | None:
+def client():
     return _client

@@ -49,9 +49,7 @@
       ]
     ],
     "extra": {
-      "eas": {
-        "projectId": "6f4518f0-51a1-4e64-ad81-d23e48cd16f5"
-      }
+      "EXPO_PUBLIC_API_URL": "http://172.20.10.3:8000/api/v1"
     }
   }
 }

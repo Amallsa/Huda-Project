@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     DB_POOL_MIN: int
     DB_POOL_MAX: int
 
+    # Supabase (optional - if set, uses REST API instead of direct DB)
+    SUPABASE_URL: str | None = None
+    SUPABASE_KEY: str | None = None
+
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int

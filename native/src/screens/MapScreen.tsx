@@ -24,15 +24,18 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
 import {
-  calculateRoute,
-  RouteResult,
-  RouteStep,
+  calculateColabRoute,
+  ColabRouteResponse,
+  ColabRouteStep,
+  ColabRouteRequest,
   coordsToMapPoints,
   formatDistance,
   formatTime,
   getStepIcon,
   getRouteGradient,
-} from '../services/routing';
+  getNearestPOI,
+  NearestPOIResponse,
+} from '../services/colabRouting';
 import { updateMockPosition, getLastPosition, calculateBearing } from '../services/locationTracking';
 import * as voiceGuidance from '../services/voiceGuidance';
 import * as haptic from '../services/haptic';
@@ -66,7 +69,7 @@ export default function MapScreen() {
   // State
   const destinations = DESTINATIONS(t);
   const [userLocation, setUserLocation] = useState<Location.LocationObjectCoords | null>(null);
-  const [route, setRoute] = useState<RouteResult | null>(null);
+  const [route, setRoute] = useState<ColabRouteResponse | null>(null);
   const [selectedDestination, setSelectedDestination] = useState(destinations[0]);
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -74,9 +77,13 @@ export default function MapScreen() {
   const [mockUserPos, setMockUserPos] = useState<{ lat: number; lng: number }>({ lat: 21.4225, lng: 39.8262 });
   const [isVoiceEnabled, setIsVoiceEnabled] = useState(true);
   const [isHapticEnabled, setIsHapticEnabled] = useState(true);
+  const [isGPSMode, setIsGPSMode] = useState(false); // false = Simulation (default), true = GPS
+  const [gpsPermissionGranted, setGpsPermissionGranted] = useState<boolean | null>(null);
+  const [showQuickServices, setShowQuickServices] = useState(false); // للقائمة المنبثقة
   const [mockDistance, setMockDistance] = useState<number | null>(null);
   const lastSpokenDir = useRef<string>('');
   const lastSpokenAt = useRef<number>(0);
+  const locationSubscription = useRef<any>(null);
 
   // Update selected destination when language changes
   useEffect(() => {
@@ -146,33 +153,141 @@ export default function MapScreen() {
     }
   }, [selectedDestination, isVoiceEnabled, isHapticEnabled, i18n.language]);
 
-  // الحصول على موقع المستخدم
+  // ── Check GPS permission on mount ───────────────────────────────────────
   useEffect(() => {
     (async () => {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert('Permission Denied', 'Location permission is required for navigation');
-        return;
-      }
-
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.BestForNavigation,
-      });
-      setUserLocation(location.coords);
-
-      // متابعة التحديثات
-      Location.watchPositionAsync(
-        {
-          accuracy: Location.Accuracy.BestForNavigation,
-          timeInterval: 1000,
-          distanceInterval: 1,
-        },
-        (location) => {
-          setUserLocation(location.coords);
-        }
-      );
+      const { status } = await Location.getForegroundPermissionsAsync();
+      setGpsPermissionGranted(status === 'granted');
     })();
   }, []);
+
+  // GPS / Simulation Mode - Location Tracking
+  useEffect(() => {
+    if (!isGPSMode) {
+      // Simulation mode - use mock position
+      setUserLocation({
+        latitude: mockUserPos.lat,
+        longitude: mockUserPos.lng,
+        altitude: 0,
+        accuracy: 5,
+        altitudeAccuracy: 0,
+        heading: 0,
+        speed: 0,
+      });
+      return;
+    }
+
+    // GPS mode - only start if permission granted
+    if (gpsPermissionGranted !== true) return;
+
+    (async () => {
+      try {
+        const location = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.BestForNavigation,
+        });
+        setUserLocation(location.coords);
+
+        // Watch for updates
+        locationSubscription.current = await Location.watchPositionAsync(
+          {
+            accuracy: Location.Accuracy.BestForNavigation,
+            timeInterval: 1000,
+            distanceInterval: 1,
+          },
+          (location) => {
+            setUserLocation(location.coords);
+          }
+        );
+      } catch (e) {
+        console.log('Map: Error getting GPS location:', e);
+      }
+    })();
+
+    return () => {
+      if (locationSubscription.current) {
+        locationSubscription.current.remove();
+        locationSubscription.current = null;
+      }
+    };
+  }, [isGPSMode, mockUserPos, gpsPermissionGranted]);
+
+  // ── Toggle GPS Mode ──────────────────────────────────────────────────────
+  const toggleGPSMode = useCallback(async () => {
+    if (isGPSMode) {
+      setIsGPSMode(false);
+      return;
+    }
+
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    setGpsPermissionGranted(status === 'granted');
+
+    if (status === 'granted') {
+      setIsGPSMode(true);
+    } else {
+      Alert.alert(
+        i18n.language === 'ar' ? 'إذن الموقع مطلوب' : 'Location Permission Required',
+        i18n.language === 'ar'
+          ? 'يرجى السماح بالوصول إلى موقعك GPS في إعدادات التطبيق'
+          : 'Please allow location access in app settings to use GPS mode',
+        [{ text: 'OK' }]
+      );
+    }
+  }, [isGPSMode, i18n.language]);
+
+  // ── Recalculate route when GPS mode enabled and location obtained ───
+  useEffect(() => {
+    if (!isGPSMode || !gpsPermissionGranted || !userLocation || !route) return;
+
+    // Recalculate route from new GPS position
+    (async () => {
+      console.log('Map: Recalculating route from GPS position');
+      setLoading(true);
+
+      try {
+        const result = await calculateColabRoute({
+          fromLat: userLocation.latitude,
+          fromLng: userLocation.longitude,
+          fromFloor: '0',
+          toLat: selectedDestination.lat,
+          toLng: selectedDestination.lng,
+          toFloor: '0',
+          accessible: accessibleMode,
+          preference: 'shortest',
+        });
+
+        if (result.found && result.path) {
+          setRoute(result);
+          setCurrentStep(0);
+
+          // Center map on GPS location
+          if (mapRef.current) {
+            mapRef.current.animateToRegion({
+              latitude: userLocation.latitude,
+              longitude: userLocation.longitude,
+              latitudeDelta: 0.002,
+              longitudeDelta: 0.002,
+            });
+
+            // Fit to show route
+            const points = coordsToMapPoints(result.path);
+            mapRef.current.fitToCoordinates(points, {
+              edgePadding: { top: 100, right: 50, bottom: 200, left: 50 },
+              animated: true,
+            });
+          }
+
+          // Voice announcement
+          if (isVoiceEnabled) {
+            voiceGuidance.speak(i18n.language === 'ar' ? 'تم تحديث المسار من موقعك الحالي' : 'Route updated from your current location', 'normal');
+          }
+        }
+      } catch (e) {
+        console.error('Map: Error recalculating route:', e);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [isGPSMode, gpsPermissionGranted, userLocation?.latitude, userLocation?.longitude, selectedDestination.id]);
 
   // حساب المسار
   const calculateRouteToDestination = useCallback(async () => {
@@ -183,20 +298,28 @@ export default function MapScreen() {
 
     setLoading(true);
     try {
-      const result = await calculateRoute({
+      // دائماً استخدم الإحداثيات مباشرة - يعمل لكل الوجهات
+      const routeParams: ColabRouteRequest = {
         from_lat: userLocation.latitude,
         from_lng: userLocation.longitude,
-        from_floor: 0, // TODO: Detect actual floor
-        to_node_id: selectedDestination.id,
-        accessible: accessibleMode,
-      });
+        target_lat: selectedDestination.lat,
+        target_lng: selectedDestination.lng,
+        target_name: selectedDestination.name,
+        target_level: '0',  // المستوى الافتراضي - يمكن تعديله لاحقاً
+        user_level: '0',
+        avoid_stairs: accessibleMode,
+      };
+      
+      console.log('[MapScreen] Route params (using coordinates):', routeParams);
+      const result = await calculateColabRoute(routeParams);
+      console.log('[MapScreen] Route result:', { found: result.found, error: result.error });
 
       if (result.found) {
         setRoute(result);
         setCurrentStep(0);
         
         // تكبير الخريطة لتشمل المسار
-        if (result.coords.length > 0 && mapRef.current) {
+        if (mapRef.current) {
           const points = coordsToMapPoints(result.coords);
           mapRef.current.fitToCoordinates(points, {
             edgePadding: { top: 100, right: 50, bottom: 200, left: 50 },
@@ -228,6 +351,64 @@ export default function MapScreen() {
     }
   }, [currentStep]);
 
+  // البحث عن أقرب خدمة (دورة مياه، مصعد، طوارئ، أمن)
+  const findNearestService = useCallback(async (serviceType: string) => {
+    if (!userLocation) {
+      Alert.alert('Error', 'User location not available');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // تحديد الجنس للدورات المياه - يمكن تعديله حسب تفضيل المستخدم
+      const gender = serviceType === 'toilet' ? 'male' : undefined; // TODO: Get from user profile
+
+      const result = await getNearestPOI({
+        lat: userLocation.latitude,
+        lng: userLocation.longitude,
+        poi_type: serviceType,
+        gender,
+        max_distance_m: 1000,
+      });
+
+      if (result && result.found) {
+        // تعيين الوجهة المحددة كـ destination
+        const serviceDestination = {
+          id: `service_${serviceType}_${Date.now()}`,
+          lat: result.poi.lat,
+          lng: result.poi.lng,
+          name: result.poi.name,
+          icon: result.poi.icon,
+        };
+        
+        setSelectedDestination(serviceDestination);
+        
+        // إظهار معلومات الخدمة
+        Alert.alert(
+          result.poi.name,
+          `${t('services.found')} ${result.distance_m}m`,
+          [
+            { text: t('common.cancel'), style: 'cancel' },
+            { 
+              text: t('map.calculateRoute'), 
+              onPress: () => {
+                // حساب المسار مباشرة
+                setTimeout(() => calculateRouteToDestination(), 100);
+              }
+            }
+          ]
+        );
+      } else {
+        Alert.alert(t('services.notFound'), t('services.notFoundDesc'));
+      }
+    } catch (error) {
+      console.error('Failed to find nearest service:', error);
+      Alert.alert('Error', t('services.error'));
+    } finally {
+      setLoading(false);
+    }
+  }, [userLocation]);
+
   // تكبير على موقع المستخدم
   const centerOnUser = useCallback(() => {
     if (userLocation && mapRef.current) {
@@ -242,6 +423,7 @@ export default function MapScreen() {
 
   // Movement simulation for mock location - bearing-aware
   const moveForward = () => {
+    if (isGPSMode) return; // Only in simulation mode
     const step = 0.00003; // ~3m toward target
     setMockUserPos(prev => {
       const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng);
@@ -257,6 +439,7 @@ export default function MapScreen() {
   };
 
   const moveBackward = () => {
+    if (isGPSMode) return; // Only in simulation mode
     const step = 0.00003;
     setMockUserPos(prev => {
       const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng) + 180;
@@ -272,6 +455,7 @@ export default function MapScreen() {
   };
 
   const moveLeft = () => {
+    if (isGPSMode) return; // Only in simulation mode
     const step = 0.00003;
     setMockUserPos(prev => {
       const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng) - 90;
@@ -287,6 +471,7 @@ export default function MapScreen() {
   };
 
   const moveRight = () => {
+    if (isGPSMode) return; // Only in simulation mode
     const step = 0.00003;
     setMockUserPos(prev => {
       const bear = calculateBearing(prev.lat, prev.lng, selectedDestination.lat, selectedDestination.lng) + 90;
@@ -302,10 +487,13 @@ export default function MapScreen() {
   };
 
   // تحضير نقاط المسار للرسم
+  console.log('Route data:', route ? { found: route.found, coordsCount: route.coords?.length, firstCoord: route.coords?.[0] } : null);
   const routePoints = route ? coordsToMapPoints(route.coords) : [];
+  console.log('Route points:', routePoints.length, routePoints[0]);
   
   // تقسيم المسار إلى أجزاء متدرجة الألوان
   const routeSegments = React.useMemo(() => {
+    console.log('Computing route segments, routePoints length:', routePoints.length);
     if (routePoints.length < 2) return [];
     
     const segments = [];
@@ -364,9 +552,11 @@ export default function MapScreen() {
         )}
 
         {/* النقاط الوسطية (via points) */}
-        {route?.coords.map((coord, index) => {
+        {route?.coords.map((coord: { lat: number; lng: number } | [number, number], index: number) => {
           if (index === 0 || index === route.coords.length - 1) return null;
-          const [lng, lat] = coord;
+          // Handle new format: {lat, lng} or old format [lng, lat]
+          const lat = Array.isArray(coord) ? coord[1] : coord.lat;
+          const lng = Array.isArray(coord) ? coord[0] : coord.lng;
           return (
             <Marker
               key={`via-${index}`}
@@ -402,6 +592,73 @@ export default function MapScreen() {
             </TouchableOpacity>
           ))}
         </ScrollView>
+      </View>
+
+      {/* زر الخدمات السريعة العائم (FAB) */}
+      <View style={styles.fabContainer}>
+        <TouchableOpacity
+          style={styles.fabButton}
+          onPress={() => setShowQuickServices(!showQuickServices)}
+        >
+          <MaterialIcons 
+            name={showQuickServices ? "close" : "add"} 
+            size={28} 
+            color="#FFFFFF" 
+          />
+        </TouchableOpacity>
+
+        {/* القائمة المنبثقة */}
+        {showQuickServices && (
+          <View style={styles.fabMenu}>
+            <TouchableOpacity
+              style={[styles.fabMenuItem, { backgroundColor: '#06B6D4' }]}
+              onPress={() => {
+                setShowQuickServices(false);
+                findNearestService('toilet');
+              }}
+              disabled={loading}
+            >
+              <MaterialIcons name="wc" size={20} color="#FFFFFF" />
+              <Text style={styles.fabMenuText}>🚻 دورة مياه</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.fabMenuItem, { backgroundColor: '#10B981' }]}
+              onPress={() => {
+                setShowQuickServices(false);
+                findNearestService('elevator');
+              }}
+              disabled={loading}
+            >
+              <MaterialIcons name="elevator" size={20} color="#FFFFFF" />
+              <Text style={styles.fabMenuText}>🛗 مصعد</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.fabMenuItem, { backgroundColor: '#EF4444' }]}
+              onPress={() => {
+                setShowQuickServices(false);
+                findNearestService('emergency');
+              }}
+              disabled={loading}
+            >
+              <MaterialIcons name="emergency" size={20} color="#FFFFFF" />
+              <Text style={styles.fabMenuText}>🚨 طوارئ</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.fabMenuItem, { backgroundColor: '#F59E0B' }]}
+              onPress={() => {
+                setShowQuickServices(false);
+                findNearestService('security');
+              }}
+              disabled={loading}
+            >
+              <MaterialIcons name="security" size={20} color="#FFFFFF" />
+              <Text style={styles.fabMenuText}>👮 أمن</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
 
       {/* أزرار التحكم */}
@@ -445,15 +702,15 @@ export default function MapScreen() {
           <View style={styles.routeInfo}>
             <View style={styles.routeStat}>
               <MaterialIcons name="straighten" size={20} color="#3B82F6" />
-              <Text style={styles.routeStatValue}>{formatDistance(route.total_dist_m)}</Text>
+              <Text style={styles.routeStatValue}>{formatDistance(route.distance_m)}</Text>
             </View>
             <View style={styles.routeStat}>
               <MaterialIcons name="schedule" size={20} color="#3B82F6" />
-              <Text style={styles.routeStatValue}>{formatTime(route.total_time_s)}</Text>
+              <Text style={styles.routeStatValue}>{formatTime(route.total_time_min)}</Text>
             </View>
             <View style={styles.routeStat}>
               <Ionicons name="trending-up-outline" size={20} color="#3B82F6" />
-              <Text style={styles.routeStatValue}>{route.floor_changes} {t('map.change')}</Text>
+              <Text style={styles.routeStatValue}>{route.steps.filter(s => s.floor_change !== 0).length} {t('map.change')}</Text>
             </View>
           </View>
 
@@ -534,7 +791,7 @@ export default function MapScreen() {
         </View>
       )}
 
-      {/* Voice/Haptic Toggles */}
+      {/* Voice/Haptic/GPS Toggles */}
       <View style={styles.togglesContainer}>
         <TouchableOpacity
           style={[styles.toggleBtn, isVoiceEnabled && styles.toggleBtnActive]}
@@ -548,32 +805,43 @@ export default function MapScreen() {
         >
           <Ionicons name={isHapticEnabled ? 'phone-portrait' : 'phone-portrait-outline'} size={20} color={isHapticEnabled ? '#3B82F6' : '#9CA3AF'} />
         </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.toggleBtn, isGPSMode ? styles.gpsBtnActive : styles.simBtnActive]}
+          onPress={toggleGPSMode}
+        >
+          <Ionicons name={isGPSMode ? 'navigate' : 'game-controller'} size={20} color={isGPSMode ? '#22c55e' : '#f59e0b'} />
+          <Text style={{ fontSize: 10, color: isGPSMode ? '#22c55e' : '#f59e0b', fontWeight: 'bold' }}>
+            {isGPSMode ? (i18n.language === 'ar' ? 'GPS' : 'GPS') : (i18n.language === 'ar' ? 'محاكاة' : 'SIM')}
+          </Text>
+        </TouchableOpacity>
       </View>
 
-      {/* Joystick Controls - Bottom Right */}
-      <View style={styles.joystickContainer}>
-        <View style={styles.joystickRow}>
-          <TouchableOpacity style={[styles.joystickBtn, styles.joystickBtnMain]} onPress={moveForward}>
-            <Ionicons name="arrow-up" size={20} color="#fff" />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.joystickRow}>
-          <TouchableOpacity style={styles.joystickBtn} onPress={moveLeft}>
-            <Ionicons name="arrow-back" size={20} color="#fff" />
-          </TouchableOpacity>
-          <View style={styles.joystickCenter}>
-            <View style={styles.joystickDot} />
+      {/* Joystick Controls - Bottom Right (Simulation mode only) */}
+      {!isGPSMode && (
+        <View style={styles.joystickContainer}>
+          <View style={styles.joystickRow}>
+            <TouchableOpacity style={[styles.joystickBtn, styles.joystickBtnMain]} onPress={moveForward}>
+              <Ionicons name="arrow-up" size={20} color="#fff" />
+            </TouchableOpacity>
           </View>
-          <TouchableOpacity style={styles.joystickBtn} onPress={moveRight}>
-            <Ionicons name="arrow-forward" size={20} color="#fff" />
-          </TouchableOpacity>
+          <View style={styles.joystickRow}>
+            <TouchableOpacity style={styles.joystickBtn} onPress={moveLeft}>
+              <Ionicons name="arrow-back" size={20} color="#fff" />
+            </TouchableOpacity>
+            <View style={styles.joystickCenter}>
+              <View style={styles.joystickDot} />
+            </View>
+            <TouchableOpacity style={styles.joystickBtn} onPress={moveRight}>
+              <Ionicons name="arrow-forward" size={20} color="#fff" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.joystickRow}>
+            <TouchableOpacity style={styles.joystickBtn} onPress={moveBackward}>
+              <Ionicons name="arrow-down" size={20} color="#fff" />
+            </TouchableOpacity>
+          </View>
         </View>
-        <View style={styles.joystickRow}>
-          <TouchableOpacity style={styles.joystickBtn} onPress={moveBackward}>
-            <Ionicons name="arrow-down" size={20} color="#fff" />
-          </TouchableOpacity>
-        </View>
-      </View>
+      )}
     </View>
   );
 }
@@ -629,6 +897,55 @@ const styles = StyleSheet.create({
   },
   destinationTextActive: {
     color: '#FFFFFF',
+  },
+  fabContainer: {
+    position: 'absolute',
+    bottom: 180,  // فوق زر المسار
+    right: 20,
+    zIndex: 9999,
+    elevation: 9999,
+  },
+  fabButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FF6B00',  // برتقالي واضح
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    borderRadius: 28,
+    gap: 6,
+    shadowColor: '#FF6B00',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
+    elevation: 8,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
+  fabMenu: {
+    position: 'absolute',
+    bottom: 65,  // فوق الزر
+    right: 0,
+    gap: 8,
+    alignItems: 'flex-end',
+  },
+  fabMenuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 24,
+    gap: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  fabMenuText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
   },
   controls: {
     position: 'absolute',
@@ -813,6 +1130,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#EFF6FF',
     borderWidth: 1,
     borderColor: '#3B82F6',
+  },
+  gpsBtnActive: {
+    backgroundColor: '#F0FDF4',
+    borderWidth: 1,
+    borderColor: '#22c55e',
+  },
+  simBtnActive: {
+    backgroundColor: '#FFFBEB',
+    borderWidth: 1,
+    borderColor: '#f59e0b',
   },
 
   // Joystick Controls

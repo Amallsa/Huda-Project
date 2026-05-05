@@ -24,9 +24,17 @@ async def run_migrations():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Initialize database and cache
     await create_pool()
     await cache.create_client()
     await run_migrations()
+    
+    # Load POI and Graph data from Colab
+    from services.poi_service import get_poi_service
+    from services.colab_graph_loader import get_graph_loader
+    get_poi_service()
+    get_graph_loader()
+    
     yield
     await close_pool()
     await cache.close_client()

@@ -3,6 +3,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../App';
 import { getAccessToken, clearTokens } from '../services/api';
 
 const GREEN = '#1B5E3B';
@@ -19,6 +22,7 @@ const GENDER: Record<string, Record<string, string>> = {
 
 export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const lang = i18n.language === 'ar' ? 'ar' : 'en';
   const [user,    setUser]    = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -139,6 +143,17 @@ export default function ProfileScreen() {
             ))}
           </View>
 
+          {/* Staff Dashboard - only for staff users */}
+          {user?.is_staff && (
+            <TouchableOpacity
+              style={s.staffBtn}
+              onPress={() => navigation.navigate('StaffDashboard')}
+            >
+              <Ionicons name="shield-checkmark" size={18} color="#fff" />
+              <Text style={s.staffBtnText}>{lang === 'ar' ? 'بوابة رجال الطوارئ' : 'Staff Emergency Portal'}</Text>
+            </TouchableOpacity>
+          )}
+
           <TouchableOpacity style={s.logoutBtn} onPress={handleLogout}>
             <Ionicons name="log-out-outline" size={18} color="#ef4444" />
             <Text style={s.logoutText}>{t('profile.logout')}</Text>
@@ -173,6 +188,8 @@ const s = StyleSheet.create({
   langToggleText:{ color: GREEN, fontWeight: '700', fontSize: 13 },
   menuRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },
   menuLabel:     { flex: 1, fontSize: 14, color: '#1e293b' },
+  staffBtn:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: GREEN, borderRadius: 14, padding: 14, marginBottom: 12 },
+  staffBtnText:  { color: '#fff', fontWeight: '700', fontSize: 15 },
   logoutBtn:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#fff1f2', borderRadius: 14, padding: 14, marginBottom: 12 },
   logoutText:    { color: '#ef4444', fontWeight: '700', fontSize: 15 },
   version:       { textAlign: 'center', fontSize: 11, color: '#cbd5e1', marginBottom: 8 },

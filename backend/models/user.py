@@ -23,6 +23,14 @@ class VerifyOtpRequest(BaseModel):
     user_type: Literal["hajj", "umrah", "visitor"] = "visitor"
     gender: Literal["male", "female"] | None = None
 
+    @field_validator("phone")
+    @classmethod
+    def phone_format(cls, v: str) -> str:
+        v = v.strip().replace(" ", "")
+        if not v.startswith("+"):
+            raise ValueError("phone must start with country code e.g. +966")
+        return v
+
 
 class TokenResponse(BaseModel):
     access_token: str
