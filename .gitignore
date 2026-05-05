@@ -64,6 +64,7 @@ simple_test.py
 temp_query.py
 backup_huda.sql
 osm_data/
+!backend/osm_data/04_directed_graph.pkl
 osm_processed/
 colab_codes_with_points/
 query_*.txt
