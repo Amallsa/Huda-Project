@@ -1,4 +1,6 @@
 import { api, saveTokens } from './api';
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
 
 export interface AuthTokens {
   access_token: string;
@@ -6,10 +8,59 @@ export interface AuthTokens {
   token_type: string;
 }
 
+// ─── Setup notification handler so it shows while app is open ───
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
+
+// ─── Send a local notification with the OTP code ───
+async function showOtpNotification(otp: string): Promise<void> {
+  try {
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status !== 'granted') {
+      const { status: newStatus } = await Notifications.requestPermissionsAsync();
+      if (newStatus !== 'granted') return;
+    }
+
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('otp', {
+        name: 'رمز التحقق',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        sound: 'default',
+      });
+    }
+
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: '🔐 رمز التحقق - Huda',
+        body: `رمز التحقق الخاص بك: ${otp}`,
+        sound: 'default',
+        ...(Platform.OS === 'android' ? { channelId: 'otp' } : {}),
+      },
+      trigger: null, // Show immediately
+    });
+  } catch (e) {
+    console.log('[OTP Notification] Error:', e);
+  }
+}
+
 export async function sendOtp(phone: string, name?: string): Promise<{ expires_in: number; dev_otp?: string }> {
   const body: { phone: string; name?: string } = { phone };
   if (name) body.name = name;
   const res = await api.post<any>('/auth/send-otp', body);
+
+  // Show OTP as local notification
+  if (res.dev_otp) {
+    await showOtpNotification(res.dev_otp);
+  }
+
   return res;
 }
 

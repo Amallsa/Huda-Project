@@ -94,15 +94,13 @@ async def verify_otp(
     body: VerifyOtpRequest,
     conn=Depends(get_conn),
 ):
-    print(f"[verify-otp] phone={body.phone}, otp={body.otp}, APP_DEBUG={settings.APP_DEBUG}")
+    print(f"[verify-otp] phone={body.phone}, otp={body.otp}")
 
-    # In debug mode, skip OTP validation entirely
-    if not settings.APP_DEBUG:
-        stored = await _get_otp(body.phone)
-        print(f"[verify-otp] stored OTP: {stored}")
-        if not stored or stored != body.otp:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_otp")
-        await _clear_otp(body.phone)
+    stored = await _get_otp(body.phone)
+    print(f"[verify-otp] stored OTP: {stored}")
+    if not stored or stored != body.otp:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_otp")
+    await _clear_otp(body.phone)
 
     print(f"[verify-otp] OTP check passed, looking up user...")
     user = await user_repo.get_by_phone(conn, body.phone)
