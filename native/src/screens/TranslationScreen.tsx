@@ -39,11 +39,21 @@ const quickPhrases: QuickPhrase[] = [
 
 // ─── Real Translation via MyMemory API (free, no key) ───
 async function translateText(text: string, from: string, to: string): Promise<string> {
-  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
+  const params = new URLSearchParams({
+    q: text,
+    langpair: `${from}|${to}`,
+  });
+  const url = `https://api.mymemory.translated.net/get?${params.toString()}`;
+  console.log(`[Translate] ${from} → ${to}: "${text}"`);
+  console.log(`[Translate] URL: ${url}`);
   const res = await fetch(url);
   const json = await res.json();
+  console.log(`[Translate] Response status: ${json.responseStatus}`);
+  console.log(`[Translate] Result: ${json.responseData?.translatedText}`);
   if (json.responseStatus === 200 && json.responseData?.translatedText) {
-    return json.responseData.translatedText;
+    let result = json.responseData.translatedText;
+    try { result = decodeURIComponent(result); } catch {}
+    return result;
   }
   throw new Error(json.responseData?.translatedText || 'Translation failed');
 }

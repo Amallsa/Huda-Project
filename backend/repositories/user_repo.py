@@ -5,7 +5,7 @@ from core.database import is_supabase_mode
 async def get_by_phone(conn, phone: str) -> dict | None:
     if is_supabase_mode():
         res = conn.table("users").select("*").eq("phone", phone).maybe_single().execute()
-        return res.data
+        return res.data if res else None
     row = await conn.fetchrow("SELECT * FROM users WHERE phone=$1", phone)
     return dict(row) if row else None
 
@@ -13,7 +13,7 @@ async def get_by_phone(conn, phone: str) -> dict | None:
 async def get_by_id(conn, user_id: str) -> dict | None:
     if is_supabase_mode():
         res = conn.table("users").select("*").eq("id", user_id).maybe_single().execute()
-        return res.data
+        return res.data if res else None
     row = await conn.fetchrow("SELECT * FROM users WHERE id=$1", user_id)
     return dict(row) if row else None
 
@@ -96,7 +96,7 @@ async def upsert_location(conn, user_id: str, data: dict) -> None:
 async def get_latest_location(conn, user_id: str) -> dict | None:
     if is_supabase_mode():
         res = conn.table("user_locations").select("*").eq("user_id", user_id).order("recorded_at", desc=True).limit(1).maybe_single().execute()
-        return res.data
+        return res.data if res else None
     row = await conn.fetchrow(
         "SELECT * FROM user_locations WHERE user_id=$1 ORDER BY recorded_at DESC LIMIT 1",
         user_id,
