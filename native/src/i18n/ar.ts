@@ -222,6 +222,7 @@ export default {
   tabs: {
     home: 'الرئيسية',
     navigation: 'التنقل',
+    translation: 'المترجم',
     groups: 'مجموعتي',
     profile: 'حسابي',
   },

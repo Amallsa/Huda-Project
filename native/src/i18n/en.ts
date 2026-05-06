@@ -222,6 +222,7 @@ export default {
   tabs: {
     home: 'Home',
     navigation: 'Navigation',
+    translation: 'Translate',
     groups: 'My Group',
     profile: 'My Account',
   },

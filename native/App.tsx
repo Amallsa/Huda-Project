@@ -21,6 +21,7 @@ import ARScreen         from './src/screens/ARScreen';
 import EmergencyScreen  from './src/screens/EmergencyScreen';
 import StaffDashboardScreen from './src/screens/StaffDashboardScreen';
 import MapScreen        from './src/screens/MapScreen';
+import TranslationScreen from './src/screens/TranslationScreen';
 
 export type RootStackParamList = {
   Main: undefined;
@@ -46,18 +47,20 @@ function MainTabs() {
         tabBarInactiveTintColor: '#94a3b8',
         tabBarIcon: ({ focused, color, size }) => {
           const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
-            Home:       focused ? 'home'       : 'home-outline',
-            Navigation: focused ? 'map'        : 'map-outline',
-            Groups:     focused ? 'people'     : 'people-outline',
-            Profile:    focused ? 'person'     : 'person-outline',
+            Home:        focused ? 'home'     : 'home-outline',
+            Navigation:  focused ? 'map'      : 'map-outline',
+            Translation: focused ? 'language'  : 'language',
+            Groups:      focused ? 'people'   : 'people-outline',
+            Profile:     focused ? 'person'   : 'person-outline',
           };
           return <Ionicons name={icons[route.name] ?? 'ellipse'} size={size} color={color} />;
         },
       })}
     >
       <Tab.Screen name="Home"       component={HomeScreen}       options={{ title: t('tabs.home') }} />
-      <Tab.Screen name="Navigation" component={NavigationScreen} options={{ title: t('tabs.navigation') }} />
-      <Tab.Screen name="Groups"     component={GroupsScreen}     options={{ title: t('tabs.groups') }} />
+      <Tab.Screen name="Navigation"  component={NavigationScreen}  options={{ title: t('tabs.navigation') }} />
+      <Tab.Screen name="Translation" component={TranslationScreen} options={{ title: t('tabs.translation') }} />
+      <Tab.Screen name="Groups"      component={GroupsScreen}      options={{ title: t('tabs.groups') }} />
       <Tab.Screen name="Profile"    component={ProfileScreen}    options={{ title: t('tabs.profile') }} />
     </Tab.Navigator>
   );
