@@ -59,7 +59,10 @@ async def is_member(conn, group_id: str, user_id: str) -> bool:
 
 async def join(conn, group_id: str, user_id: str) -> None:
     if is_supabase_mode():
-        conn.table("group_members").upsert({"group_id": group_id, "user_id": user_id, "role": "member", "is_active": True}).execute()
+        conn.table("group_members").upsert(
+            {"group_id": group_id, "user_id": user_id, "role": "member", "is_active": True},
+            on_conflict="group_id,user_id"
+        ).execute()
         return
     await conn.execute(
         """

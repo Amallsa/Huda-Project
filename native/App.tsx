@@ -16,7 +16,6 @@ import NavigationScreen from './src/screens/NavigationScreen';
 import GroupsScreen     from './src/screens/GroupsScreen';
 import GroupScreen      from './src/screens/GroupScreen';
 import ProfileScreen    from './src/screens/ProfileScreen';
-import ARNavigationScreen from './src/screens/ARNavigationScreen';
 import ARScreen         from './src/screens/ARScreen';
 import EmergencyScreen  from './src/screens/EmergencyScreen';
 import StaffDashboardScreen from './src/screens/StaffDashboardScreen';
@@ -25,7 +24,6 @@ import TranslationScreen from './src/screens/TranslationScreen';
 
 export type RootStackParamList = {
   Main: undefined;
-  ARNavigation: undefined;
   AR: undefined;
   Emergency: undefined;
   StaffDashboard: undefined;
@@ -151,7 +149,6 @@ export default function App() {
               <Stack.Screen name="StaffDashboard" component={StaffDashboardScreen} />
             </>
           )}
-          <Stack.Screen name="ARNavigation" component={ARNavigationScreen} />
           <Stack.Screen name="AR"           component={ARScreen} />
           <Stack.Screen name="Emergency"    component={EmergencyScreen} />
           <Stack.Screen name="Group"        component={GroupScreen} />

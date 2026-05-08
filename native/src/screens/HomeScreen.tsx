@@ -21,7 +21,7 @@ const LIGHT = '#f0fdf4';
 const quickActions = (lang: string) => [
   { icon: 'map-outline',          label: lang === 'ar' ? 'التنقل' : 'Navigation', screen: 'Navigation',   color: GREEN,     bg: LIGHT },
   { icon: 'people-outline',       label: lang === 'ar' ? 'مجموعتي' : 'My Group', screen: 'Groups',        color: '#7C3AED', bg: '#f5f3ff' },
-  { icon: 'compass-outline',      label: 'AR',                                     screen: 'ARNavigation', color: '#0369A1', bg: '#eff6ff' },
+  { icon: 'compass-outline',      label: 'AR',                                     screen: 'AR', color: '#0369A1', bg: '#eff6ff' },
   { icon: 'alert-circle-outline', label: lang === 'ar' ? 'طوارئ' : 'Emergency',   screen: 'Emergency',    color: '#DC2626', bg: '#fff1f2' },
 ];
 

@@ -975,7 +975,7 @@ export default function NavigationScreen() {
             </View>
           )}
           {!isNavigating && (
-            <TouchableOpacity style={s.arBtn} onPress={() => nav.navigate('ARNavigation')}>
+            <TouchableOpacity style={s.arBtn} onPress={() => nav.navigate('AR')}>
               <Ionicons name="compass" size={18} color="white" />
               <Text style={s.arBtnTxt}>AR</Text>
             </TouchableOpacity>
@@ -1174,7 +1174,7 @@ export default function NavigationScreen() {
                 <Text style={[s.navSummaryTxt, { color: '#f97316' }]}>{floorChanges} طابق</Text>
               </View>
             )}
-            <TouchableOpacity style={s.arNavBtn} onPress={() => nav.navigate('ARNavigation')}>
+            <TouchableOpacity style={s.arNavBtn} onPress={() => nav.navigate('AR')}>
               <Ionicons name="compass" size={15} color="white" />
               <Text style={s.arNavBtnTxt}>AR</Text>
             </TouchableOpacity>
