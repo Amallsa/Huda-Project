@@ -34,7 +34,7 @@ async def create(conn, name: str, owner_id: str) -> dict:
 async def get_by_code(conn, code: str) -> dict | None:
     if is_supabase_mode():
         res = conn.table("groups").select("*").eq("code", code).eq("is_active", True).maybe_single().execute()
-        return res.data
+        return res.data if res else None
     row = await conn.fetchrow("SELECT * FROM groups WHERE code=$1 AND is_active=true", code)
     return dict(row) if row else None
 
@@ -42,7 +42,7 @@ async def get_by_code(conn, code: str) -> dict | None:
 async def get_by_id(conn, group_id: str) -> dict | None:
     if is_supabase_mode():
         res = conn.table("groups").select("*").eq("id", group_id).eq("is_active", True).maybe_single().execute()
-        return res.data
+        return res.data if res else None
     row = await conn.fetchrow("SELECT * FROM groups WHERE id=$1 AND is_active=true", group_id)
     return dict(row) if row else None
 
@@ -50,7 +50,7 @@ async def get_by_id(conn, group_id: str) -> dict | None:
 async def is_member(conn, group_id: str, user_id: str) -> bool:
     if is_supabase_mode():
         res = conn.table("group_members").select("id").eq("group_id", group_id).eq("user_id", user_id).eq("is_active", True).maybe_single().execute()
-        return res.data is not None
+        return (res is not None) and (res.data is not None)
     return bool(await conn.fetchval(
         "SELECT 1 FROM group_members WHERE group_id=$1 AND user_id=$2 AND is_active=true",
         group_id, user_id,
@@ -90,8 +90,13 @@ async def get_members_with_location(conn, group_id: str) -> list[dict]:
         members = []
         for m in (res.data or []):
             user = m.get("users", {}) or {}
-            loc_res = conn.table("user_locations").select("lat, lng, floor, recorded_at").eq("user_id", m["user_id"]).order("recorded_at", desc=True).limit(1).maybe_single().execute()
-            loc = loc_res.data or {}
+            loc = {}
+            try:
+                loc_res = conn.table("user_locations").select("lat, lng, floor, recorded_at").eq("user_id", m["user_id"]).order("recorded_at", desc=True).limit(1).maybe_single().execute()
+                if loc_res and loc_res.data:
+                    loc = loc_res.data
+            except Exception:
+                pass
             members.append({
                 "user_id": m["user_id"],
                 "name": user.get("name"),
@@ -204,8 +209,11 @@ async def get_alerts_for_user(conn, group_id: str, user_id: str, limit: int = 50
         res = conn.table("group_alerts").select("*").eq("group_id", group_id).eq("is_active", True).order("created_at", desc=True).limit(limit).execute()
         alerts = []
         for a in (res.data or []):
-            ack_res = conn.table("group_alert_views").select("alert_id").eq("alert_id", a["id"]).eq("user_id", user_id).maybe_single().execute()
-            a["acknowledged"] = ack_res.data is not None
+            try:
+                ack_res = conn.table("group_alert_views").select("alert_id").eq("alert_id", a["id"]).eq("user_id", user_id).maybe_single().execute()
+                a["acknowledged"] = ack_res is not None and ack_res.data is not None
+            except Exception:
+                a["acknowledged"] = False
             alerts.append(a)
         return alerts
     rows = await conn.fetch(
@@ -287,7 +295,7 @@ async def get_user_sharing_settings(conn, group_id: str, user_id: str) -> dict:
     """Get location sharing settings for a specific user"""
     if is_supabase_mode():
         res = conn.table("group_location_sharing").select("*").eq("group_id", group_id).eq("user_id", user_id).maybe_single().execute()
-        if res.data:
+        if res and res.data:
             return res.data
         return {"user_id": user_id, "share_with_all": False, "share_with": []}
     row = await conn.fetchrow(

@@ -4,7 +4,7 @@ import {
   TextInput, ScrollView, Dimensions, Animated, PanResponder, DeviceEventEmitter,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
 import { Ionicons } from '@expo/vector-icons';
@@ -374,6 +374,7 @@ window.addEventListener('message', e => {
 
 export default function NavigationScreen() {
   const nav        = useNavigation<Nav>();
+  const route      = useRoute<any>();
   const { t, i18n } = useTranslation();
   const insets     = useSafeAreaInsets();
   const webRef     = useRef<WebView>(null);
@@ -489,6 +490,32 @@ export default function NavigationScreen() {
       );
     }
   }, [isGPSMode, i18n.language]);
+
+  // ── Handle destination from Groups screen (navigate to member) ───
+  const destinationHandled = useRef(false);
+  useEffect(() => {
+    const dest = route.params?.destination;
+    if (!dest || !mapReady || destinationHandled.current) return;
+    destinationHandled.current = true;
+
+    // Switch to GPS mode for real location tracking
+    if (!isGPSMode && gpsPermissionGranted) {
+      setIsGPSMode(true);
+    }
+
+    const memberPoi = {
+      id: `member-${dest.name}`,
+      name: dest.name || (i18n.language === 'ar' ? 'عضو المجموعة' : 'Group Member'),
+      lat: dest.lat,
+      lng: dest.lng,
+      floor: dest.floor || 0,
+      cat: 'أعضاء',
+      color: '#FF6B00',
+    };
+
+    // Start navigation to member location
+    setTimeout(() => startNavigation(memberPoi), 800);
+  }, [route.params?.destination, mapReady]);
 
   // ── Recalculate route when GPS mode enabled and location obtained ───
   useEffect(() => {

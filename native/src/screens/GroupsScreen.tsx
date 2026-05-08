@@ -162,77 +162,63 @@ export default function GroupsScreen() {
     }
   }, [activeGroup?.createdBy]);
 
-  // Fetch alerts
+  // Fetch alerts & show in-app notification for new ones
+  const lastAlertId = useRef<string | null>(null);
   const fetchAlerts = useCallback(async () => {
     if (!activeGroup) return;
     try {
       const res = await authFetch(`/groups/${activeGroup.id}/alerts`);
       const json = await res.json();
-      setAlerts(json.data ?? []);
-    } catch {}
-  }, [activeGroup]);
+      console.log('[Alerts] fetched:', json.data?.length || 0, 'lastId:', lastAlertId.current);
+      const newAlerts: AlertMessage[] = (json.data ?? []).map((a: any) => ({
+        id: a.id,
+        from: a.sender_id || a.from,
+        fromName: a.sender_name || a.fromName || '',
+        type: a.type,
+        message: a.message,
+        timestamp: a.created_at || a.timestamp,
+      }));
+      
+      // Detect new alert by comparing latest ID
+      if (newAlerts.length > 0) {
+        const latest = newAlerts[0];
+        if (lastAlertId.current !== null && latest.id !== lastAlertId.current) {
+          // New alert detected - notify all members
+          haptic.heavyImpact();
+          const senderLabel = latest.from === currentUserId
+            ? (lang === 'ar' ? 'أنت' : 'You')
+            : (latest.fromName || (lang === 'ar' ? 'عضو' : 'Member'));
+          Alert.alert(
+            lang === 'ar' ? '🚨 تنبيه مجموعة' : '🚨 Group Alert',
+            latest.message || (lang === 'ar' ? `تنبيه من ${senderLabel}` : `Alert from ${senderLabel}`),
+          );
+        }
+        lastAlertId.current = latest.id;
+      }
+      setAlerts(newAlerts);
+    } catch (e) {
+      console.log('fetchAlerts error:', e);
+    }
+  }, [activeGroup, currentUserId, lang]);
 
   // Initial load
   useEffect(() => { fetchGroups(); }, [fetchGroups]);
   useEffect(() => { if (activeGroup) { fetchMembers(activeGroup.id); fetchAlerts(); } }, [activeGroup, fetchMembers, fetchAlerts]);
 
-  // Auto-refresh member locations every 10 seconds when viewing a group
+  // Auto-refresh member locations + alerts every 5 seconds
   useEffect(() => {
     if (!activeGroup) return;
 
     const interval = setInterval(() => {
       fetchMembers(activeGroup.id);
-    }, 10000); // Refresh every 10 seconds
+      fetchAlerts();
+    }, 5000);
 
     return () => clearInterval(interval);
-  }, [activeGroup, fetchMembers]);
+  }, [activeGroup, fetchMembers, fetchAlerts]);
 
-  // Handle incoming notifications (for alerts)
-  useEffect(() => {
-    let subscription: any;
-
-    async function setupNotifications() {
-      try {
-        const Notifications = (await import('expo-notifications')).default;
-
-        // Listen for incoming notifications
-        subscription = Notifications.addNotificationReceivedListener((notification) => {
-          const data = notification.request.content.data;
-
-          // Check if it's a group alert
-          if (data?.type === 'group_alert') {
-            // Trigger haptic feedback
-            haptic.heavyImpact();
-
-            // Refresh alerts
-            if (activeGroup && data?.group_id === activeGroup.id) {
-              fetchAlerts();
-            }
-
-            // Show local alert if app is in foreground
-            if (notification.request.content.title) {
-              Alert.alert(
-                notification.request.content.title,
-                notification.request.content.body || 'تنبيه جديد من المجموعة',
-                [{ text: 'حسناً', onPress: () => {} }]
-              );
-            }
-          }
-        });
-      } catch (e) {
-        // Notifications not available
-        console.log('Notifications not available:', e);
-      }
-    }
-
-    setupNotifications();
-
-    return () => {
-      if (subscription) {
-        subscription.remove();
-      }
-    };
-  }, [activeGroup, fetchAlerts]);
+  // Note: Push notifications not available in Expo Go SDK 53+
+  // Alerts are handled via polling (every 10s) + in-app Alert dialog above
 
   // Real-time location updates (every 10 seconds)
   useEffect(() => {
@@ -688,7 +674,7 @@ export default function GroupsScreen() {
                   <Text style={s.detailLabel}>{lang === 'ar' ? 'إعدادات مشاركة الموقع' : 'Location Sharing Settings'}</Text>
                   <TouchableOpacity
                     style={s.shareSettingsBtn}
-                    onPress={() => { closeMemberDetail(); setShowShareSettings(true); }}
+                    onPress={() => { closeMemberDetail(); setTimeout(() => setShowShareSettings(true), 350); }}
                   >
                     <Ionicons name="settings-outline" size={18} color={GREEN} />
                     <Text style={s.shareSettingsText}>{lang === 'ar' ? 'تعديل الصلاحيات' : 'Edit Permissions'}</Text>
